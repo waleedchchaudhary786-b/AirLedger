@@ -27,7 +27,7 @@ function Wordmark({ light = false, both = false }: { light?: boolean; both?: boo
   const { lang } = useLang()
   return (
     <Link to="/" className="wm" aria-label={`${BRAND.name.en} · ${BRAND.name.ur}`}>
-      <LogoMark size={38} light={light} />
+      <LogoMark size={42} light={light} />
       {(both || lang === 'en') && <span className="wm-en" lang="en" dir="ltr">{BRAND.name.en}</span>}
       {(both || lang === 'ur') && <span className="wm-ur" lang="ur" dir="rtl">{BRAND.name.ur}</span>}
     </Link>
@@ -66,15 +66,17 @@ function Controls({ open, setOpen }: { open?: boolean; setOpen?: (b: boolean) =>
 /** Desktop: a ledger index. Numbered tabs on a ruled strip, a sun that travels to the page you are on. */
 function IndexStrip() {
   const { t } = useLang()
+  const { reduced, calm } = useClarity()
+  const [hot, setHot] = useState<string | null>(null)
   return (
-    <nav className="ix" aria-label="Primary">
+    <nav className="ix" aria-label="Primary" onPointerLeave={() => setHot(null)}>
       <ol className="ix-list">
         {LINKS.map((l) => (
           <li key={l.to}>
-            <NavLink to={l.to} end={l.end} className="ix-link">
+            <NavLink to={l.to} end={l.end} className="ix-link" onPointerEnter={(e) => { if (e.pointerType === 'mouse' && !reduced && !calm) setHot(l.to) }} onClick={() => setHot(null)}>
               {({ isActive }) => (
                 <>
-                  {isActive && <motion.span layoutId="ix-tab" className="ix-tab" transition={{ type: 'spring', stiffness: 360, damping: 34 }} ><LogoMark size={24} /></motion.span>}
+                  {(hot ? hot === l.to : isActive) && <motion.span layoutId="ix-tab" className="ix-tab" transition={{ type: 'spring', stiffness: 210, damping: 19 }} />}
                   <span aria-current={isActive ? 'page' : undefined}>{t(l.k)}</span>
                 </>
               )}
@@ -166,6 +168,7 @@ export function Footer() {
           <p className="mt-4 text-[1.2rem] font-semibold">{BRAND.line[lang]}</p>
           <p className="mt-3 max-w-[56ch] text-[0.95rem] opacity-90">{t('footer.rule')}</p>
           {!reduced && <button className="foot-smoke" onClick={() => openSmoke({ mode: 'intro' })}><Icon name="smoke" size={18} />{lang === 'ur' ? 'دھوئیں کا پردہ پھر دیکھیں' : 'Bring back the smoke screen'}</button>}
+          <button className="foot-smoke ms-2" onClick={() => window.dispatchEvent(new CustomEvent('lal:me', { detail: { dress: true } }))}><Icon name="pencil" size={18} />{lang === 'ur' ? 'غٹرو کو سجائیں' : 'Dress Ghutroo'}</button>
         </div>
         <div className="md:justify-self-end">
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">

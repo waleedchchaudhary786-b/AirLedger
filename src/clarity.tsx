@@ -15,6 +15,8 @@ type Ctx = {
   clarity: MotionValue<number>
   /** 0 to 1: smoke asked for by a scene, on top of the page's own */
   veil: MotionValue<number>
+  /** 0 at the top of a page, 1 at the end: the sky goes from morning to evening with it */
+  day: MotionValue<number>
   calm: boolean
   setCalm: (v: boolean) => void
   setRange: (a: number, b: number) => void
@@ -29,6 +31,7 @@ export function ClarityProvider({ children }: { children: ReactNode }) {
   const { scrollYProgress } = useScroll()
   const clarity = useMotionValue(0)
   const veil = useMotionValue(0)
+  const day = useMotionValue(0)
   const range = useRef<[number, number]>([0, 1])
   const last = useRef(-1)
   const [calm, setCalmState] = useState(false)
@@ -36,6 +39,7 @@ export function ClarityProvider({ children }: { children: ReactNode }) {
   const apply = useCallback(
     (progress: number) => {
       const [a, b] = range.current
+      day.set(Math.min(1, Math.max(0, progress)))
       let p = ease(Math.min(1, Math.max(0, progress)))
       // Reduced motion: three calm still states instead of continuous change.
       if (reduced) p = Math.round(p * 2) / 2
@@ -44,7 +48,7 @@ export function ClarityProvider({ children }: { children: ReactNode }) {
       last.current = c
       clarity.set(c)
     },
-    [clarity, reduced],
+    [clarity, day, reduced],
   )
 
   useMotionValueEvent(scrollYProgress, 'change', apply)
@@ -82,8 +86,8 @@ export function ClarityProvider({ children }: { children: ReactNode }) {
   }, [reduced])
 
   const value = useMemo(
-    () => ({ clarity, veil, calm, setCalm, setRange, scrollTop, scrollToY, reduced }),
-    [clarity, veil, calm, setCalm, setRange, scrollTop, scrollToY, reduced],
+    () => ({ clarity, veil, day, calm, setCalm, setRange, scrollTop, scrollToY, reduced }),
+    [clarity, veil, day, calm, setCalm, setRange, scrollTop, scrollToY, reduced],
   )
   return <ClarityCtx.Provider value={value}>{children}</ClarityCtx.Provider>
 }

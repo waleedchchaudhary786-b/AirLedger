@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useClarityRange } from '../clarity'
 import { useLang } from '../i18n'
-import { Reveal, SETTLE, useReduced } from '../motion'
+import { Later, Reveal, SETTLE, useReduced } from '../motion'
 import { BANDS, Glyph, bandOf } from '../bands'
 import { OPEN, BRAND } from '../brand'
 import { DISTRICTS, PMETA, PN, pIndex, pIso, saveDistrict, savedDistrict } from '../data/punjab'
@@ -66,7 +66,8 @@ export default function MyAir() {
 
   return (
     <>
-      <PageHead kite="air" title={{ en: 'What did you breathe?', ur: 'آپ نے کیا سانس لیا؟' }} desc={{ en: 'Choose where you live and the dates you were there. Nothing you enter leaves this page.', ur: 'اپنا ضلع اور وہ تاریخیں چنیں جب آپ وہاں تھے۔ آپ جو چنتے ہیں وہ اس صفحے سے باہر نہیں جاتا۔' }} />
+      <PageHead kind="air" title={{ en: 'What did you breathe?', ur: 'آپ نے کیا سانس لیا؟' }} desc={{ en: 'Choose where you live and the dates you were there. Nothing you enter leaves this page.', ur: 'اپنا ضلع اور وہ تاریخیں چنیں جب آپ وہاں تھے۔ آپ جو چنتے ہیں وہ اس صفحے سے باہر نہیں جاتا۔' }} />
+      <Later>
       <section className="wrap pb-8">
         <div className="panel p-5 sm:p-8">
           <div className="grid items-end gap-4 md:grid-cols-[1.3fr_1fr_1fr]">
@@ -106,10 +107,11 @@ export default function MyAir() {
         <div className="panel p-5 sm:p-8"><ul className="else">{three.map((x) => <li key={x.i} data-me={x.i === sel}><span className="font-semibold">{l(DISTRICTS[x.i])}{x.i === sel ? l({ en: ', you', ur: '، آپ' }) : x.i === R.clean.i ? l({ en: ', cleanest', ur: '، سب سے صاف' }) : l({ en: ', dirtiest', ur: '، سب سے آلودہ' })}</span><span className="else-b" aria-hidden="true"><motion.i animate={{ scaleX: x.v / R.dirty.v }} initial={false} transition={{ duration: 0.8, ease: SETTLE }} style={{ background: BANDS[bandOf(x.v).i].color }} /></span><span className="num" dir="ltr">{Math.round(x.v)}</span></li>)}</ul></div>
       </section>
       <section id="year" className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
-        <Reveal><SectionHead title={{ en: `Every day of ${b.slice(0, 4)}, one brush stroke.`, ur: `${b.slice(0, 4)} کا ہر دن، برش کی ایک لکیر۔` }} body={{ en: `${D.en}. Taller and darker means dirtier air. A small kite marks an open-sky day.`, ur: `${D.ur}۔ لمبی اور گہری لکیر کا مطلب زیادہ گندی ہوا ہے۔ چھوٹی پتنگ کھلے آسمان کا دن ہے۔` }} /></Reveal>
+        <Reveal><SectionHead title={{ en: `Every day of ${b.slice(0, 4)}, one brush stroke.`, ur: `${b.slice(0, 4)} کا ہر دن، برش کی ایک لکیر۔` }} body={{ en: `${D.en}. Taller and darker means dirtier air. A small sun marks an open-sky day.`, ur: `${D.ur}۔ لمبی اور گہری لکیر کا مطلب زیادہ گندی ہوا ہے۔ چھوٹا سورج کھلے آسمان کا دن ہے۔` }} /></Reveal>
         <div className="panel p-4 sm:p-7"><Strokes sel={sel} year={+b.slice(0, 4)} /><StrokesKey /></div>
       </section>
       <NextPage to="/ledger" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Lahore’s long record', ur: 'لاہور کا طویل ریکارڈ' }} />
+      </Later>
     </>
   )
 }

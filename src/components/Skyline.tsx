@@ -85,30 +85,3 @@ export function Skyline({ progress, tone = 'clear', className = '' }: { progress
     </div>
   )
 }
-
-/** Paper kites (patang) for the clear sky. They sway on their strings. */
-const KITES = [
-  { x: 7, y: 14, s: 1, c: '#b8323a', d: 0 },
-  { x: 21, y: 52, s: 0.62, c: '#d2693c', d: 1.4 },
-  { x: 77, y: 56, s: 0.7, c: '#7c2f55', d: 0.7 },
-  { x: 91, y: 44, s: 0.95, c: '#17352f', d: 2.1 },
-  { x: 66, y: 1, s: 0.5, c: '#b8323a', d: 1.1 },
-]
-export function Kites() {
-  const tails = useMemo(() => KITES.map((k) => `M30 58C${28 - k.d * 6} 110 ${54 + k.d * 9} 150 ${36 + k.d * 4} 230`), [])
-  return (
-    <div className="kites" aria-hidden="true">
-      {KITES.map((k, i) => (
-        <div key={i} className="kite" style={{ left: `${k.x}%`, top: `${k.y}%`, animationDelay: `${-k.d * 2.3}s`, animationDuration: `${7 + k.d * 1.7}s` }}>
-          <svg width={60 * k.s} height={240 * k.s} viewBox="0 0 60 240" focusable="false">
-            <path d={tails[i]} fill="none" stroke="#17352f" strokeOpacity=".45" strokeWidth="1.2" />
-            <path d="M30 2 58 30 30 58 2 30Z" fill={k.c} />
-            <path d="M30 2 42 14 30 26 18 14Z" fill="#fff6e4" />
-            <path d="M30 2V58M4 30Q30 12 56 30" fill="none" stroke="#17352f" strokeWidth="1.4" />
-            <path d="M23 58H37L30 70Z" fill="#17352f" />
-          </svg>
-        </div>
-      ))}
-    </div>
-  )
-}

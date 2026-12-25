@@ -1,13 +1,13 @@
 import { Suspense, lazy, startTransition, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useInView, useScroll, useTransform } from 'framer-motion'
+import { useScroll, useTransform } from 'framer-motion'
 import { useClarityRange } from '../clarity'
 import { useLang, type Key } from '../i18n'
-import { DrawRule, Reveal, Hoist, WordReveal } from '../motion'
+import { Reveal, WordReveal } from '../motion'
 import { LedgerChart } from '../components/LedgerChart'
 import { TimeMachine } from '../components/TimeMachine'
-import { Kites, Skyline } from '../components/Skyline'
-import { KiteShape, type KiteKind } from '../components/KiteShapes'
+import { Skyline } from '../components/Skyline'
+import { Window, type WindowKind } from '../components/Window'
 import { Rooftops } from '../components/Rooftops'
 import { DataStatus, Faq } from './HomeExtras'
 
@@ -23,7 +23,6 @@ function LedgerSection() {
   return (
     <section className="wrap py-[clamp(3rem,8vh,6rem)]">
       <Reveal>
-        <DrawRule className="mb-7" />
         <h2 className="display mt-3 max-w-[18ch] text-[clamp(2rem,5.4vw,4.2rem)]"><WordReveal key={t('ledger.title')} text={t('ledger.title')} delay={0.25} /></h2>
         <p className="mt-5 max-w-[56ch] text-[1.08rem]">{t('ledger.body')}</p>
       </Reveal>
@@ -39,54 +38,25 @@ function LedgerSection() {
 }
 
 /* ------------------------------ PORTALS ------------------------------ */
-const PORTALS: { to: string; kite: KiteKind; title: Key; desc: Key }[] = [
-  { to: '/punjab', kite: 'punjab', title: 'portal.punjab.title', desc: 'portal.punjab.desc' },
-  { to: '/my-air', kite: 'air', title: 'portal.myair.title', desc: 'portal.myair.desc' },
-  { to: '/fly', kite: 'fly', title: 'portal.fly.title', desc: 'portal.fly.desc' },
-  { to: '/ledger', kite: 'record', title: 'portal.ledger.title', desc: 'portal.ledger.desc' },
-  { to: '/causes', kite: 'causes', title: 'portal.causes.title', desc: 'portal.causes.desc' },
-  { to: '/protect', kite: 'protect', title: 'portal.protect.title', desc: 'portal.protect.desc' },
-  { to: '/ulez', kite: 'ulez', title: 'portal.ulez.title', desc: 'portal.ulez.desc' },
-  { to: '/classroom', kite: 'class', title: 'portal.classroom.title', desc: 'portal.classroom.desc' },
+const PORTALS: { to: string; art: WindowKind; title: Key; desc: Key }[] = [
+  { to: '/punjab', art: 'punjab', title: 'portal.punjab.title', desc: 'portal.punjab.desc' },
+  { to: '/my-air', art: 'air', title: 'portal.myair.title', desc: 'portal.myair.desc' },
+  { to: '/fly', art: 'fly', title: 'portal.fly.title', desc: 'portal.fly.desc' },
+  { to: '/ledger', art: 'record', title: 'portal.ledger.title', desc: 'portal.ledger.desc' },
+  { to: '/causes', art: 'causes', title: 'portal.causes.title', desc: 'portal.causes.desc' },
+  { to: '/protect', art: 'protect', title: 'portal.protect.title', desc: 'portal.protect.desc' },
+  { to: '/ulez', art: 'ulez', title: 'portal.ulez.title', desc: 'portal.ulez.desc' },
+  { to: '/classroom', art: 'class', title: 'portal.classroom.title', desc: 'portal.classroom.desc' },
 ]
-
-/** The page's own kite, moving only while the card is on screen. */
-function PortalArt({ kind }: { kind: KiteKind }) {
-  const ref = useRef<SVGSVGElement>(null)
-  const on = useInView(ref)
-  return <svg ref={ref} className="portal-art ks" data-run={on ? '1' : '0'} viewBox="-130 -98 260 170" aria-hidden="true"><g className="portal-k"><KiteShape kind={kind} /></g></svg>
-}
 
 function Portals() {
   const { t, l } = useLang()
   return (
     <section className="wrap py-[clamp(3rem,8vh,6rem)]">
       <Reveal>
-        <DrawRule className="mb-7" />
         <h2 className="display text-[clamp(2rem,5.4vw,4.2rem)]"><WordReveal key={l({ en: 'e', ur: 'u' })} text={l({ en: 'Go further in.', ur: 'اور آگے جائیں۔' })} delay={0.25} /></h2>
       </Reveal>
-      <div className="mt-6 grid gap-5 md:grid-cols-3">
-        {PORTALS.map((p, i) => (
-          <Hoist key={p.to} i={i} className="grid">
-            <Link
-              to={p.to}
-              className="portal panel h-full"
-              onPointerMove={(e) => {
-                const r = e.currentTarget.getBoundingClientRect()
-                e.currentTarget.style.setProperty('--px', `${e.clientX - r.left}px`)
-                e.currentTarget.style.setProperty('--py', `${e.clientY - r.top}px`)
-              }}
-            >
-              <PortalArt kind={p.kite} />
-              <h3 className="display text-[clamp(1.6rem,2.6vw,2.1rem)]">{t(p.title)}</h3>
-              <p className="max-w-[34ch] text-[0.98rem]">{t(p.desc)}</p>
-              <span className="mt-auto inline-flex items-center gap-2 font-semibold">
-                {t('portal.open')}
-              </span>
-            </Link>
-          </Hoist>
-        ))}
-      </div>
+      <div className="wins">{PORTALS.map((p, i) => <Window key={p.to} to={p.to} kind={p.art} title={t(p.title)} desc={t(p.desc)} i={i} />)}</div>
     </section>
   )
 }
@@ -108,7 +78,6 @@ function Closing() {
           </Link>
         </Reveal>
       </div>
-      <Kites />
       <Skyline progress={scrollYProgress} />
       <Rooftops roofs={false} className="roofs-home" />
     </section>

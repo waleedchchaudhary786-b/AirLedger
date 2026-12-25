@@ -18,24 +18,24 @@ An **open-sky day** is a day with PM2.5 at or below 15 µg/m³, the WHO 24-hour 
 
 ## Look
 
-Painted morning sky, paper cards, Young Serif and Hanken Grotesk, Gulzar for Urdu. `src/paint.ts` paints the sky, roofs and kites once on canvas, and they are only moved or faded after that. All kites use one fixed logarithmic scale (`heightOf`), so any two districts or years can be compared. Never move a kite to make room for text.
+A painted sky that passes from morning to evening as you read down a page, white cards shaped like river stones, Young Serif and Hanken Grotesk, Gulzar for Urdu. `src/paint.ts` paints the sky and the roofs once on canvas, and they are only moved or faded after that.
 
-`public/og.jpg`, the icons and the favicon come from `scripts/brand_assets.py`, which photographs the built site.
+The mark is a window opened onto a clear sky, with shutters shaped like lungs (`src/components/Logo.tsx`). Kites belong to Home's sky and the kite game only. There they are data, on one fixed logarithmic scale (`heightOf`), so any two districts or years can be compared. Never move a kite to make room for text.
+
+`public/og.jpg` and the icons come from `scripts/brand_assets.py`, which photographs the built site.
 
 ## Motion
 
-Everything that moves is dust, haze, smoke, a kite or a bird, because the site is about air. Please keep it that way: no brush sweeps, stamps, tilted notes, count-ups or word-by-word reveals, which belong to other projects.
+Everything that moves is air, or something the air carries. Please keep it that way: no brush sweeps, stamps, tilted notes, count-ups or word-by-word reveals, which belong to other projects. All of it stops with the calm button or the system's reduced-motion setting, and pauses off screen.
 
-- `Dust.tsx`: page titles settle out of a few thousand specks. The real text is always in the page.
-- `WordReveal` in `motion.tsx`: section headings start in haze and clear as the string's kite goes past.
-- `Hoist`: a small kite hauls each card up on a line, then lets go.
-- `SmokeNumber`: figures fill with smoke from below. The true number is visible from the start.
-- `Flush.tsx`: the page change, a roof of pigeons taking off.
-- `HeadKite.tsx`: one kite per page header (shapes in `KiteShapes.tsx`). People can pull it about.
-- `Rooftops.tsx`: windows and a flock at the end of every page.
-- Hero wind only pushes kites sideways, because their height is the data.
+## Ghutroo the pigeon
 
-All of it stops with the calm button or the system's reduced-motion setting, and pauses off screen.
+He goes from heading to heading as you read and answers questions about the air. Everything he says comes from the site's own data, in the browser. Nothing is sent or stored except how he is dressed. All of it is in `src/me/`.
+
+- `Bird.ts` draws him. He looks solid but is flat: pictures painted once in Blender (`art/`), bent and blended on a plain 2D canvas for the exact angle he is at.
+- `Life.ts` moves him, on every frame the screen shows (60, 90, 120 or more), and sleeps when he is still. Never set a pose straight to a new value, or it shows as a jump. A slow device gets a softer picture, never fewer frames.
+- `perches.ts` finds places to stand where he covers nothing.
+- `answers.ts` understands questions in English, Urdu and Roman Urdu. `Chat.tsx` is the talk and `Me.tsx` is everything you can do with him.
 
 ## Data
 

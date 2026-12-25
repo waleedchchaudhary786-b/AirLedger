@@ -3,8 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useLang, type Bi } from '../i18n'
 import { FETCHED, SOURCES, fmtDate } from '../data/sources'
 import { HeadKite } from './HeadKite'
-import type { KiteKind } from './KiteShapes'
-import { DrawRule, SETTLE, WordReveal, useReduced } from '../motion'
+import { KiteShape, type KiteKind } from './KiteShapes'
+import { SETTLE, WordReveal, useReduced } from '../motion'
 
 /* ------------------------------ icons ------------------------------ */
 export type IconName = 'school' | 'lock' | 'truck' | 'hammer' | 'camera' | 'check' | 'cross' | 'search' | 'copy' | 'print' | 'play' | 'pause' | 'reset' | 'link' | 'up' | 'next' | 'prev' | 'plate' | 'ticket' | 'book' | 'timer' | 'spark' | 'down' | 'pencil' | 'calendar' | 'smoke' | 'map' | 'pin' | 'phone' | 'mask' | 'home' | 'heart' | 'child' | 'factory' | 'fire' | 'kiln' | 'bolt' | 'car'
@@ -59,7 +59,7 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 }
 
 /* ------------------------------ page head ------------------------------ */
-export function PageHead({ title, desc, kite, art }: { title: Bi; desc?: Bi; kite: KiteKind; art?: ReactNode }) {
+export function PageHead({ title, desc, kind, art }: { title: Bi; desc?: Bi; kind: KiteKind; art?: ReactNode }) {
   const { l } = useLang()
   return (
     <header className="ph wrap pb-6 pt-32 md:pt-40">
@@ -71,7 +71,7 @@ export function PageHead({ title, desc, kite, art }: { title: Bi; desc?: Bi; kit
           {l(desc)}
         </motion.p>
       )}
-      <HeadKite kind={kite}>{art}</HeadKite>
+      <HeadKite kind={kind}>{art}</HeadKite>
     </header>
   )
 }
@@ -79,10 +79,20 @@ export function PageHead({ title, desc, kite, art }: { title: Bi; desc?: Bi; kit
 export function SectionHead({ title, body }: { n?: string; title: Bi; body?: Bi }) {
   const { l } = useLang()
   return (
-    <div className="mb-8">
-      <DrawRule className="mb-5" />
-      <h2 className="display mt-3 max-w-[20ch] text-[clamp(1.9rem,4.6vw,3.6rem)]"><WordReveal key={l(title)} text={l(title)} delay={0.25} /></h2>
-      {body && <p className="mt-4 max-w-[60ch] text-[1.08rem]">{l(body)}</p>}
+    <div className="sec-head" data-two={!!body}>
+      <h2 className="display max-w-[20ch] text-[clamp(1.9rem,4.6vw,3.6rem)]"><WordReveal key={l(title)} text={l(title)} delay={0.25} /></h2>
+      {body && <p>{l(body)}</p>}
+    </div>
+  )
+}
+
+/** One large sentence with a figure beside it. */
+export function Lead({ text, art, children }: { text: Bi; art: KiteKind; children?: ReactNode }) {
+  const { l } = useLang()
+  return (
+    <div className="panel lead">
+      <div><p className="lead-say">{l(text)}</p>{children}</div>
+      <span className="lead-art" aria-hidden="true"><svg viewBox="-130 -128 260 250" className="ks" data-run="1"><KiteShape kind={art} /></svg></span>
     </div>
   )
 }
@@ -96,7 +106,7 @@ export function SourceChip({ id }: { id: string }) {
     <a className="chip sourced" href={s.url} target="_blank" rel="noopener noreferrer" title={`${l({ en: 'Fetched', ur: 'حاصل کیا گیا' })}: ${fmtDate(s.fetched ?? FETCHED, lang)}${s.note ? ' · ' + s.note : ''}`}>
       <Icon name="check" size={13} />
       <span>
-        <bdi>{s.outlet}</bdi>{s.date ? (lang === 'ur' ? '، ' : ', ') + fmtDate(s.date, lang) : ''}
+        <bdi>{s.outlet}</bdi>{s.date && <>{lang === 'ur' ? '، ' : ', '}<span className="whitespace-nowrap">{fmtDate(s.date, lang)}</span></>}
       </span>
       <span aria-hidden="true">↗</span>
       <span className="sr-only">{l({ en: 'opens in a new tab', ur: 'نئے ٹیب میں کھلتا ہے' })}</span>

@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
-import { Reveal, SETTLE, Seen, useReduced } from '../motion'
-import { Icon, PageHead, SectionHead, SourceChip, type IconName } from '../components/Bits'
+import { Later, Reveal, SETTLE, Seen, useReduced } from '../motion'
+import { Icon, Lead, PageHead, SectionHead, SourceChip, type IconName } from '../components/Bits'
 import { Contents, NextPage } from '../components/Extras'
 import { Myths } from '../components/Myths'
 import { Inversion } from '../components/Inversion'
@@ -88,8 +88,9 @@ export default function Causes() {
   const { l } = useLang()
   return (
     <>
-      <PageHead kite="causes" title={{ en: 'Where does the smoke come from?', ur: 'دھواں کہاں سے آتا ہے؟' }} desc={{ en: 'Three studies, three answers. Here they are side by side, with the reasons they disagree.', ur: 'تین مطالعے، تین جواب۔ یہاں وہ ساتھ ساتھ ہیں، اور یہ بھی کہ وہ مختلف کیوں ہیں۔' }} />
+      <PageHead kind="causes" title={{ en: 'Where does the smoke come from?', ur: 'دھواں کہاں سے آتا ہے؟' }} desc={{ en: 'Three studies, three answers. Here they are side by side, with the reasons they disagree.', ur: 'تین مطالعے، تین جواب۔ یہاں وہ ساتھ ساتھ ہیں، اور یہ بھی کہ وہ مختلف کیوں ہیں۔' }} />
       <Contents items={[{ id: 'shares', t: { en: 'Who makes it', ur: 'کون بناتا ہے' } }, { id: 'lid', t: { en: 'Why winter', ur: 'سردی ہی کیوں' } }, { id: 'debate', t: { en: 'Whose smog', ur: 'سموگ کس کی' } }, { id: 'myths', t: { en: 'True or not', ur: 'درست یا غلط' } }, { id: 'cost', t: { en: 'The cost', ur: 'قیمت' } }, { id: 'fix', t: { en: 'What could help', ur: 'کیا مدد کر سکتا ہے' } }]} />
+      <Later>
       <section id="shares" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
         <Reveal><SectionHead title={{ en: 'Transport comes first in all three.', ur: 'تینوں میں ٹرانسپورٹ سب سے آگے ہے۔' }} body={{ en: 'The size of its share changes a lot. Switch between studies and check what each one counted before you quote a number.', ur: 'مگر اس کا حصہ بہت بدلتا ہے۔ مطالعے بدلیں، اور کوئی عدد دہرانے سے پہلے دیکھیں کہ اس نے کیا گنا۔' }} /></Reveal>
         <Reveal><Shares /></Reveal>
@@ -113,9 +114,10 @@ export default function Causes() {
       </section>
       <section id="fix" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
         <Reveal><SectionHead title={{ en: 'One idea on the list is a clean air zone.', ur: 'فہرست میں ایک خیال صاف ہوا کا زون ہے۔' }} /></Reveal>
-        <Reveal><div className="panel p-6 sm:p-9"><p className="max-w-[62ch] text-[1.12rem]">{l({ en: 'PAQI says its full set of measures could cut Lahore’s PM2.5 by up to half. It puts transport first: regular checks on diesel trucks and buses, better fuel, and low-emission zones in central Lahore. That last one is close to what London did.', ur: 'PAQI کے مطابق اس کے تمام اقدامات مل کر لاہور کا PM2.5 آدھا تک کم کر سکتے ہیں۔ وہ ٹرانسپورٹ کو پہلے رکھتا ہے: ڈیزل ٹرکوں اور بسوں کی باقاعدہ جانچ، بہتر ایندھن، اور مرکزی لاہور میں کم اخراج والے زون۔ یہ آخری خیال لندن کے اقدام کے قریب ہے۔' })}</p><div className="mt-5 flex flex-wrap items-center gap-3"><Link to="/ulez" className="btn"><Icon name="camera" size={18} /><span>{l({ en: 'See how a zone works', ur: 'دیکھیں زون کیسے چلتا ہے' })}</span></Link><SourceChip id="dawn-paqi-fixes" /></div></div></Reveal>
+        <Reveal><Lead art="ulez" text={{ en: 'PAQI says its full set of measures could cut Lahore’s PM2.5 by up to half. It puts transport first: regular checks on diesel trucks and buses, better fuel, and low-emission zones in central Lahore. That last one is close to what London did.', ur: 'PAQI کے مطابق اس کے تمام اقدامات مل کر لاہور کا PM2.5 آدھا تک کم کر سکتے ہیں۔ وہ ٹرانسپورٹ کو پہلے رکھتا ہے: ڈیزل ٹرکوں اور بسوں کی باقاعدہ جانچ، بہتر ایندھن، اور مرکزی لاہور میں کم اخراج والے زون۔ یہ آخری خیال لندن کے اقدام کے قریب ہے۔' }}><div className="mt-5 flex flex-wrap items-center gap-3"><Link to="/ulez" className="btn"><Icon name="camera" size={18} /><span>{l({ en: 'See how a zone works', ur: 'دیکھیں زون کیسے چلتا ہے' })}</span></Link><SourceChip id="dawn-paqi-fixes" /></div></Lead></Reveal>
       </section>
       <NextPage to="/protect" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Protect yourself', ur: 'اپنا بچاؤ کریں' }} />
+      </Later>
     </>
   )
 }

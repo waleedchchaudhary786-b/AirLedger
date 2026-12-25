@@ -381,12 +381,17 @@ export function Inversion() {
           let mx = W * 0.82,
             my = H * (0.3 - 0.17 * cur),
             r = 19 * k + 5
+          // a crescent, drawn as one shape: two arcs that meet at the horns
           x.save()
+          x.translate(mx, my)
+          x.scale(r, r)
+          x.rotate(-0.5)
+          x.fillStyle = '#f3ead0'
           x.beginPath()
-          x.rect(0, 0, W, H)
-          x.arc(mx + r * 0.45, my - r * 0.25, r * 0.9, 0, 7, !0)
-          x.clip('evenodd')
-          disc('#f3ead0', mx, my, r)
+          x.arc(0, 0, 1, 0.801, 5.4822)
+          x.arc(0.3, 0, 0.82, -1.0668, 1.0668, true)
+          x.closePath()
+          x.fill()
           x.restore()
           x.globalAlpha = 1
         }
@@ -425,25 +430,6 @@ export function Inversion() {
             x.bezierCurveTo(wx + len * 0.35, wy - 9 * k, wx + len * 0.65, wy + 9 * k, wx + len, wy)
             x.stroke()
           }
-          ;[
-            [0.35, 0.24, '#b8323a', '#fff6e4'],
-            [0.63, 0.36, '#7c2f55', '#e9a06b'],
-          ].forEach(([fx, fy, c1, c2], j) => {
-            x.globalAlpha = clamp(wind * 1.5)
-            x.save()
-            x.translate(W * fx + Math.sin(time * 0.7 + j * 2) * 16 * k, H * fy + Math.sin(time * 1.1 + j) * 10 * k)
-            x.rotate(0.35 + Math.sin(time * 1.3 + j) * 0.12)
-            x.scale(k, k)
-            poly(c1, 0, -20, 16, 0, 0, 20, -16, 0)
-            poly(c2, 0, -20, 16, 0, 0, 0)
-            x.strokeStyle = c1
-            x.lineWidth = 1.8
-            x.beginPath()
-            x.moveTo(0, 20)
-            for (let q = 1; q < 8; q++) x.lineTo(Math.sin(time * 4 + q) * 5, 20 + q * 6)
-            x.stroke()
-            x.restore()
-          })
           x.globalAlpha = 1
         }
         under(ly, fog * 0.78, fog * 0.6)
@@ -579,10 +565,9 @@ export function Inversion() {
               alignItems: 'center',
               gap: 8,
               padding: '0 16px 0 12px',
-              borderRadius: 3,
+              borderRadius: 'var(--peb)',
               background: '#fff6e4',
               color: '#17352f',
-              border: '1.5px solid #17352f',
               fontWeight: 600,
               fontSize: '.92rem',
               cursor: 'ns-resize',

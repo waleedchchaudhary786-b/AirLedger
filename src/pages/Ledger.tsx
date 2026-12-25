@@ -5,7 +5,7 @@ import { LahoreDay } from '../components/LahoreDay'
 import { TwoRecords } from '../components/TwoRecords'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
-import { Reveal, SETTLE, useReduced } from '../motion'
+import { Later, Reveal, SETTLE, useReduced } from '../motion'
 import { BANDS, Glyph, bandOf, bandRange } from '../bands'
 import { DAYS, MONTHS_LABEL, MONTHS_S, SEASON, STATS, YEARS, YMAX, monthIndex, monthLabel } from '../data/aq'
 import { EVENTS, TYPE_LABEL, type EventType } from '../data/events'
@@ -409,7 +409,7 @@ export default function Ledger() {
   ]
   return (
     <>
-      <PageHead kite="record" title={{ en: 'Lahore’s air, beside the rules.', ur: 'لاہور کی ہوا، قواعد کے ساتھ۔' }} desc={{ en: 'Real hourly measurements from the U.S. Consulate in Lahore, May 2019 to February 2025, next to the policies Punjab used. Every number links to where it came from.', ur: 'امریکی قونصل خانہ لاہور کی اصل گھنٹہ وار پیمائشیں، مئی 2019 سے فروری 2025 تک، پنجاب کی پالیسیوں کے ساتھ۔ ہر عدد اپنے ماخذ سے جڑا ہے۔' }} />
+      <PageHead kind="record" title={{ en: 'Lahore’s air, beside the rules.', ur: 'لاہور کی ہوا، قواعد کے ساتھ۔' }} desc={{ en: 'Real hourly measurements from the U.S. Consulate in Lahore, May 2019 to February 2025, next to the policies Punjab used. Every number links to where it came from.', ur: 'امریکی قونصل خانہ لاہور کی اصل گھنٹہ وار پیمائشیں، مئی 2019 سے فروری 2025 تک، پنجاب کی پالیسیوں کے ساتھ۔ ہر عدد اپنے ماخذ سے جڑا ہے۔' }} />
       <Contents items={[
         { id: 'today', t: { en: 'One day', ur: 'ایک دن' } },
         { id: 'chart', t: { en: 'Explore', ur: 'کھوجیں' } },
@@ -421,6 +421,7 @@ export default function Ledger() {
         { id: 'two', t: { en: 'Two monitors', ur: 'دو ریکارڈ' } },
         { id: 'timeline', t: { en: 'Policies', ur: 'پالیسیاں' } },
       ]} />
+      <Later>
       <section className="wrap py-8">
         <div className="grid gap-3 md:grid-cols-3">{TIPS.map((tp, i) => <Reveal key={i} delay={i * 0.08}><p className="panel h-full p-5 text-[0.98rem]">{l(tp)}</p></Reveal>)}</div>
       </section>
@@ -460,6 +461,7 @@ export default function Ledger() {
         <div className="mt-8"><FetchedNote /></div>
       </section>
       <NextPage to="/causes" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Where does the smoke come from?', ur: 'دھواں کہاں سے آتا ہے؟' }} />
+      </Later>
     </>
   )
 }

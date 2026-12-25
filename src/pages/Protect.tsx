@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
-import { Reveal, SETTLE, useReduced } from '../motion'
+import { Later, Reveal, SETTLE, useReduced } from '../motion'
 import { BANDS, Glyph, bandRange } from '../bands'
 import { Icon, PageHead, SectionHead, SourceChip, type IconName } from '../components/Bits'
 import { Contents, NextPage } from '../components/Extras'
@@ -81,8 +81,9 @@ export default function Protect() {
   const { l } = useLang()
   return (
     <>
-      <PageHead kite="protect" title={{ en: 'What to do on a bad day.', ur: 'خراب دن پر کیا کریں۔' }} desc={{ en: 'Plain steps for you, your children and your parents, each one from a public health source.', ur: 'آپ، آپ کے بچوں اور والدین کے لیے سادہ قدم، ہر ایک صحت عامہ کے ماخذ سے۔' }} />
+      <PageHead kind="protect" title={{ en: 'What to do on a bad day.', ur: 'خراب دن پر کیا کریں۔' }} desc={{ en: 'Plain steps for you, your children and your parents, each one from a public health source.', ur: 'آپ، آپ کے بچوں اور والدین کے لیے سادہ قدم، ہر ایک صحت عامہ کے ماخذ سے۔' }} />
       <Contents items={[{ id: 'coach', t: { en: 'Should I go out?', ur: 'کیا باہر جاؤں؟' } }, { id: 'masks', t: { en: 'Masks', ur: 'ماسک' } }, { id: 'room', t: { en: 'A cleaner room', ur: 'صاف کمرہ' } }, { id: 'call', t: { en: 'Who to call', ur: 'کسے کال کریں' } }]} />
+      <Later>
       <section id="coach" className="wrap scroll-mt-24 py-[clamp(2rem,5vh,4rem)]"><Reveal><Coach /></Reveal></section>
       <section id="masks" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]"><Reveal><SectionHead title={{ en: 'The gap at the side is the problem.', ur: 'اصل مسئلہ اطراف کا خلا ہے۔' }} /></Reveal><Reveal><Masks items={MASKS} /></Reveal></section>
       <section id="room" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]"><Reveal><SectionHead title={{ en: 'Make one room better than the street.', ur: 'ایک کمرہ گلی سے بہتر بنائیں۔' }} body={{ en: 'Tick each step as you do it. Your ticks stay on this device.', ur: 'ہر قدم کرتے ہی نشان لگائیں۔ آپ کے نشان اسی آلے پر رہتے ہیں۔' }} /></Reveal><Reveal><Room items={STEPS} /></Reveal>
@@ -92,6 +93,7 @@ export default function Protect() {
         <div className="grid gap-5 md:grid-cols-2">{CALLS.map((c, i) => <Reveal key={c.n} delay={i * 0.1}><div className="callcard" data-hot={c.hot}><div className="flex items-center justify-between"><p className="mono">{l(c.t)}</p><Icon name={c.icon} size={28} /></div><a href={`tel:${c.tel}`} className="num" dir="ltr">{c.n}</a><p>{l(c.d)}</p><div className="mt-4"><SourceChip id={c.src} /></div></div></Reveal>)}</div>
       </section>
       <NextPage to="/ulez" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'What would a ULEZ do here?', ur: 'یہاں ULEZ کیا کر سکتا ہے؟' }} />
+      </Later>
     </>
   )
 }

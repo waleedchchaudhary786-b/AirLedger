@@ -6,6 +6,8 @@ import { OPEN } from '../brand'
 import { DISTRICTS, I26, PMETA, PN, pIso, saveDistrict, savedDistrict } from '../data/punjab'
 import { fmtDate } from '../data/sources'
 import { MONTHS_LABEL } from '../data/months'
+import { useLook } from '../me/look'
+import { usePortrait } from '../me/usePortrait'
 import { drawKite, heightOf, seeded } from '../paint'
 import { paintOn } from '../painter'
 import { onFrame } from '../ticker'
@@ -111,9 +113,10 @@ export default function Fly() {
     const text = l(done ? { en: `I flew a kite over ${D.en}’s smoke for all of ${year}. The smoke is real daily PM2.5.`, ur: `میں نے ${D.ur} کے دھوئیں کے اوپر پورا ${year} پتنگ اڑائی۔ دھواں اصل روزانہ PM2.5 ہے۔` } : { en: `My kite over ${D.en} lasted until ${when}. The smoke is real daily PM2.5.`, ur: `${D.ur} پر میری پتنگ ${when} تک اڑی۔ دھواں اصل روزانہ PM2.5 ہے۔` }) + ' https://waleedchchaudhary786-b.github.io/AirLedger/#/fly'
     try { if (navigator.share) await navigator.share({ text }); else { await navigator.clipboard.writeText(text); setSaid(true); setTimeout(() => setSaid(false), 2200) } } catch { /* cancelled */ }
   }
+  const me = usePortrait(useLook(), 232, mode === 'cut' ? { hr: 0.7, hp: -0.2, soot: 1 } : mode === 'home' ? { open: 1, flap: 0.8, tip: -0.3 } : undefined)
   return (
     <>
-      <PageHead kite="fly" title={{ en: 'Fly over a real year.', ur: 'ایک اصل سال کے اوپر اڑائیں۔' }} desc={{ en: 'The smoke below you is your district’s air, day by day. Keep the kite above it.', ur: 'نیچے کا دھواں آپ کے ضلع کی ہوا ہے، دن بہ دن۔ پتنگ کو اس کے اوپر رکھیں۔' }} />
+      <PageHead kind="fly" title={{ en: 'Fly over a real year.', ur: 'ایک اصل سال کے اوپر اڑائیں۔' }} desc={{ en: 'The smoke below you is your district’s air, day by day. Keep the kite above it.', ur: 'نیچے کا دھواں آپ کے ضلع کی ہوا ہے، دن بہ دن۔ پتنگ کو اس کے اوپر رکھیں۔' }} />
       <section className="wrap" id="game">
         <div className="mb-4 flex flex-wrap items-end gap-3"><div className="w-full max-w-xs"><DistrictSelect id="fly-d" sel={sel} onSel={pick} label={{ en: 'District', ur: 'ضلع' }} /></div><div className="seg2" role="group" aria-label={l({ en: 'Year', ur: 'سال' })}>{[2025, 2026].map((y) => <button key={y} aria-pressed={y === year} onClick={() => { setYear(y); setMode('ready') }}>{y}</button>)}</div></div>
         <div ref={stage} className="fly" data-mode={mode} dir="ltr">
@@ -121,6 +124,7 @@ export default function Fly() {
           <div className="fly-hud" dir={lang === 'ur' ? 'rtl' : 'ltr'} aria-hidden="true"><span ref={dateEl}>{fmtDate(pIso(a), lang)}</span><b dir="ltr"><span ref={valEl}>{v[0]}</span><small>µg/m³</small></b><span className="fly-cloth" title={l({ en: 'Cloth left', ur: 'باقی کپڑا' })}><i ref={cloth} /></span></div>
           {mode !== 'fly' && (
             <div className="fly-card" dir={lang === 'ur' ? 'rtl' : 'ltr'} aria-live="polite">
+              {me ? <img className="fly-me" src={me} width={116} height={116} alt="" /> : <span className="fly-me" />}
               {mode === 'ready' ? (
                 <><p className="display">{l({ en: 'Hold to climb. Let go to sink.', ur: 'اوپر جانے کے لیے دبائے رکھیں۔ نیچے آنے کے لیے چھوڑ دیں۔' })}</p><p>{l({ en: 'Smoke wears out the cloth. When it is gone, the string snaps.', ur: 'دھواں کپڑا گھسا دیتا ہے۔ کپڑا ختم تو ڈور کٹ گئی۔' })}</p><button className="btn" onClick={start}><Icon name="play" size={18} /><span>{l({ en: `Fly over ${D.en}, ${year}`, ur: `${D.ur}، ${year} پر اڑائیں` })}</span></button></>
               ) : (
@@ -131,7 +135,7 @@ export default function Fly() {
             </div>
           )}
         </div>
-        <p className="mt-4 max-w-[72ch]">{l({ en: `One step is one day. The top of the smoke is that day’s PM2.5, on the same fixed scale as the kites on Home, so a hard month here was a hard month to breathe. Small orange kites are open-sky days, at ${OPEN} µg/m³ or less, and they mend the cloth. ≈ marks PAQI’s estimates. The record ends on ${fmtDate(PMETA.last, 'en')}.`, ur: `ایک قدم ایک دن ہے۔ دھوئیں کی اونچائی اس دن کا PM2.5 ہے، اسی پیمانے پر جو ہوم کی پتنگوں کا ہے، یعنی یہاں کا مشکل مہینہ سانس لینے کے لیے بھی مشکل تھا۔ چھوٹی نارنجی پتنگیں کھلے آسمان کے دن ہیں، ${OPEN} مائیکروگرام یا کم، اور وہ کپڑا ٹھیک کرتی ہیں۔ ≈ PAQI کے تخمینے کا نشان ہے۔ ریکارڈ ${fmtDate(PMETA.last, 'ur')} پر ختم ہوتا ہے۔` })} <SourceChip id="paqi-data" /></p>
+        <p className="mt-4 max-w-[72ch]">{l({ en: `One step is one day. The top of the smoke is that day’s PM2.5, on the same fixed scale as the kites on Home, so a hard month here was a hard month to breathe. Small suns are open-sky days, at ${OPEN} µg/m³ or less, and they mend the cloth. ≈ marks PAQI’s estimates. The record ends on ${fmtDate(PMETA.last, 'en')}.`, ur: `ایک قدم ایک دن ہے۔ دھوئیں کی اونچائی اس دن کا PM2.5 ہے، اسی پیمانے پر جو ہوم کی پتنگوں کا ہے، یعنی یہاں کا مشکل مہینہ سانس لینے کے لیے بھی مشکل تھا۔ چھوٹے سورج کھلے آسمان کے دن ہیں، ${OPEN} مائیکروگرام یا کم، اور وہ کپڑا ٹھیک کرتے ہیں۔ ≈ PAQI کے تخمینے کا نشان ہے۔ ریکارڈ ${fmtDate(PMETA.last, 'ur')} پر ختم ہوتا ہے۔` })} <SourceChip id="paqi-data" /></p>
       </section>
       <NextPage to="/my-air" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'What did you breathe?', ur: 'آپ نے کیا سانس لیا؟' }} />
     </>

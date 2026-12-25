@@ -4,7 +4,7 @@ import { useLang } from '../i18n'
 import { Seen } from '../motion'
 import { openCount } from './Hero'
 import { SourceChip } from './Bits'
-import { LogoMark } from './Logo'
+import { Sun } from './Logo'
 
 export function SkyLeague({ onSel }: { onSel: (i: number) => void }) {
   const { l } = useLang()
@@ -16,7 +16,7 @@ export function SkyLeague({ onSel }: { onSel: (i: number) => void }) {
         {some.map((r, k) => (
           <li key={r.d.id}><button onClick={() => onSel(r.i)}>
             <span className="league-n">{l(r.d)}</span>
-            <span className="league-t" aria-hidden="true">{Array.from({ length: r.n }, (_, j) => <i key={j} className="up" style={{ ['--d' as string]: `${k * 30 + j * 20}ms` }}><LogoMark size={22} /></i>)}</span>
+            <span className="league-t" aria-hidden="true">{Array.from({ length: r.n }, (_, j) => <i key={j} className="up" style={{ ['--d' as string]: `${k * 30 + j * 20}ms`, ['--n' as string]: j }}><Sun size={19} /></i>)}</span>
             <span className="num" dir="ltr">{r.n}</span>
           </button></li>
         ))}

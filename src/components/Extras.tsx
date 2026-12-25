@@ -9,7 +9,8 @@ import { BANDS, Glyph, bandOf } from '../bands'
 import { DAYS, META, MONTHS_LABEL, SEASON, YEARS } from '../data/aq'
 import { fmtDate } from '../data/sources'
 import { Icon, SourceChip } from './Bits'
-import { LogoMark } from './Logo'
+import { Mark } from './Logo'
+import { KiteShape, type KiteKind } from './KiteShapes'
 
 const VAL = new Map(DAYS)
 
@@ -33,16 +34,17 @@ export function Contents({ items }: { items: { id: string; t: Bi }[] }) {
 }
 
 /* ------------------------------ next page ------------------------------ */
+const KIND: Record<string, KiteKind> = { '/punjab': 'punjab', '/my-air': 'air', '/ledger': 'record', '/causes': 'causes', '/protect': 'protect', '/ulez': 'ulez', '/classroom': 'class', '/about': 'about', '/fly': 'fly' }
 export function NextPage({ to, title, kicker }: { to: string; title: Bi; kicker: Bi }) {
   const { l } = useLang()
   return (
     <section className="wrap pt-[clamp(3rem,8vh,6rem)]">
       <Reveal>
         <Link to={to} className="next-page">
-          <span className="next-kite" aria-hidden="true"><span><LogoMark size={92} light /><svg width="60" height="420" viewBox="0 0 60 420"><path d="M30 0C44 90 8 190 26 420" fill="none" stroke="#fff6e4" strokeOpacity=".6" strokeWidth="1.5" /></svg></span></span>
           <span className="mono relative">{l(kicker)}</span>
           <span className="relative flex items-end justify-between gap-6">
             <span className="display text-[clamp(2rem,6vw,4.4rem)]">{l(title)}</span>
+            <span className="next-art" aria-hidden="true"><svg viewBox="-100 -90 200 180" className="ks" data-run="1">{to === '/' ? <g transform="translate(-74 -76) scale(3.1)"><Mark light /></g> : <KiteShape kind={KIND[to] ?? 'about'} />}</svg></span>
             <span className="arrow text-[clamp(2rem,5vw,3.6rem)] leading-none" aria-hidden="true">→</span>
           </span>
         </Link>

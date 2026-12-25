@@ -1,4 +1,4 @@
-import { Component, Suspense, lazy, useEffect, type ReactNode } from 'react'
+import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
 import { HashRouter, MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 
 // The hosted preview cannot use #/paths, so it keeps the route in memory.
@@ -9,12 +9,14 @@ import { ClarityProvider, useClarity } from './clarity'
 import { PatternDefs } from './bands'
 import { Footer, Nav } from './components/Chrome'
 import { SmokeScreen } from './components/SmokeScreen'
-import { KiteLine } from './components/KiteLine'
 import { Sky } from './components/Sky'
 import Home from './pages/Home'
 import { Palette, ToTop } from './components/Palette'
 import { pauseOffscreen } from './ticker'
 import { Flush } from './components/Flush'
+import { gusts } from './gust'
+
+const Me = lazy(() => import('./me/Me'))
 
 // Every page but Home loads on demand, then quietly in advance once the browser is idle.
 const load = {
@@ -65,8 +67,8 @@ function Pages() {
           id="main"
           key={loc.pathname}
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { delay: reduced ? 0 : 0.06, duration: 0.4 } }}
-          exit={{ opacity: 0, transition: { delay: reduced ? 0 : 0.18, duration: 0.24 } }}
+          animate={{ opacity: 1, transition: { delay: reduced ? 0 : 0.1, duration: reduced ? 0.2 : 0.7, ease: [0.33, 0, 0.2, 1] } }}
+          exit={{ opacity: 0, transition: { delay: reduced ? 0 : 0.1, duration: reduced ? 0.2 : 0.42, ease: [0.4, 0, 0.6, 1] } }}
         >
           <Net say={l({ en: 'This page did not open properly.', ur: 'یہ صفحہ ٹھیک سے نہیں کھلا۔' })} again={l({ en: 'Load it again', ur: 'دوبارہ لوڈ کریں' })}>
           <Suspense fallback={<div style={{ minHeight: '100svh' }} />}>
@@ -91,10 +93,18 @@ function Pages() {
   )
 }
 
+/** Ghutroo arrives once the page is up, so he never slows the first look. */
+function MeLater() {
+  const [on, setOn] = useState(false)
+  useEffect(() => { const id = window.setTimeout(() => setOn(true), 1800); return () => clearTimeout(id) }, [])
+  return on ? <Suspense fallback={null}><Me /></Suspense> : null
+}
+
 function Shell() {
   const { t } = useLang()
   usePrefetch()
   useEffect(pauseOffscreen, [])
+  useEffect(gusts, [])
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-[var(--color-ink)] focus:px-4 focus:py-2 focus:text-[var(--color-pearl)]">
@@ -103,12 +113,12 @@ function Shell() {
       <PatternDefs />
       <Sky />
       <Nav />
-      <KiteLine />
       <Palette />
       <ToTop />
       <Pages />
       <Footer />
       <SmokeScreen />
+      <MeLater />
     </>
   )
 }

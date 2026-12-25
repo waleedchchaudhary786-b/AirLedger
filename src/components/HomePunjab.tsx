@@ -27,7 +27,7 @@ export default function HomePunjab() {
   const [run, setRun] = useState(0)
   useEffect(() => {
     if (!seen || reduced) return
-    const id = setInterval(() => !moving() && setI((p) => { if (p >= PN - 1) { clearInterval(id); return p } return p + 1 }), 130)
+    const id = setInterval(() => !moving() && setI((p) => { if (p >= PN - 1) { clearInterval(id); return p } return p + 1 }), 350)
     return () => clearInterval(id)
   }, [seen, reduced, run])
   const v = DISTRICTS[sel].v[i], b = bandOf(v)

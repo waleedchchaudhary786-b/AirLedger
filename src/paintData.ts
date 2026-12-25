@@ -2,7 +2,7 @@ import { OPEN, BRAND } from './brand'
 import { BANDS, bandOf } from './bands'
 import { MONTHS_LABEL } from './data/months'
 import { pIndex, type District } from './data/punjab'
-import { drawKite, heightOf, paintRoofs, paintSky, seeded, sheet } from './paint'
+import { drawKite, drawSun, heightOf, paintRoofs, paintSky, seeded, sheet } from './paint'
 
 /* ------------------------------ a year of brush strokes ------------------------------ */
 export type Cell = { i: number; m: number; d: number; v: number | null }
@@ -15,7 +15,7 @@ export function cells(D: District, year: number): Cell[] {
   return out
 }
 export const dabColor = (v: number) => (v <= OPEN ? '#2f8f83' : bandOf(v).i === 0 ? '#2f8f83' : BANDS[bandOf(v).i].color)
-/** One day, one brush stroke, taller for dirtier air. An open-sky day also carries a small kite. */
+/** One day, one brush stroke, taller for dirtier air. An open-sky day also carries a small sun. */
 export function drawDab(x: CanvasRenderingContext2D, v: number | null, X: number, Y: number, W: number, H: number, k: number, f = 1) {
   const cx = X + W / 2, R = seeded(97 + k * 131)
   if (v == null) { x.fillStyle = 'rgba(23,53,47,.22)'; x.beginPath(); x.arc(cx, Y + H - 4, 1.6, 0, 7); x.fill(); return }
@@ -24,7 +24,7 @@ export function drawDab(x: CanvasRenderingContext2D, v: number | null, X: number
   x.lineCap = 'round'; x.strokeStyle = dabColor(v)
   for (let j = 0; j < 3; j++) { const o = (R() - 0.5) * W * 0.3; x.globalAlpha = [0.95, 0.5, 0.4][j]; x.lineWidth = Math.max(2, W * [0.36, 0.2, 0.15][j]); x.beginPath(); x.moveTo(cx + o, y1 - x.lineWidth / 2); x.quadraticCurveTo(cx + o + (R() - 0.5) * 3, y1 - h / 2, cx + o * 0.4 + (R() - 0.5) * 2, y1 - h + x.lineWidth / 2); x.stroke() }
   x.globalAlpha = 1
-  if (v <= OPEN && f === 1) { const s = Math.min(W * 0.46, 7); x.fillStyle = '#b8323a'; x.beginPath(); x.moveTo(cx, Y + 1); x.lineTo(cx + s, Y + 1 + s); x.lineTo(cx, Y + 1 + 2 * s); x.lineTo(cx - s, Y + 1 + s); x.fill() }
+  if (v <= OPEN && f === 1) { const s = Math.min(W * 0.6, 8); drawSun(x, cx, Y + 1 + s, s) }
 }
 
 /* ------------------------------ poster ------------------------------ */

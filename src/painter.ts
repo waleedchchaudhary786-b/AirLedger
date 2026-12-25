@@ -1,6 +1,6 @@
 import { paintRoofs, paintSky, paintTexture } from './paint'
 
-export type Job = { kind: 'clear' | 'smog' | 'clouds' | 'baked' | 'texture'; w: number; h: number } | { kind: 'roofs'; w: number; h: number; far: number; near: number }
+export type Job = { kind: 'clear' | 'late' | 'smog' | 'clouds' | 'baked' | 'texture'; w: number; h: number } | { kind: 'roofs'; w: number; h: number; far: number; near: number }
 type Done = { bmp: ImageBitmap; tops: number[][] }
 let w: Worker | null = null, dead = false, id = 0
 const wait = new Map<number, (d: Done | null) => void>()

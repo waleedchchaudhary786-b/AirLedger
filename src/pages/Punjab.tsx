@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useClarity, useClarityRange } from '../clarity'
 import { useLang } from '../i18n'
-import { SmokeNumber, Reveal, Hoist } from '../motion'
+import { Later, SmokeNumber, Reveal, Hoist } from '../motion'
 import { BANDS, bandOf } from '../bands'
 import { DISTRICTS, FACTS, PMETA, PMONTHS, PN, PROV, PROV_M, pIndex, pIso, project, saveDistrict, savedDistrict } from '../data/punjab'
 import { monthLabel } from '../data/months'
@@ -165,11 +165,11 @@ function Compare({ sel }: { sel: number }) {
   )
 }
 
-/** The province as a kite: 36 paper pieces blow in and join up. The colours are only paper, not readings. */
+/** The province: 36 paper pieces blow in and join up. The colours are only paper, not readings. */
 const PAPER = ['#b8323a', '#e9a06b', '#fff6e4', '#7c2f55', '#2f8f83']
-function MapKite() {
+function MapArt() {
   const s = 150 / Math.max(PMETA.w, PMETA.h)
-  return <g transform={`scale(${s}) translate(${-PMETA.w / 2} ${-PMETA.h / 2})`} stroke="#17352f" strokeWidth="7" strokeLinejoin="round">{DISTRICTS.map((d, i) => <path key={d.id} d={d.d} fill={PAPER[(i * 3) % 5]} className="mapkite" style={{ ['--x' as string]: `${((i * 137) % 900) - 1100}px`, ['--y' as string]: `${((i * 211) % 1300) - 500}px`, ['--r' as string]: `${((i * 77) % 240) - 120}deg`, animationDelay: `${0.5 + ((i * 7) % 36) * 0.035}s` }} />)}</g>
+  return <g transform={`scale(${s}) translate(${-PMETA.w / 2} ${-PMETA.h / 2})`} stroke="#17352f" strokeWidth="7" strokeLinejoin="round">{DISTRICTS.map((d, i) => <path key={d.id} d={d.d} fill={PAPER[(i * 3) % 5]} className="mappiece" style={{ ['--x' as string]: `${((i * 137) % 900) - 1100}px`, ['--y' as string]: `${((i * 211) % 1300) - 500}px`, ['--r' as string]: `${((i * 77) % 240) - 120}deg`, animationDelay: `${0.5 + ((i * 7) % 36) * 0.035}s` }} />)}</g>
 }
 
 export default function Punjab() {
@@ -179,8 +179,9 @@ export default function Punjab() {
   const setSel = useCallback((i: number) => { setS(i); saveDistrict(DISTRICTS[i].id) }, [])
   return (
     <>
-      <PageHead kite="punjab" art={<MapKite />} title={{ en: 'Thirty-six districts, one sky.', ur: 'چھتیس اضلاع، ایک آسمان۔' }} desc={{ en: `Every district of Punjab, every day from 1 January 2025 to ${fmtDate(PMETA.last, 'en')}. Press play and watch the smog arrive.`, ur: `پنجاب کا ہر ضلع، 1 جنوری 2025 سے ${fmtDate(PMETA.last, 'ur')} تک ہر دن۔ چلائیں اور سموگ کو آتا دیکھیں۔` }} />
+      <PageHead kind="punjab" art={<MapArt />} title={{ en: 'Thirty-six districts, one sky.', ur: 'چھتیس اضلاع، ایک آسمان۔' }} desc={{ en: `Every district of Punjab, every day from 1 January 2025 to ${fmtDate(PMETA.last, 'en')}. Press play and watch the smog arrive.`, ur: `پنجاب کا ہر ضلع، 1 جنوری 2025 سے ${fmtDate(PMETA.last, 'ur')} تک ہر دن۔ چلائیں اور سموگ کو آتا دیکھیں۔` }} />
       <Contents items={[{ id: 'map', t: { en: 'Map', ur: 'نقشہ' } }, { id: 'race', t: { en: 'Ranking', ur: 'درجہ بندی' } }, { id: 'live', t: { en: 'Now and next', ur: 'ابھی اور آگے' } }, { id: 'facts', t: { en: 'In numbers', ur: 'اعداد میں' } }, { id: 'open', t: { en: 'Open-sky days', ur: 'کھلے آسمان کے دن' } }, { id: 'compare', t: { en: 'Compare', ur: 'موازنہ' } }, { id: 'method', t: { en: 'Method', ur: 'طریقہ' } }]} />
+      <Later>
       <Explorer sel={sel} setSel={setSel} />
       <section id="live" className="wrap scroll-mt-24 py-[clamp(3rem,8vh,6rem)]">
         <Reveal><SectionHead title={{ en: 'What the model expects.', ur: 'ماڈل کیا توقع رکھتا ہے۔' }} /></Reveal>
@@ -189,7 +190,7 @@ export default function Punjab() {
       </section>
       <Facts />
       <section id="open" className="wrap scroll-mt-24 py-[clamp(3rem,8vh,6rem)]">
-        <Reveal><SectionHead title={{ en: 'Who saw an open sky in 2026?', ur: '2026 میں کھلا آسمان کسے ملا؟' }} body={{ en: 'One kite is one day at or under 15 µg/m³, the WHO daily guideline. Tap a district to load it on the map.', ur: 'ایک پتنگ ایک دن ہے جب ہوا 15 مائیکروگرام یا کم رہی، یعنی عالمی ادارۂ صحت کی روزانہ حد میں۔ نقشے پر لانے کے لیے ضلع دبائیں۔' }} /></Reveal>
+        <Reveal><SectionHead title={{ en: 'Who saw an open sky in 2026?', ur: '2026 میں کھلا آسمان کسے ملا؟' }} body={{ en: 'One sun is one day at or under 15 µg/m³, the WHO daily guideline. Tap a district to load it on the map.', ur: 'ایک سورج ایک دن ہے جب ہوا 15 مائیکروگرام یا کم رہی، یعنی عالمی ادارۂ صحت کی روزانہ حد میں۔ نقشے پر لانے کے لیے ضلع دبائیں۔' }} /></Reveal>
         <SkyLeague onSel={(i) => { setSel(i); document.getElementById('map')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }} />
       </section>
       <Compare sel={sel} />
@@ -204,6 +205,7 @@ export default function Punjab() {
         <div className="mt-5 flex flex-wrap gap-2"><SourceChip id="paqi-data" /><SourceChip id="smog-replay" /><SourceChip id="wfp-bounds" /><SourceChip id="epd-h1-2026" /></div>
       </section>
       <NextPage to="/my-air" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'What did you breathe?', ur: 'آپ نے کیا سانس لیا؟' }} />
+      </Later>
     </>
   )
 }

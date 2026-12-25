@@ -10,6 +10,12 @@ import { SETTLE } from '../motion'
 type Cmd = { id: string; label: Bi; hint: Bi; icon: IconName; run: () => void }
 
 /** Press Ctrl or Cmd + K (or /) to jump anywhere. Arrow keys and Enter work. */
+/** A page builds its long part a moment after its head, so wait for the place to exist. */
+export function whenThere(id: string, then: (el: HTMLElement) => void, tries = 24) {
+  const el = document.getElementById(id)
+  if (el) then(el); else if (tries) window.setTimeout(() => whenThere(id, then, tries - 1), 100)
+}
+
 export function Palette() {
   const [open, setOpen] = useState(false)
   const [q, setQ] = useState('')
@@ -24,13 +30,11 @@ export function Palette() {
     (path: string, anchor?: string) => {
       setOpen(false)
       const jump = () => {
-        if (!anchor) return
-        const el = document.getElementById(anchor)
-        if (el) scrollToY(el.getBoundingClientRect().top + window.scrollY - 90)
+        if (anchor) whenThere(anchor, (el) => scrollToY(el.getBoundingClientRect().top + window.scrollY - 90))
       }
       if (loc.pathname !== path) {
         nav(path)
-        window.setTimeout(jump, 700)
+        window.setTimeout(jump, 1000)
       } else jump()
     },
     [loc.pathname, nav, scrollToY],
@@ -64,6 +68,7 @@ export function Palette() {
       { id: 'about', label: { en: 'About and sources', ur: 'تعارف اور ماخذ' }, hint: { en: 'Page', ur: 'صفحہ' }, icon: 'link', run: () => go('/about') },
       { id: 'lang', label: lang === 'en' ? { en: 'Switch to Urdu', ur: 'اردو میں بدلیں' } : { en: 'Switch to English', ur: 'انگریزی میں بدلیں' }, hint: { en: 'Language', ur: 'زبان' }, icon: 'spark', run: () => { setLang(lang === 'en' ? 'ur' : 'en'); setOpen(false) } },
       { id: 'calm', label: calm ? { en: 'Resume motion', ur: 'حرکت دوبارہ شروع کریں' } : { en: 'Hold your breath (pause motion)', ur: 'سانس روکیں (حرکت روکیں)' }, hint: { en: 'Motion', ur: 'حرکت' }, icon: calm ? 'play' : 'pause', run: () => { setCalm(!calm); setOpen(false) } },
+      { id: 'me', label: { en: 'Dress Ghutroo the pigeon', ur: 'غٹرو کبوتر کو سجائیں' }, hint: { en: 'Play', ur: 'کھیل' }, icon: 'pencil', run: () => { setOpen(false); window.dispatchEvent(new CustomEvent('lal:me', { detail: { dress: true } })) } },
       { id: 'smoke', label: { en: 'Bring back the smoke screen', ur: 'دھوئیں کا پردہ واپس لائیں' }, hint: { en: 'Play', ur: 'کھیل' }, icon: 'smoke', run: () => { setOpen(false); openSmoke({ mode: 'intro' }) } },
       { id: 'copy', label: { en: 'Copy link to this page', ur: 'اس صفحے کا لنک نقل کریں' }, hint: { en: 'Share', ur: 'شیئر' }, icon: 'copy', run: () => { try { navigator.clipboard.writeText(window.location.href) } catch { /* ignore */ } setOpen(false) } },
     ],

@@ -4,8 +4,8 @@ import { SKYLINE } from '../components/Skyline'
 import { NextPage } from '../components/Extras'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
-import { Reveal, SETTLE, useReduced } from '../motion'
-import { CopyButton, Icon, PageHead, SectionHead, SourceChip, Term, type IconName } from '../components/Bits'
+import { Later, Reveal, SETTLE, useReduced } from '../motion'
+import { CopyButton, Icon, Lead, PageHead, SectionHead, SourceChip, Term, type IconName } from '../components/Bits'
 
 const Draft = () => {
   const { l } = useLang()
@@ -238,19 +238,20 @@ export default function Ulez() {
   const { l } = useLang()
   return (
     <>
-      <PageHead kite="ulez" title={{ en: 'What would a ULEZ do here?', ur: 'یہاں ULEZ کیا کرے گا؟' }} desc={{ en: 'London charges older, more polluting vehicles to drive in. This page explains how, in plain words, and lets you design a version for Lahore.', ur: 'لندن پرانی اور زیادہ آلودگی پھیلانے والی گاڑیوں سے شہر میں چلنے کا چارج لیتا ہے۔ یہ صفحہ سادہ الفاظ میں بتاتا ہے کہ کیسے، اور آپ کو لاہور کے لیے اپنا ورژن بنانے دیتا ہے۔' }} />
+      <PageHead kind="ulez" title={{ en: 'What would a ULEZ do here?', ur: 'یہاں ULEZ کیا کرے گا؟' }} desc={{ en: 'London charges older, more polluting vehicles to drive in. This page explains how, in plain words, and lets you design a version for Lahore.', ur: 'لندن پرانی اور زیادہ آلودگی پھیلانے والی گاڑیوں سے شہر میں چلنے کا چارج لیتا ہے۔ یہ صفحہ سادہ الفاظ میں بتاتا ہے کہ کیسے، اور آپ کو لاہور کے لیے اپنا ورژن بنانے دیتا ہے۔' }} />
+      <Later>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
         <Reveal><SectionHead title={{ en: 'Drive in, get read, pay or pass.', ur: 'اندر آئیں، پلیٹ پڑھی جائے، ادا کریں یا گزر جائیں۔' }} body={{ en: 'ULEZ stands for Ultra Low Emission Zone. It is an area where vehicles must meet an emissions standard or pay a daily charge.', ur: 'ULEZ کا مطلب ہے الٹرا لو ایمیشن زون۔ یہ ایسا علاقہ ہے جہاں گاڑیوں کو اخراج کا معیار پورا کرنا ہوتا ہے یا روزانہ چارج دینا پڑتا ہے۔' }} /></Reveal>
         <Reveal><Scene /></Reveal>
       </section>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
         <Reveal><SectionHead title={{ en: 'Because smog is a cost nobody pays.', ur: 'کیونکہ سموگ ایسا خرچ ہے جو کوئی ادا نہیں کرتا۔' }} /></Reveal>
-        <Reveal><div className="panel p-6"><p className="max-w-[64ch] text-[1.08rem]">{l({ en: 'When a driver burns fuel, the driver gets the trip but the neighbours breathe the smoke. Economists call this an externality (a cost that lands on other people). A daily charge is a price signal that makes the driver count that cost too.', ur: 'جب ڈرائیور ایندھن جلاتا ہے تو سفر ڈرائیور کا ہوتا ہے مگر دھواں پڑوسی سانس میں لیتے ہیں۔ ماہرینِ معاشیات اسے بیرونی اثر کہتے ہیں (ایسا خرچ جو دوسروں پر پڑے)۔ روزانہ چارج قیمت کا اشارہ ہے جو ڈرائیور سے اس خرچ کا حساب بھی لگواتا ہے۔' })}</p>
-          <p className="mt-4 flex flex-wrap gap-3">{[{ w: { en: 'externality', ur: 'بیرونی اثر' }, d: { en: 'A cost or benefit that lands on people who did not choose it.', ur: 'ایسا خرچ یا فائدہ جو ان لوگوں پر پڑے جنہوں نے اسے چنا نہیں۔' } }, { w: { en: 'price signal', ur: 'قیمت کا اشارہ' }, d: { en: 'A price that nudges people toward a different choice.', ur: 'ایسی قیمت جو لوگوں کو مختلف انتخاب کی طرف دھکیلے۔' } }, { w: { en: 'regressive', ur: 'رجعتی' }, d: { en: 'Takes a bigger share from people with less money.', ur: 'کم پیسوں والوں سے بڑا حصہ لیتا ہے۔' } }, { w: { en: 'enforcement', ur: 'نفاذ' }, d: { en: 'How a rule is checked and backed up with penalties.', ur: 'قاعدے کی جانچ اور جرمانوں سے اس پر عمل کرانے کا طریقہ۔' } }, { w: { en: 'compliant', ur: 'معیار پر پورا' }, d: { en: 'Meets the standard, so no charge.', ur: 'معیار پر پورا، اس لیے کوئی چارج نہیں۔' } }].map((x, i) => <Term key={i} word={x.w} def={x.d} />)}</p><div className="mt-4 flex flex-wrap gap-2"><SourceChip id="imf-externalities" /><SourceChip id="taxfoundation-regressive" /><SourceChip id="tfl-signs" /></div></div></Reveal>
+        <Reveal><Lead art="causes" text={{ en: 'When a driver burns fuel, the driver gets the trip but the neighbours breathe the smoke. Economists call this an externality (a cost that lands on other people). A daily charge is a price signal that makes the driver count that cost too.', ur: 'جب ڈرائیور ایندھن جلاتا ہے تو سفر ڈرائیور کا ہوتا ہے مگر دھواں پڑوسی سانس میں لیتے ہیں۔ ماہرینِ معاشیات اسے بیرونی اثر کہتے ہیں (ایسا خرچ جو دوسروں پر پڑے)۔ روزانہ چارج قیمت کا اشارہ ہے جو ڈرائیور سے اس خرچ کا حساب بھی لگواتا ہے۔' }}>
+          <p className="mt-4 flex flex-wrap gap-3">{[{ w: { en: 'externality', ur: 'بیرونی اثر' }, d: { en: 'A cost or benefit that lands on people who did not choose it.', ur: 'ایسا خرچ یا فائدہ جو ان لوگوں پر پڑے جنہوں نے اسے چنا نہیں۔' } }, { w: { en: 'price signal', ur: 'قیمت کا اشارہ' }, d: { en: 'A price that nudges people toward a different choice.', ur: 'ایسی قیمت جو لوگوں کو مختلف انتخاب کی طرف دھکیلے۔' } }, { w: { en: 'regressive', ur: 'رجعتی' }, d: { en: 'Takes a bigger share from people with less money.', ur: 'کم پیسوں والوں سے بڑا حصہ لیتا ہے۔' } }, { w: { en: 'enforcement', ur: 'نفاذ' }, d: { en: 'How a rule is checked and backed up with penalties.', ur: 'قاعدے کی جانچ اور جرمانوں سے اس پر عمل کرانے کا طریقہ۔' } }, { w: { en: 'compliant', ur: 'معیار پر پورا' }, d: { en: 'Meets the standard, so no charge.', ur: 'معیار پر پورا، اس لیے کوئی چارج نہیں۔' } }].map((x, i) => <Term key={i} word={x.w} def={x.d} />)}</p><div className="mt-4 flex flex-wrap gap-2"><SourceChip id="imf-externalities" /><SourceChip id="taxfoundation-regressive" /><SourceChip id="tfl-signs" /></div></Lead></Reveal>
       </section>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
         <Reveal><SectionHead title={{ en: 'The real rules, with sources.', ur: 'اصل قواعد، ماخذ کے ساتھ۔' }} /></Reveal>
-        <ol className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">{LONDON.map((r, i) => <Reveal key={i} delay={(i % 2) * 0.08}><li className="panel h-full p-5"><p className="mono">{l(r.when)}</p><p className="mt-2 text-[1.04rem]">{l(r.t)}</p><div className="mt-3"><SourceChip id={r.src} /></div></li></Reveal>)}</ol>
+        <ol className="m-0 grid list-none gap-4 p-0 md:grid-cols-2 md:[&>:last-child:nth-child(odd)]:col-span-2">{LONDON.map((r, i) => <Reveal key={i} delay={(i % 2) * 0.08}><li className="panel h-full p-5"><p className="mono">{l(r.when)}</p><p className="mt-2 text-[1.04rem]">{l(r.t)}</p><div className="mt-3"><SourceChip id={r.src} /></div></li></Reveal>)}</ol>
       </section>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
         <Reveal><SectionHead title={{ en: 'How big is the charge, really?', ur: 'چارج واقعی کتنا بڑا ہے؟' }} /></Reveal>
@@ -269,6 +270,7 @@ export default function Ulez() {
         <Quiz />
       </section>
       <NextPage to="/classroom" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Take it to class.', ur: 'اسے کلاس میں لے جائیں۔' }} />
+      </Later>
     </>
   )
 }

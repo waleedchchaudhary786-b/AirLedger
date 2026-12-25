@@ -18,24 +18,13 @@ const M: { q: Bi; ok: 'yes' | 'no' | 'half'; a: Bi; src: string[] }[] = [
 ]
 const V: Record<string, Bi> = { yes: { en: 'True.', ur: 'درست۔' }, no: { en: 'Not true.', ur: 'غلط۔' }, half: { en: 'Only partly.', ur: 'صرف کچھ حد تک۔' } }
 
-/** A right answer cuts the other kite's string. "Bo kata!" is what the rooftops shout when that happens. A wrong one costs you yours. */
-function BoKata({ won }: { won: boolean }) {
-  const { l, lang } = useLang()
-  const ur = lang === 'ur'
-  const kite = (c: string, cap: string) => <><path d="M0 -38 38 0 0 38 -38 0Z" fill={c} /><path d="M0 -38 16 -22 0 -6 -16 -22Z" fill={cap} /><path d="M0 -38V38M-38 0Q0 -28 38 0" fill="none" stroke="#17352f" strokeWidth="2" /><path d="M0 36 13 55H-13Z" fill={c} /></>
-  const T = won ? 3.4 : 2.3, hit = won ? 0.29 : 0.42
+/** A right answer clears the card: the sun comes out. A wrong one blows smoke across it. */
+function Weather({ won }: { won: boolean }) {
   return (
-    <div className="bokata" aria-hidden="true" dir="ltr">
-      <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice">
-        <motion.path d="M150 460Q210 330 300 190" fill="none" stroke="#fff6e4" strokeWidth="1.6" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.8, 0.8, 0] }} transition={{ duration: T, times: [0, 0.2, won ? 0.85 : hit, won ? 1 : hit + 0.04] }} />
-        <motion.path d="M470 460Q400 330 318 176" fill="none" stroke="#fff6e4" strokeWidth="1.6" initial={{ opacity: 0 }} animate={{ opacity: [0, 0.8, 0.8, 0] }} transition={{ duration: T, times: [0, 0.2, won ? hit : 0.85, won ? hit + 0.04 : 1] }} />
-        {[won, !won].map((stays, i) => (
-          <motion.g key={i} initial={{ x: i ? 660 : -60, y: 330, rotate: i ? -30 : 30 }}
-            animate={stays ? { x: i ? [660, 330, 380, 700] : [-60, 285, 170, -420], y: [330, 170, 104, 60], rotate: i ? [-30, -8, 12, -20] : [30, 8, -6, -12] } : { x: i ? [660, 325, 440, 520] : [-60, 290, 170, 90], y: [330, 170, 300, 520], rotate: i ? [-30, 0, 150, 330] : [30, 0, -150, -330] }}
-            transition={{ duration: T, times: [0, hit, 0.72, 1], ease: ['easeOut', stays ? 'easeInOut' : 'easeIn', 'easeIn'] }}>{!i && won && <motion.g initial={{ scaleX: 0, opacity: 0 }} animate={{ scaleX: 1, opacity: 1 }} transition={{ delay: T * hit + 0.12, duration: 0.5 }} style={{ transformBox: 'fill-box', transformOrigin: '0% 50%' }}><path d="M20 6 66 14" stroke="#fff6e4" strokeWidth="1.6" /><g className="bk-flag"><path d="M66 -20C100 -34 128 -6 164 -18S228 -34 262 -18L246 6 262 32C228 16 200 44 164 32S100 16 66 32Z" fill="#fff6e4" /><text x="156" y={ur ? 7 : 17} textAnchor="middle" fill="#b8323a" fontSize={ur ? 25 : 31} fontFamily={ur ? 'var(--font-ur-display)' : 'var(--font-display)'} direction={ur ? 'rtl' : 'ltr'}>{l({ en: 'Bo kata!', ur: 'بو کاٹا!' })}</text></g></motion.g>}{i ? kite('#e9a06b', '#7c2f55') : kite('#b8323a', '#fff6e4')}</motion.g>
-        ))}
-        {Array.from({ length: 9 }, (_, i) => <motion.path key={i} d="M0 -16V-30" stroke="#f3c4a0" strokeWidth="4" strokeLinecap="round" transform={`translate(308 172) rotate(${i * 40})`} initial={{ opacity: 0, pathLength: 0 }} animate={{ opacity: [0, 1, 0], pathLength: [0, 1, 1] }} transition={{ delay: T * hit - 0.05, duration: 0.45 }} />)}
-      </svg>
+    <div className="weather" data-won={won} aria-hidden="true">
+      {won
+        ? <><i className="wx-glow" /><svg className="wx-sun" viewBox="-60 -60 120 120"><g>{Array.from({ length: 12 }, (_, i) => <path key={i} d="M0 -38V-54" transform={`rotate(${i * 30})`} stroke="#f3c4a0" strokeWidth="5" strokeLinecap="round" />)}</g><circle r="28" fill="#e9a06b" /></svg></>
+        : [0, 1, 2, 3, 4, 5, 6].map((i) => <i key={i} className="wx-puff" style={{ insetInlineStart: `${i * 15 - 8}%`, animationDelay: `${((i * 37) % 60) / 100}s`, ['--s' as string]: 0.8 + ((i * 29) % 50) / 100 }} />)}
     </div>
   )
 }
@@ -50,7 +39,7 @@ export function Myths() {
   const score = ans.filter((a, i) => a === M[i].ok).length
   return (
     <div className="myth">
-      {got && !done && !reduced && !calm && <BoKata key={n} won={got === m.ok} />}
+      {got && !done && !reduced && !calm && <Weather key={n} won={got === m.ok} />}
       <div className="myth-p" role="img" aria-label={`${Math.min(n + 1, M.length)} / ${M.length}`}>{M.map((q, i) => <i key={i} data-s={ans[i] ? (ans[i] === q.ok ? 'hit' : 'miss') : i === n ? 'now' : ''} />)}</div>
       <AnimatePresence mode="wait" initial={false}>
         {done ? (
@@ -81,7 +70,7 @@ export function Myths() {
 /* ------------------------------ word list ------------------------------ */
 const W: { en: string; ur: string; d: Bi; src?: string }[] = [
   { en: 'PM2.5', ur: 'پی ایم 2.5', d: { en: 'Particles 2.5 micrometres wide or smaller, about thirty times thinner than a hair. Small enough to reach deep into the lungs.', ur: '2.5 مائیکرومیٹر یا اس سے چھوٹے ذرات، بال سے تقریباً تیس گنا باریک۔ اتنے چھوٹے کہ پھیپھڑوں کی گہرائی تک پہنچ جائیں۔' }, src: 'fastco-pm' },
-  { en: 'µg/m³', ur: 'مائیکروگرام فی مکعب میٹر', d: { en: 'Millionths of a gram of dust in a box of air one metre on each side. Every number on the kites is in this unit.', ur: 'ایک میٹر چوڑے، لمبے اور اونچے ہوا کے ڈبے میں گرد کے گرام کے دس لاکھویں حصے۔ پتنگوں پر ہر عدد اسی اکائی میں ہے۔' } },
+  { en: 'µg/m³', ur: 'مائیکروگرام فی مکعب میٹر', d: { en: 'Millionths of a gram of dust in a box of air one metre on each side. Every reading on this site is in this unit.', ur: 'ایک میٹر چوڑے، لمبے اور اونچے ہوا کے ڈبے میں گرد کے گرام کے دس لاکھویں حصے۔ اس سائٹ کی ہر پیمائش اسی اکائی میں ہے۔' } },
   { en: 'AQI', ur: 'اے کیو آئی', d: { en: 'Air Quality Index. It turns several pollutants into one score. An AQI of 300 is not 300 µg/m³, so never mix the two.', ur: 'ایئر کوالٹی انڈیکس۔ یہ کئی آلودگیوں کو ایک اسکور میں بدلتا ہے۔ 300 کا AQI 300 مائیکروگرام نہیں، اس لیے دونوں کو نہ ملائیں۔' }, src: 'epa-aqi-2024' },
   { en: 'Open-sky day', ur: 'کھلے آسمان کا دن', d: { en: 'Our own word. A day when PM2.5 stayed at 15 µg/m³ or less.', ur: 'ہمارا اپنا لفظ۔ وہ دن جب PM2.5 پندرہ مائیکروگرام یا کم رہا۔' }, src: 'who-2021' },
   { en: 'Smog', ur: 'سموگ', d: { en: 'Smoke and other pollution mixed with fog.', ur: 'دھند میں ملا دھواں اور دوسری آلودگی۔' }, src: 'fao-rsmog' },

@@ -6,7 +6,7 @@ import { NextPage } from '../components/Extras'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
 import { Accordion, CopyButton, Icon, PageHead, SectionHead, SourceChip } from '../components/Bits'
-import { Reveal } from '../motion'
+import { Later, Reveal } from '../motion'
 
 const QS: { q: Bi; hint: Bi; mins: [number, number, number] }[] = [
   { q: { en: 'When schools close because of smog, who gains and who loses?', ur: 'جب سموگ کی وجہ سے اسکول بند ہوں تو کسے فائدہ اور کسے نقصان ہوتا ہے؟' }, hint: { en: 'Think about children, parents who work, and students without internet.', ur: 'بچوں، کام کرنے والے والدین اور انٹرنیٹ کے بغیر طلبہ کے بارے میں سوچیں۔' }, mins: [1, 2, 2] },
@@ -106,7 +106,8 @@ export default function Classroom() {
   return (
     <>
       <div className="no-print">
-        <PageHead kite="class" title={{ en: 'One lesson, three questions.', ur: 'ایک سبق، تین سوال۔' }} desc={{ en: 'About 45 minutes. It works with or without a projector, and a printable worksheet is at the bottom.', ur: 'تقریباً 45 منٹ۔ پروجیکٹر کے ساتھ یا اس کے بغیر چلتا ہے، اور پرنٹ کے قابل ورک شیٹ نیچے ہے۔' }} />
+        <PageHead kind="class" title={{ en: 'One lesson, three questions.', ur: 'ایک سبق، تین سوال۔' }} desc={{ en: 'About 45 minutes. It works with or without a projector, and a printable worksheet is at the bottom.', ur: 'تقریباً 45 منٹ۔ پروجیکٹر کے ساتھ یا اس کے بغیر چلتا ہے، اور پرنٹ کے قابل ورک شیٹ نیچے ہے۔' }} />
+        <Later>
         <section className="wrap py-8"><div className="grid gap-3 md:grid-cols-3">{[{ i: 'book' as const, t: { en: 'Read the record page together', ur: 'ریکارڈ کا صفحہ مل کر پڑھیں' }, m: '10' }, { i: 'spark' as const, t: { en: 'Run the three questions', ur: 'تین سوالات چلائیں' }, m: '25' }, { i: 'check' as const, t: { en: 'Sort fact from opinion', ur: 'حقیقت اور رائے الگ کریں' }, m: '10' }].map((s, i) => <Reveal key={i} delay={i * 0.08}><div className="panel flex h-full items-center gap-4 p-5"><Icon name={s.i} size={26} /><div><p className="mono">{s.m} {l({ en: 'min', ur: 'منٹ' })}</p><p className="font-semibold">{l(s.t)}</p></div></div></Reveal>)}</div></section>
         <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]"><Reveal><SectionHead title={{ en: 'Keep the room on time.', ur: 'کمرے کو وقت پر رکھیں۔' }} /></Reveal><Reveal><Timer /></Reveal></section>
         <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]"><Reveal><SectionHead title={{ en: 'Three questions to flip.', ur: 'پلٹنے کے لیے تین سوال۔' }} /></Reveal><div className="grid gap-5 md:grid-cols-3">{QS.map((q, i) => <Reveal key={i} delay={i * 0.08}><Flip q={q} i={i} /></Reveal>)}</div><div className="mt-5"><CopyButton text={qText} label={{ en: 'Copy the questions', ur: 'سوالات نقل کریں' }} /></div></section>
@@ -116,6 +117,7 @@ export default function Classroom() {
         <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]"><Reveal><SectionHead title={{ en: 'Notes.', ur: 'نوٹس۔' }} /></Reveal><Accordion items={[{ q: { en: 'Is the chart real?', ur: 'کیا چارٹ اصلی ہے؟' }, a: { en: 'Yes. It shows real PM2.5 from the U.S. Consulate monitor in Lahore, May 2019 to February 2025. The data are preliminary, which is itself a good discussion point: what can we say with data that has not been fully checked?', ur: 'جی ہاں۔ یہ لاہور میں امریکی قونصل خانے کے مانیٹر کا اصل PM2.5 دکھاتا ہے، مئی 2019 سے فروری 2025 تک۔ ڈیٹا ابتدائی ہے، جو خود مباحثے کا اچھا نکتہ ہے: مکمل طور پر نہ جانچے گئے ڈیٹا سے ہم کیا کہہ سکتے ہیں؟' } }, { q: { en: 'How do I handle disagreement?', ur: 'اختلاف کو کیسے سنبھالوں؟' }, a: { en: 'Ask students to name the evidence behind a view before they argue it, and to point at the source chip it comes from. Question 2 has no single right answer.', ur: 'طلبہ سے کہیں کہ دلیل دینے سے پہلے اپنی رائے کا ثبوت بتائیں۔ سوال 2 کا کوئی ایک درست جواب نہیں۔' } }, { q: { en: 'Can students without devices join?', ur: 'کیا آلات کے بغیر طلبہ شریک ہو سکتے ہیں؟' }, a: { en: 'Yes. Print the worksheet below and run the questions aloud.', ur: 'جی ہاں۔ نیچے کی ورک شیٹ پرنٹ کریں اور سوالات زبانی چلائیں۔' } }]} /></section>
         <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]"><button className="btn" onClick={print}><Icon name="print" size={18} />{l({ en: 'Print the worksheet', ur: 'ورک شیٹ پرنٹ کریں' })}</button></section>
         <NextPage to="/about" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'How we know this.', ur: 'ہم یہ کیسے جانتے ہیں۔' }} />
+        </Later>
       </div>
       <div className="print-only wrap" ref={ref}>
         <h1 className="display text-[2rem]">{l({ en: 'Khula Aasman worksheet', ur: 'کھلا آسمان ورک شیٹ' })}</h1>

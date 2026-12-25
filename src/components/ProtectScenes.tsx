@@ -13,17 +13,17 @@ const MKA = 'C190 172 214 172 232 186 C250 202 256 226 256 250 V322',
   MK = [
     {
       out: [
-        ['M-300 96 C-120 96 40 130 112 150 C140 120 150 20 230 6 C300 -4 380 30 700 10', 30, 7],
-        ['M-300 180 C-160 170 0 176 94 186 C82 150 120 90 146 30 C164 -10 240 -30 700 -40', 38, 9],
-        ['M-300 250 C-120 240 30 220 98 206 C106 250 92 300 84 460', 28, 6],
-        ['M-300 330 C-160 300 20 264 102 222 C114 268 66 330 44 460', 36, 8],
+        ['M-300 96 C-120 96 40 130 136 144 C152 120 156 20 230 6 C300 -4 380 30 700 10', 30, 7],
+        ['M-300 180 C-160 170 0 176 118 184 C106 150 128 90 146 30 C164 -10 240 -30 700 -40', 38, 9],
+        ['M-300 250 C-120 240 30 220 119 206 C122 250 104 300 84 460', 28, 6],
+        ['M-300 330 C-160 300 20 264 124 226 C132 268 76 330 44 460', 36, 8],
       ],
       in: [[`M-300 196 C-160 194 20 192 110 192 C140 190 150 180 164 178 ${MKA}`, 230, 7]],
     },
     {
       out: [
-        ['M-300 180 C-160 170 0 176 106 186 C92 150 112 80 146 30 C164 -10 240 -30 700 -40', 38, 9],
-        ['M-300 236 C-120 230 30 220 108 210 C112 254 92 300 84 460', 30, 7],
+        ['M-300 180 C-160 170 0 176 118 186 C104 150 122 80 146 30 C164 -10 240 -30 700 -40', 38, 9],
+        ['M-300 236 C-120 230 30 220 117 210 C122 254 100 300 84 460', 30, 7],
       ],
       in: [
         [`M-300 84 C-120 80 60 92 140 122 C160 134 146 160 164 178 ${MKA}`, 30, 7],
@@ -117,27 +117,28 @@ export function Masks({ items: w }) {
           >
             {r === 0 && (
               <>
-                <path d="M218 182C250 160 292 124 322 100M212 214C242 226 276 228 302 222" stroke="#e9a06b" strokeWidth="6" />
-                <path d="M170 132C140 140 106 160 104 190C104 218 140 242 182 245C206 234 218 216 222 194C212 168 194 144 170 132Z" fill="#fffaf0" />
-                <path d="M105 192C140 184 186 186 221 194" strokeOpacity=".35" strokeWidth="2.5" />
-                <path d="M150 143 168 136" strokeWidth="6" />
+                <path d="M208 170C246 156 290 124 322 100M202 222C236 233 276 233 302 222" stroke="#e9a06b" strokeWidth="6" />
+                <path d="M168 133C153 140 139 151 134 166C129 182 130 206 138 222C146 236 164 244 184 243C204 232 215 214 214 194C212 168 194 146 168 133Z" fill="#fffaf0" />
+                <path d="M157 144C147 164 145 210 156 233M180 144C197 158 206 176 206 194C205 211 197 226 183 235" strokeOpacity=".35" strokeWidth="2.5" />
+                <text x="174" y="199" textAnchor="middle" fontSize="19" fontWeight="700" fontFamily="var(--font-sans)" fill="#17352f" stroke="none" style={{ direction: 'ltr' }}>N95</text>
+                <path d="M150 144C155 140 160 137 167 134" strokeWidth="6" />
               </>
             )}
             {r === 1 && (
               <>
                 <path d="M216 174C238 140 266 138 266 162C264 192 238 206 218 212" stroke="#9cc4b8" strokeWidth="4" />
-                <path d="M138 140C120 162 114 198 126 238C138 250 150 254 164 254L219 216C223 200 222 184 217 170C188 166 160 156 138 140Z" fill="#9cc4b8" fillOpacity=".94" />
-                <path d="M124 172C156 184 190 188 220 188M120 198C154 208 190 208 220 202" strokeOpacity=".45" strokeWidth="2.5" />
+                <path d="M152 138C144 150 134 160 131 172C127 192 128 214 136 232C146 244 156 250 168 250L219 216C223 200 222 184 217 170C192 168 168 156 152 138Z" fill="#9cc4b8" fillOpacity=".94" />
+                <path d="M132 174C158 186 190 190 220 188M129 200C158 210 190 210 220 204" strokeOpacity=".45" strokeWidth="2.5" />
               </>
             )}
             {r === 2 && (
               <>
                 <path
-                  d="M168 126C140 140 130 168 125 200C118 242 126 280 150 306C178 300 208 276 238 256C266 240 294 226 312 202C318 184 312 160 296 150C250 152 206 142 168 126Z"
+                  d="M168 128C150 140 136 154 133 170C130 196 132 240 140 268C146 286 154 298 164 306C186 300 208 276 238 256C266 240 294 226 312 202C318 184 312 160 296 150C250 152 206 142 168 126Z"
                   fill="#7c2f55"
                   fillOpacity=".9"
                 />
-                <path d="M142 164C186 186 246 188 306 172M130 206C176 224 236 218 298 198M130 250C166 254 200 244 236 226" stroke="#fff6e4" strokeOpacity=".5" strokeWidth="2.5" />
+                <path d="M142 164C186 186 246 188 306 172M133 206C176 224 236 218 298 198M137 250C168 254 200 244 236 226" stroke="#fff6e4" strokeOpacity=".5" strokeWidth="2.5" />
               </>
             )}
           </motion.g>
@@ -181,7 +182,7 @@ export function Masks({ items: w }) {
 const RS = `<svg viewBox="0 0 400 440"><defs><linearGradient id="rm-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#86b5a6"/><stop offset="1" stop-color="#f3d3ae"/></linearGradient><radialGradient id="rm-puff"><stop offset="0" stop-color="#75694f" stop-opacity=".6"/><stop offset="1" stop-color="#75694f" stop-opacity="0"/></radialGradient><clipPath id="rm-w"><rect x="66" y="172" width="88" height="88"/></clipPath></defs>
 <g class="rm-sun"><circle class="rm-halo" cx="326" cy="62" r="42" fill="#f6c566" opacity=".35"/><circle cx="326" cy="62" r="26" fill="#f6c566"/></g>
 <g class="rm-line" transform="translate(-376 160) scale(.8)"><path d="${SKYLINE.MID}"/></g>
-<g class="rm-kite"><path d="M190 76c-8 14 10 20 0 34" fill="none" stroke="#17352f" stroke-width="2"/><path d="M190 36 206 55 190 77 174 55Z" fill="#b8323a" stroke="#17352f" stroke-width="2.5" stroke-linejoin="round"/><path d="M190 36V77M174 55h32" stroke="#17352f" stroke-width="1.5"/></g>
+<g class="rm-birds" fill="none" stroke="#17352f" stroke-width="3" stroke-linecap="round"><path d="M172 62q9-10 17 0q8-10 17 0"/><path d="M212 40q7-8 13 0q6-8 13 0"/><path d="M226 74q6-7 11 0q5-7 11 0"/></g>
 <g class="rm-out"><circle cx="10" cy="110" r="95" style="--d:0s"/><circle cx="210" cy="50" r="90" style="--d:-4s"/><circle cx="390" cy="100" r="100" style="--d:-8s"/><circle cx="-20" cy="320" r="90" style="--d:-6s"/><circle cx="420" cy="310" r="90" style="--d:-2s"/></g>
 <rect x="-600" y="397" width="1600" height="300" fill="#17352f"/>
 <g stroke="#17352f" stroke-width="3" stroke-linejoin="round"><path d="M70 110V84h46v26M64 84h58" fill="#4f8276"/><rect x="26" y="124" width="348" height="274" fill="#c98a5e"/><rect x="18" y="108" width="364" height="18" rx="3" fill="#b8323a"/><rect x="40" y="138" width="320" height="248" fill="#f8ecd4"/></g>

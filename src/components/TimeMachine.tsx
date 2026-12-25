@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { useClarity } from '../clarity'
 import { useLang } from '../i18n'
-import { DrawRule, Reveal, SETTLE } from '../motion'
+import { Reveal, SETTLE } from '../motion'
 import { BANDS, Glyph, bandOf } from '../bands'
 import { DAYS, LAST_DAY, STATS } from '../data/aq'
 import { EVENTS } from '../data/events'
@@ -170,7 +170,6 @@ export function TimeMachine() {
   return (
     <section id="machine" className="wrap py-[clamp(3rem,8vh,6rem)]">
       <Reveal>
-        <DrawRule className="mb-5" />
         <h2 className="display mt-3 max-w-[18ch] text-[clamp(2rem,5.4vw,4.2rem)]">{l({ en: 'Play the record back.', ur: 'ریکارڈ کو دوبارہ چلائیں۔' })}</h2>
         <p className="mt-4 max-w-[60ch] text-[1.05rem]">{l({ en: 'Every bar is one real day. Press play and watch the smog seasons roll in, or drag to any date. Policies appear on the day they were reported.', ur: 'ہر پٹی ایک اصل دن ہے۔ چلائیں اور سموگ کے موسم آتے دیکھیں، یا کسی بھی تاریخ پر لے جائیں۔ پالیسیاں اسی دن ظاہر ہوتی ہیں جس دن ان کی خبر آئی۔' })}</p>
       </Reveal>

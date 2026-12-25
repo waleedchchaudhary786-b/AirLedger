@@ -47,7 +47,7 @@ export function onFrame(el: Element, fn: Scene['fn'], fps = 0) {
 }
 
 /** CSS animations far off screen still cost a frame each, so they are paused until they come near. */
-const STAGES = '.string, .kite, .ks, .next-kite, .maskstage, .room, .hl, .duel-map, .live-wait, .cigs, .fogbank, .scroll-cue'
+const STAGES = '.ks, .maskstage, .room, .hl, .duel-map, .live-wait, .cigs, .pg, .fogbank, .scroll-cue'
 export function pauseOffscreen() {
   const seen = new WeakSet<Element>()
   const o = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('zz', !e.isIntersecting)), { rootMargin: '80px' })

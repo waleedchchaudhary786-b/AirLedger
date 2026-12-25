@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { useClarity } from '../clarity'
-import { drawKite } from '../paint'
 import { paintOn } from '../painter'
 import { onFrame } from '../ticker'
 import { drawPigeon } from './birds'
+import { FEATHERS, getLook } from '../me/look'
 
 /**
  * The end of every page: rooftops at first light. Windows come on one by one and the pigeons go up.
@@ -17,7 +17,7 @@ export function Rooftops({ roofs = true, className = '' }: { roofs?: boolean; cl
   const still = reduced || calm
   useEffect(() => {
     const el = box.current!, c = cv.current!, x = c.getContext('2d')!
-    let W = 0, H = 0, D = 1, rest = 0, seen = 0, fly: number[][] = [], on = false, birds: Bird[] = [], win: number[][] = [], idle = 0
+    let W = 0, H = 0, D = 1, rest = 0, seen = 0, on = false, birds: Bird[] = [], win: number[][] = [], idle = 0
     const size = async () => {
       if (!box.current || el.clientWidth === W) return
       W = el.clientWidth; H = el.clientHeight; D = Math.min(1.5, devicePixelRatio || 1)
@@ -25,14 +25,11 @@ export function Rooftops({ roofs = true, className = '' }: { roofs?: boolean; cl
       let tops: number[][] = []
       if (roofs) { const w0 = W; tops = await paintOn(base.current!, { kind: 'roofs', w: W, h: H, far: 104, near: 60 }); if (!box.current || W !== w0) return; base.current!.classList.add('in') }
       win = tops.flatMap(([a, y, w], i) => (w > 50 ? [[a + w * 0.24, y + 15, i], [a + w * 0.58, y + 15, i + 3.3], ...(i % 3 ? [] : [[a + w * 0.24, y + 34, i + 5.1]])] : []))
-      // two people on the roofs, each with a kite up
-      const wide = tops.filter(([a, , w]) => w > 40 && a > 20 && a + w < W - 20)
-      fly = wide.length ? [0.22, 0.74].slice(0, W < 600 ? 1 : 2).map((f, i) => { const t = wide[Math.min(wide.length - 1, Math.floor(wide.length * f))]; return [t[0] + t[2] * 0.5, t[1], i] }) : []
       const n = W < 600 ? 15 : 28
       birds = Array.from({ length: n }, (_, i) => {
         const t = tops.length ? tops[Math.floor(((i * 0.618) % 1) * tops.length)] : null
         const hx = t ? t[0] + t[2] * (0.12 + ((i * 0.37) % 1) * 0.76) : W * ((i * 0.618) % 1), hy = t ? t[1] - 1 : H * (0.3 + ((i * 0.37) % 1) * 0.3)
-        return { x: hx, y: hy, hx, hy, vx: 0, vy: 0, s: 0.8 + ((i * 0.71) % 1) * 0.5, f: i * 1.7, c: COLS[i % 5], up: t ? 0 : 1e9, a: i }
+        return { x: hx, y: hy, hx, hy, vx: 0, vy: 0, s: 0.8 + ((i * 0.71) % 1) * 0.5, f: i * 1.7, c: i ? COLS[i % 5] : FEATHERS[getLook().feather][0], up: t ? 0 : 1e9, a: i }
       })
       draw(performance.now())
     }
@@ -56,17 +53,6 @@ export function Rooftops({ roofs = true, className = '' }: { roofs?: boolean; cl
         const p = still ? 0.8 : Math.min(1, Math.max(0, (t - seen - 300 - ((i * 0.618) % 1) * 3800) / 500))
         if (seen === 0 && !still) return
         x.fillStyle = `rgba(247,196,120,${(p * (0.8 + (still ? 0 : 0.14 * Math.sin(t * 0.002 + i * 4)))).toFixed(3)})`; x.fillRect(a, y, 6, 9)
-      })
-      fly.forEach(([a, y, i]) => {
-        const q = t * 0.001 + i * 2.4, pull = still ? 0 : Math.max(0, Math.sin(q * 2.2)) * Math.max(0, Math.sin(q * 0.5)), dir = i ? -1 : 1
-        const kx = a + dir * (88 + Math.sin(q * 0.8) * 20), ky = y - 128 - Math.sin(q * 1.1) * 13 - pull * 20, hx = a + dir * (7 + pull * -3), hy = y - 17 + pull * 6
-        x.strokeStyle = 'rgba(23,53,47,.6)'; x.lineWidth = 1; x.beginPath(); x.moveTo(hx, hy); x.quadraticCurveTo((hx + kx) / 2 - dir * 6, (hy + ky) / 2 + 26 - pull * 24, kx, ky); x.stroke()
-        drawKite(x, kx, ky, 11, i ? 3 : 0, dir * 0.2 + Math.sin(q * 1.6) * 0.18 + pull * 0.3 * dir)
-        // the flyer: legs, kurta, head, arms working the line
-        x.strokeStyle = '#1d322c'; x.lineCap = 'round'; x.lineWidth = 2.6; x.beginPath(); x.moveTo(a - 2, y - 7); x.lineTo(a - 3.4, y); x.moveTo(a + 2, y - 7); x.lineTo(a + 3.6, y); x.stroke()
-        x.fillStyle = i ? '#e9a06b' : '#fff6e4'; x.beginPath(); x.moveTo(a - 3.4, y - 19); x.lineTo(a + 3.4, y - 19); x.lineTo(a + 5, y - 6); x.lineTo(a - 5, y - 6); x.fill()
-        x.lineWidth = 2; x.beginPath(); x.moveTo(a + dir * 2, y - 17); x.lineTo(hx, hy); x.moveTo(a - dir * 2, y - 16.5); x.lineTo(a + dir * 4, y - 11 - pull * 3); x.stroke()
-        x.fillStyle = '#1d322c'; x.beginPath(); x.arc(a, y - 23, 3.6, 0, 7); x.fill()
       })
       birds.forEach((b) => bird(b, t))
     }
@@ -93,7 +79,7 @@ export function Rooftops({ roofs = true, className = '' }: { roofs?: boolean; cl
     const stop = onFrame(el, (n, dt) => {
       step(n, dt)
       // everyone sitting still: a slow frame now and then is enough for nodding heads
-      if (!fly.length && n - seen > 5000 && !birds.some((b) => b.up > 0)) { if (n - rest < 160) return; rest = n }
+      if (n - seen > 5000 && !birds.some((b) => b.up > 0)) { if (n - rest < 160) return; rest = n }
       draw(n)
     })
     const go = (e: PointerEvent) => { if (!on) return; const r = el.getBoundingClientRect(), X = e.clientX - r.left, Y = e.clientY - r.top; if (Y < 0 || Y > H) return; const hit = birds.some((b) => Math.hypot(b.x - X, b.y - Y) < (e.type === 'pointerdown' ? 120 : 46)); if (hit && (e.type === 'pointerdown' || birds.some((b) => b.up <= 0))) lift(X) }
