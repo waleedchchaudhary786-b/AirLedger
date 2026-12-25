@@ -1,7 +1,7 @@
 /** Every sourced fact on the site points at one of these. Fetched = the day we read the page. */
 export const FETCHED = '2026-11-25'
 
-export type Source = { id: string; outlet: string; date: string; url: string; note?: string }
+export type Source = { id: string; outlet: string; date?: string; url: string; note?: string; fetched?: string }
 
 export const SOURCES: Record<string, Source> = {
   'dawn-smog-calamity': { id: 'dawn-smog-calamity', outlet: 'Dawn', date: '2024-11-01', url: 'https://www.dawn.com/news/1869029/govt-declares-smog-calamity-across-punjab' },
@@ -17,8 +17,8 @@ export const SOURCES: Record<string, Source> = {
   'tfl-factsheet': { id: 'tfl-factsheet', outlet: 'Transport for London', date: '2023-08-28', url: 'https://tfl.gov.uk/cdn/static/cms/documents/ulez-online-factsheet-jul23-28aug23.pdf' },
   'which-ulez': { id: 'which-ulez', outlet: 'Which?', date: '2023-08-01', url: 'https://www.which.co.uk/news/article/ulez-expansion-is-your-car-is-affected-and-where-will-the-new-zone-stretch-to-aFaYg8R0e11j', note: 'Page date approximate; it describes the August 2023 expansion.' },
   'gbnews-scrappage': { id: 'gbnews-scrappage', outlet: 'GB News', date: '2023-08-29', url: 'https://gbnews.com/lifestyle/ulez-expansion-sadiq-khan-daily-charge-august-2023' },
-  'airnow-lahore': { id: 'airnow-lahore', outlet: 'US State Dept · AirNow', date: '2025-02-18', url: 'https://files.airnowtech.org/airnow/EmbassyHistorical/Lahore/', note: 'Hourly PM2.5 from the U.S. Consulate Lahore monitor (AQS 586PK3010003). AirNow data are preliminary: not fully verified or validated.' },
-  'nakai-repo': { id: 'nakai-repo', outlet: 'Nakai · lahore-air-quality', date: '2026-11-07', url: 'https://github.com/coolagegoon-hub/lahore-air-quality', note: 'Quality-controlled daily file built from the AirNow archive, commit 77da290. Its README records that the monitor stopped reporting to AirNow in February 2025.' },
+  'airnow-lahore': { id: 'airnow-lahore', outlet: 'US State Dept, AirNow', date: '2025-02-18', url: 'https://files.airnowtech.org/airnow/EmbassyHistorical/Lahore/', note: 'Hourly PM2.5 from the U.S. Consulate Lahore monitor (AQS 586PK3010003). AirNow data are preliminary: not fully verified or validated.' },
+  'nakai-repo': { id: 'nakai-repo', outlet: 'Nakai, lahore-air-quality', date: '2026-11-07', url: 'https://github.com/coolagegoon-hub/lahore-air-quality', note: 'Quality-controlled daily file built from the AirNow archive, commit 77da290. Its README records that the monitor stopped reporting to AirNow in February 2025.' },
   'airnow-guidelines': { id: 'airnow-guidelines', outlet: 'EPA AirNow Data Exchange Guidelines', date: '2021-11-01', url: 'https://docs.airnowapi.org/docs/DataUseGuidelines.pdf' },
   'epa-aqi-2024': { id: 'epa-aqi-2024', outlet: 'U.S. EPA', date: '2024-02-07', url: 'https://www.epa.gov/system/files/documents/2024-02/pm-naaqs-air-quality-index-fact-sheet.pdf', note: '2024 AQI breakpoints for 24-hour PM2.5, in effect from 6 May 2024.' },
   'cfr-aqi': { id: 'cfr-aqi', outlet: '40 CFR Part 58, Appendix G', date: '2024-05-06', url: 'https://www.law.cornell.edu/cfr/text/40/appendix-G_to_part_58' },
@@ -32,7 +32,49 @@ export const SOURCES: Record<string, Source> = {
   'dawn-lockdown-result-2023': { id: 'dawn-lockdown-result-2023', outlet: 'Dawn', date: '2023-11-19', url: 'https://dawn.com/news/1790522' },
   'dawn-closures-nov24-2023': { id: 'dawn-closures-nov24-2023', outlet: 'Dawn', date: '2023-11-23', url: 'https://www.dawn.com/news/1791802' },
   'dawn-artificial-rain': { id: 'dawn-artificial-rain', outlet: 'Dawn', date: '2023-12-16', url: 'https://www.dawn.com/news/1798419' },
+  'paqi-data': { id: 'paqi-data', outlet: 'Pakistan Air Quality Initiative (PAQI)', date: '2026-12-03', url: 'https://pakairquality.com/', note: 'Daily PM2.5 for each district, CC BY 4.0. Read through the smog-replay archive, not from this page directly.', fetched: '2026-12-23' },
+  'smog-replay': { id: 'smog-replay', outlet: 'smog-replay archive', date: '2026-12-22', url: 'https://github.com/zulfkicar/smog-replay', note: 'Open archive of daily district PM2.5, commit 060bc4f. Its method notes give the 18-hour rule, the estimate map and its error. We stop at 3 December 2026 because the days after it use a forecast map.', fetched: '2026-12-23' },
+  'wfp-bounds': { id: 'wfp-bounds', outlet: 'WFP district boundaries', date: '2022-09-09', url: 'https://github.com/AhmadAmmar/shared-geodata', note: 'World Food Programme 2022 boundaries, simplified by us for the web.', fetched: '2026-12-23' },
+  'open-meteo': { id: 'open-meteo', outlet: 'Open-Meteo, Copernicus CAMS', url: 'https://open-meteo.com/en/docs/air-quality-api', note: 'Live model forecast at about 45 km. Free for non-commercial use, CC BY 4.0. Page date not shown.', fetched: '2026-12-23' },
+  'crea-punjab': { id: 'crea-punjab', outlet: 'CREA briefing', date: '2023-12-01', url: 'https://energyandcleanair.org/', note: 'Gives the Punjab standards for PM2.5: 35 µg/m³ over 24 hours and 15 µg/m³ over a year. Day of month approximate.', fetched: '2026-12-23' },
+  'epd-h1-2026': { id: 'epd-h1-2026', outlet: 'EPA Punjab, half-year report', date: '2026-07-01', url: 'https://epd.punjab.gov.pk/system/files/document%20%2820%29.pdf', note: 'January to June 2026. Lists 41 districts, newer ones included, and 56 stations by June. Date approximate.', fetched: '2026-12-23' },
+  'paqi-report': { id: 'paqi-report', outlet: 'PAQI, Unveiling Pakistan’s Air Pollution', date: '2025-12-09', url: 'https://zenodo.org/records/17629179', note: 'National landscape report: 3.9 years nationally, up to seven in Lahore; Lahore primary PM2.5 35% transport, 28% industry, 17% kilns. Date approximate.', fetched: '2026-12-23' },
+  'dawn-paqi': { id: 'dawn-paqi', outlet: 'Dawn', date: '2025-12-10', url: 'https://www.dawn.com/news/1960141', fetched: '2026-12-23' },
+  'dawn-paqi-fixes': { id: 'dawn-paqi-fixes', outlet: 'Dawn', date: '2025-12-11', url: 'https://www.dawn.com/news/amp/1960420', note: 'Date approximate; December 2025.', fetched: '2026-12-23' },
+  'tribune-paqi': { id: 'tribune-paqi', outlet: 'The Express Tribune', date: '2026-10-28', url: 'https://tribune.com.pk/story/2637287', fetched: '2026-12-23' },
+  'news-urban-unit': { id: 'news-urban-unit', outlet: 'The News', date: '2023-05-18', url: 'https://thenews.com.pk/latest/1071527-83-of-lahores-air-pollution-stems-from-transport-sector', fetched: '2026-12-23' },
+  'tnt-urban-unit': { id: 'tnt-urban-unit', outlet: 'The News Today', url: 'https://thenewstoday.com.pk/?p=52887', note: 'Page date not shown.', fetched: '2026-12-23' },
+  'fao-rsmog': { id: 'fao-rsmog', outlet: 'FAO Pakistan', date: '2019-02-05', url: 'https://www.fao.org/pakistan/news/detail-events/en/c/1179183/', note: 'Gives transport, industry and agriculture. The page writes its date as 05/02/2019.', fetched: '2026-12-23' },
+  'brecorder-fao': { id: 'brecorder-fao', outlet: 'Business Recorder', url: 'https://www.brecorder.com/news/40279578', note: 'Adds the 12% power share to the FAO figures. Page date not noted.', fetched: '2026-12-23' },
+  'aqli': { id: 'aqli', outlet: 'AQLI, University of Chicago', date: '2023-08-29', url: 'https://aqli.epic.uchicago.edu/', note: 'Pakistan fact sheet 2023, based on 2021 satellite data. Date approximate.', fetched: '2026-12-23' },
+  'profit-epa-rejects': { id: 'profit-epa-rejects', outlet: 'Profit, Pakistan Today', date: '2025-12-10', url: 'https://profit.pakistantoday.com.pk/2025/12/10/new-report-links-pakistans-smog-to-local-emissions-punjab-epa-rejects-findings', fetched: '2026-12-23' },
+  'dailytimes-easterly': { id: 'dailytimes-easterly', outlet: 'Daily Times', date: '2025-11-20', url: 'https://dailytimes.com.pk/1403482/easterly-winds-worsen-smog-in-lahore/', fetched: '2026-12-23' },
+  'arab-pmd': { id: 'arab-pmd', outlet: 'Arab News', date: '2025-11-06', url: 'https://www.arabnews.pk/node/2621589', fetched: '2026-12-23' },
+  'tns-smog': { id: 'tns-smog', outlet: 'The News on Sunday', url: 'https://www.thenews.pk/tns/detail/1382171-understanding-smog', note: 'Page date not noted.', fetched: '2026-12-23' },
+  'epa-lungs': { id: 'epa-lungs', outlet: 'U.S. EPA, Protect your lungs', date: '2026-06-01', url: 'https://www.epa.gov/system/files/documents/2026-06/protect-your-lungs-factsheet.pdf', note: 'June 2026 fact sheet.', fetched: '2026-12-23' },
+  'epa-reduce': { id: 'epa-reduce', outlet: 'U.S. EPA, Reduce smoke exposure', date: '2026-06-01', url: 'https://www.epa.gov/system/files/documents/2026-06/reduce-smoke-exposure-factsheet.pdf', note: 'June 2026 fact sheet.', fetched: '2026-12-23' },
+  'epa-node': { id: 'epa-node', outlet: 'U.S. EPA, Smoke at home', url: 'https://www.epa.gov/node/300709', note: 'Page date not shown.', fetched: '2026-12-23' },
+  'uc-masks': { id: 'uc-masks', outlet: 'University of California, Berkeley Lab', url: 'https://www.universityofcalifornia.edu/news/qa-how-protect-yourself-wildfire-smoke', note: 'Interview with Brett Singer. Page date not noted.', fetched: '2026-12-23' },
+  'wa-doh': { id: 'wa-doh', outlet: 'Washington State Dept of Health', url: 'https://doh.wa.gov/community-and-environment/air-quality/smoke-fires/protect-yourself-and-others', note: 'Masks for children and box fan filters. Page date not shown.', fetched: '2026-12-23' },
+  'cdc-co': { id: 'cdc-co', outlet: 'CDC, Carbon monoxide', url: 'https://www.cdc.gov/carbon-monoxide/about/index.html', note: 'Page date not noted.', fetched: '2026-12-23' },
+  'rescue-1122': { id: 'rescue-1122', outlet: 'Punjab Emergency Service', url: 'https://rescue.gov.pk/', note: 'Official site. Page date not shown.', fetched: '2026-12-23' },
+  'green-punjab': { id: 'green-punjab', outlet: 'Government of Punjab', url: 'https://punjab.gov.pk/green-punjab', note: 'Official page for the app and helpline 1373. Page date not shown.', fetched: '2026-12-23' },
+  'tribune-extended-most': { id: 'tribune-extended-most', outlet: 'The Express Tribune', date: '2024-11-13', url: 'https://tribune.com.pk/story/2509263', note: 'Date approximate; 12 to 13 November 2024.', fetched: '2026-12-23' },
+  'schools-845': { id: 'schools-845', outlet: 'SchoolsPunjab.pk', date: '2025-11-01', url: 'https://schoolspunjab.pk/punjab-schools-open-845-due-to-smog-new-winter-timing/', note: 'Reports EPA Punjab’s order. Date approximate.', fetched: '2026-12-23' },
+  'bloom-schools': { id: 'bloom-schools', outlet: 'Bloom Pakistan', date: '2026-11-11', url: 'https://bloompakistan.com/punjab-govt-clarifies-school-closure-decision-amid-smog/', fetched: '2026-12-23' },
+  'pt-crackdown': { id: 'pt-crackdown', outlet: 'Pakistan Times', date: '2026-12-01', url: 'https://pakistantimes.com/punjab-smog-crackdown-2026-cases-fines-19003/', note: 'Date approximate; the report covers 2026 so far.', fetched: '2026-12-23' },
+  'nation-seals': { id: 'nation-seals', outlet: 'The Nation', date: '2026-12-18', url: 'https://nation.com.pk/18-Dec-2026/punjab-seals-45-sites-anti-pollution-drive', fetched: '2026-12-23' },
+  'pakera-plan': { id: 'pakera-plan', outlet: 'Pakera', date: '2026-10-19', url: 'https://pakera.pk/punjab-epa-pre-smog-action-plan-2026-32-actions-explained/', fetched: '2026-12-23' },
+  'berkeley-cig': { id: 'berkeley-cig', outlet: 'Berkeley Earth', url: 'https://berkeleyearth.org/air-pollution-and-cigarette-equivalence', note: 'Rough rule: 22 µg/m³ of PM2.5 for one day is about one cigarette. Page date not noted; first derived in 2015.', fetched: '2026-12-23' },
+  'tribune-relief': { id: 'tribune-relief', outlet: 'The Express Tribune', date: '2025-12-23', url: 'https://tribune.com.pk/story/2583663/temporary-smog-relief-masks-underlying-problems', fetched: '2026-12-23' },
+  'epa-iaq': { id: 'epa-iaq', outlet: 'U.S. EPA, wildfires and indoor air', url: 'https://epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq', note: 'Page date not shown.', fetched: '2026-12-23' },
+  'epa-inhale': { id: 'epa-inhale', outlet: 'U.S. EPA, HERO database', url: 'https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/684995', note: 'Study summary: from 3 weeks to under 7 years, children inhale 1.6 to 4.3 times more air per kilogram than adults.', fetched: '2026-12-23' },
+  'who-news-2021': { id: 'who-news-2021', outlet: 'World Health Organization', date: '2021-09-22', url: 'https://who.int/news/item/22-09-2021-new-who-global-air-quality-guidelines-aim-to-save-millions-of-lives-from-air-pollution', fetched: '2026-12-23' },
+  'fastco-pm': { id: 'fastco-pm', outlet: 'Fast Company', date: '2023-06-27', url: 'https://fastcompany.com/90907366/how-to-protect-yourself-from-wildfire-smoke', fetched: '2026-12-23' },
 }
 
-export const fmtDate = (iso: string, lang: 'en' | 'ur') =>
-  new Intl.DateTimeFormat(lang === 'ur' ? 'ur-PK' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso + 'T00:00:00Z'))
+const FMT = {
+  en: new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }),
+  ur: new Intl.DateTimeFormat('ur-PK', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }),
+}
+export const fmtDate = (iso: string, lang: 'en' | 'ur') => FMT[lang].format(new Date(iso + 'T00:00:00Z'))

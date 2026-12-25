@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { SKYLINE } from '../components/Skyline'
+import { NextPage } from '../components/Extras'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
 import { Reveal, SETTLE, useReduced } from '../motion'
@@ -19,7 +21,7 @@ const STEPS: { icon: IconName; t: Bi; d: Bi }[] = [
 ]
 
 function Scene() {
-  const { l } = useLang()
+  const { l, lang } = useLang()
   const reduced = useReduced()
   const [s, setS] = useState(0)
   const [ok, setOk] = useState(false)
@@ -29,32 +31,60 @@ function Scene() {
     const id = setInterval(() => setS((v) => (v + 1) % 4), 2600)
     return () => clearInterval(id)
   }, [auto])
-  const carX = [40, 170, 300, 440][s]
+  const carX = [60, 265, 455, 660][s]
+  const sign = s < 2 ? null : s === 2 ? l({ en: 'Checking…', ur: 'جانچ جاری…' }) : ok ? l({ en: 'Free', ur: 'مفت' }) : l({ en: 'Pay £12.50', ur: '£12.50 ادا کریں' })
+  const drive = { duration: reduced ? 0 : 1.5, ease: SETTLE }
   return (
-    <div className="panel p-4 sm:p-6">
-      <svg viewBox="0 0 520 190" width="100%" role="img" aria-label={l(STEPS[s].t)} style={{ display: 'block' }}>
-        <line x1="0" x2="520" y1="150" y2="150" stroke="#1d2226" strokeWidth="2" />
-        <g opacity={s >= 1 ? 1 : 0.35} style={{ transition: 'opacity .6s' }}>
-          <path d="M255 20v100M225 20h60" stroke="#1d2226" strokeWidth="3" fill="none" />
-          <rect x="230" y="12" width="52" height="26" rx="6" fill="#1d2226" /><circle cx="256" cy="25" r="7" fill="#e8a33d" />
-          {s === 1 && <motion.path d="M256 38 220 140M256 38 292 140" stroke="#e8a33d" strokeWidth="2" strokeDasharray="4 5" initial={{ opacity: 0 }} animate={{ opacity: 1 }} />}
+    <div className="panel overflow-hidden">
+      <svg viewBox="0 0 900 300" width="100%" role="img" aria-label={l(STEPS[s].t)} style={{ display: 'block', direction: 'ltr', minHeight: 170 }} preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="sc-sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#86b5a6" /><stop offset="1" stopColor="#f3d3ae" /></linearGradient>
+          <linearGradient id="sc-smog" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stopColor="#b3a98f" stopOpacity=".85" /><stop offset=".5" stopColor="#b3a98f" stopOpacity="0" /></linearGradient>
+        </defs>
+        <rect width="900" height="300" fill="url(#sc-sky)" />
+        <circle cx="790" cy="62" r="26" fill="#f6c566" />
+        <g transform="translate(0 28) scale(.625)"><path d={SKYLINE.MID} fill="#b97a66" /></g>
+        <rect width="900" height="300" fill="url(#sc-smog)" />
+        <rect y="222" width="900" height="78" fill="#2a3036" />
+        <path d="M0 262H900" stroke="#fffaf0" strokeWidth="4" strokeDasharray="34 26" opacity=".75" />
+        {/* the edge of the zone, painted across the road */}
+        <path d="M352 222 332 300M366 222 346 300" stroke="#e9a06b" strokeWidth="5" />
+        {/* camera pole */}
+        <g>
+          <path d="M392 232V70H330" stroke="#17352f" strokeWidth="7" fill="none" strokeLinejoin="round" />
+          <rect x="296" y="56" width="50" height="28" rx="7" fill="#17352f" /><circle cx="306" cy="70" r="8" fill="#e9a06b" />
         </g>
-        <motion.g animate={{ x: carX }} transition={{ duration: reduced ? 0 : 1.2, ease: SETTLE }}>
-          <rect x="0" y="108" width="82" height="30" rx="9" fill="#eef1ee" stroke="#1d2226" strokeWidth="2.4" /><path d="M14 108l12-18h34l12 18" fill="#eef1ee" stroke="#1d2226" strokeWidth="2.4" />
-          <circle cx="20" cy="140" r="9" fill="#1d2226" /><circle cx="62" cy="140" r="9" fill="#1d2226" />
-          <rect x="30" y="118" width="22" height="9" rx="2" fill="none" stroke="#1d2226" strokeWidth="1.5" />
-          {!ok && s < 3 && <circle cx="-4" cy="126" r="5" fill="#1d2226" opacity=".4" />}
+        <motion.path d="M306 74 236 222H372Z" fill="#ffe9b0" initial={false} animate={{ opacity: s === 1 ? [0, 0.85, 0.25, 0.7, 0.35] : 0 }} transition={{ duration: reduced ? 0 : 0.9, delay: s === 1 && !reduced ? 0.7 : 0 }} />
+        {/* the car */}
+        <motion.g initial={false} animate={{ x: carX }} transition={drive}>
+          {!ok && [0, 1, 2].map((k) => (
+            <motion.circle key={k} cx={-6} cy={232} r={7} fill="#5c5240" initial={{ opacity: 0 }} animate={reduced ? { opacity: 0.35, x: -16 * k } : { opacity: [0, 0.55, 0], x: [0, -26 - k * 8, -62], y: [0, -8, -24], scale: [0.6, 1.4, 2.2] }} transition={{ duration: 1.7, repeat: reduced ? 0 : Infinity, delay: k * 0.55, ease: 'easeOut' }} />
+          ))}
+          <path d="M4 238C2 220 8 208 24 206L46 178Q50 172 58 172H104Q112 172 118 178L138 204 160 209Q172 212 171 238Z" fill={ok ? '#2f8f83' : '#c2462f'} stroke="#17352f" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M38 203 54 182H80V203ZM87 182H103L123 203H87Z" fill="#dcebf0" stroke="#17352f" strokeWidth="2.5" strokeLinejoin="round" />
+          <rect x="152" y="217" width="15" height="8" rx="3" fill="#ffe9b0" stroke="#17352f" strokeWidth="1.5" />
+          <rect x="66" y="217" width="46" height="14" rx="3" fill="#fffaf0" stroke="#17352f" strokeWidth="2" /><text x="89" y="228" textAnchor="middle" fontSize="10.5" fontWeight="500" fontFamily="var(--font-mono)" fill="#17352f">LHR 15</text>
+          {[40, 134].map((cx) => (
+            <motion.g key={cx} initial={false} animate={{ rotate: carX * 2.6 }} transition={drive} style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+              <circle cx={cx} cy="240" r="15" fill="#17352f" /><circle cx={cx} cy="240" r="6.5" fill="#cfd4d2" /><path d={`M${cx} 233.5V246.5M${cx - 6.5} 240H${cx + 6.5}`} stroke="#17352f" strokeWidth="2" />
+            </motion.g>
+          ))}
         </motion.g>
-        {s >= 2 && (
-          <motion.g initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
-            <rect x={ok ? 372 : 352} y="30" width={ok ? 130 : 150} height="38" rx="10" fill={ok ? '#eef1ee' : '#1d2226'} stroke="#1d2226" strokeWidth="2" />
-            <text x={ok ? 437 : 427} y="54" textAnchor="middle" fontSize="14" fontFamily="var(--font-mono)" fill={ok ? '#1d2226' : '#eef1ee'}>{s === 2 ? (ok ? 'meets standard' : 'check…') : ok ? 'FREE' : 'PAY £12.50'}</text>
-          </motion.g>
-        )}
+        {/* the result, on a road sign */}
+        <AnimatePresence>
+          {sign && (
+            <motion.g key="sign" initial={{ opacity: 0, y: -14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.5, ease: SETTLE }}>
+              <path d="M560 150V222" stroke="#17352f" strokeWidth="6" />
+              <rect x="462" y="92" width="196" height="62" rx="14" fill={s === 3 && !ok ? '#e9a06b' : '#fffaf0'} stroke="#17352f" strokeWidth="3" />
+              <text x="560" y="131" textAnchor="middle" fontSize="23" fontWeight="600" fontFamily={lang === 'ur' ? 'var(--font-ur)' : 'var(--font-sans)'} fill="#17352f">{sign}</text>
+            </motion.g>
+          )}
+        </AnimatePresence>
       </svg>
-      <ol className="mt-4 grid list-none gap-2 p-0 sm:grid-cols-4">
+      <div className="p-4 sm:p-6">
+      <ol className="m-0 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
         {STEPS.map((st, i) => (
-          <li key={i}><button className="opt !p-3" aria-pressed={s === i} onClick={() => { setAuto(false); setS(i) }}>
+          <li key={i}><button className="opt h-full !p-3" aria-pressed={s === i} onClick={() => { setAuto(false); setS(i) }}>
             <span className="mono block">0{i + 1}</span><span className="mt-1 flex items-center gap-2 text-[0.92rem] font-semibold"><Icon name={st.icon} size={18} />{l(st.t)}</span></button></li>
         ))}
       </ol>
@@ -64,6 +94,7 @@ function Scene() {
         <button className="btn btn-ghost btn-sm" aria-pressed={ok} onClick={() => setOk(!ok)}><Icon name={ok ? 'check' : 'cross'} size={16} />{ok ? l({ en: 'This car meets the standard', ur: 'یہ گاڑی معیار پر پوری ہے' }) : l({ en: 'This car does not meet it', ur: 'یہ گاڑی معیار پر پوری نہیں' })}</button>
         <span className="chip sample">{l({ en: 'Illustration, not data', ur: 'مثالی تصویر، ڈیٹا نہیں' })}</span>
         <SourceChip id="tfl-signs" />
+      </div>
       </div>
     </div>
   )
@@ -207,36 +238,37 @@ export default function Ulez() {
   const { l } = useLang()
   return (
     <>
-      <PageHead eyebrow={{ en: 'No. 03 · The idea', ur: 'نمبر 03 · خیال' }} title={{ en: 'What would a ULEZ do here?', ur: 'یہاں ULEZ کیا کرے گا؟' }} desc={{ en: 'London charges older, more polluting vehicles to drive in. This page explains how, in plain words, and lets you design a version for Lahore.', ur: 'لندن پرانی اور زیادہ آلودگی پھیلانے والی گاڑیوں سے شہر میں چلنے کا چارج لیتا ہے۔ یہ صفحہ سادہ الفاظ میں بتاتا ہے کہ کیسے، اور آپ کو لاہور کے لیے اپنا ورژن بنانے دیتا ہے۔' }} />
+      <PageHead kite="ulez" title={{ en: 'What would a ULEZ do here?', ur: 'یہاں ULEZ کیا کرے گا؟' }} desc={{ en: 'London charges older, more polluting vehicles to drive in. This page explains how, in plain words, and lets you design a version for Lahore.', ur: 'لندن پرانی اور زیادہ آلودگی پھیلانے والی گاڑیوں سے شہر میں چلنے کا چارج لیتا ہے۔ یہ صفحہ سادہ الفاظ میں بتاتا ہے کہ کیسے، اور آپ کو لاہور کے لیے اپنا ورژن بنانے دیتا ہے۔' }} />
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
-        <Reveal><SectionHead n={l({ en: '01 · How it works', ur: '01 · یہ کیسے کام کرتا ہے' })} title={{ en: 'Drive in, get read, pay or pass.', ur: 'اندر آئیں، پلیٹ پڑھی جائے، ادا کریں یا گزر جائیں۔' }} body={{ en: 'ULEZ stands for Ultra Low Emission Zone. It is an area where vehicles must meet an emissions standard or pay a daily charge.', ur: 'ULEZ کا مطلب ہے الٹرا لو ایمیشن زون۔ یہ ایسا علاقہ ہے جہاں گاڑیوں کو اخراج کا معیار پورا کرنا ہوتا ہے یا روزانہ چارج دینا پڑتا ہے۔' }} /></Reveal>
+        <Reveal><SectionHead title={{ en: 'Drive in, get read, pay or pass.', ur: 'اندر آئیں، پلیٹ پڑھی جائے، ادا کریں یا گزر جائیں۔' }} body={{ en: 'ULEZ stands for Ultra Low Emission Zone. It is an area where vehicles must meet an emissions standard or pay a daily charge.', ur: 'ULEZ کا مطلب ہے الٹرا لو ایمیشن زون۔ یہ ایسا علاقہ ہے جہاں گاڑیوں کو اخراج کا معیار پورا کرنا ہوتا ہے یا روزانہ چارج دینا پڑتا ہے۔' }} /></Reveal>
         <Reveal><Scene /></Reveal>
       </section>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
-        <Reveal><SectionHead n={l({ en: '02 · Why charge at all', ur: '02 · چارج کیوں لگایا جائے' })} title={{ en: 'Because smog is a cost nobody pays.', ur: 'کیونکہ سموگ ایسا خرچ ہے جو کوئی ادا نہیں کرتا۔' }} /></Reveal>
+        <Reveal><SectionHead title={{ en: 'Because smog is a cost nobody pays.', ur: 'کیونکہ سموگ ایسا خرچ ہے جو کوئی ادا نہیں کرتا۔' }} /></Reveal>
         <Reveal><div className="panel p-6"><p className="max-w-[64ch] text-[1.08rem]">{l({ en: 'When a driver burns fuel, the driver gets the trip but the neighbours breathe the smoke. Economists call this an externality (a cost that lands on other people). A daily charge is a price signal that makes the driver count that cost too.', ur: 'جب ڈرائیور ایندھن جلاتا ہے تو سفر ڈرائیور کا ہوتا ہے مگر دھواں پڑوسی سانس میں لیتے ہیں۔ ماہرینِ معاشیات اسے بیرونی اثر کہتے ہیں (ایسا خرچ جو دوسروں پر پڑے)۔ روزانہ چارج قیمت کا اشارہ ہے جو ڈرائیور سے اس خرچ کا حساب بھی لگواتا ہے۔' })}</p>
           <p className="mt-4 flex flex-wrap gap-3">{[{ w: { en: 'externality', ur: 'بیرونی اثر' }, d: { en: 'A cost or benefit that lands on people who did not choose it.', ur: 'ایسا خرچ یا فائدہ جو ان لوگوں پر پڑے جنہوں نے اسے چنا نہیں۔' } }, { w: { en: 'price signal', ur: 'قیمت کا اشارہ' }, d: { en: 'A price that nudges people toward a different choice.', ur: 'ایسی قیمت جو لوگوں کو مختلف انتخاب کی طرف دھکیلے۔' } }, { w: { en: 'regressive', ur: 'رجعتی' }, d: { en: 'Takes a bigger share from people with less money.', ur: 'کم پیسوں والوں سے بڑا حصہ لیتا ہے۔' } }, { w: { en: 'enforcement', ur: 'نفاذ' }, d: { en: 'How a rule is checked and backed up with penalties.', ur: 'قاعدے کی جانچ اور جرمانوں سے اس پر عمل کرانے کا طریقہ۔' } }, { w: { en: 'compliant', ur: 'معیار پر پورا' }, d: { en: 'Meets the standard, so no charge.', ur: 'معیار پر پورا، اس لیے کوئی چارج نہیں۔' } }].map((x, i) => <Term key={i} word={x.w} def={x.d} />)}</p><div className="mt-4 flex flex-wrap gap-2"><SourceChip id="imf-externalities" /><SourceChip id="taxfoundation-regressive" /><SourceChip id="tfl-signs" /></div></div></Reveal>
       </section>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
-        <Reveal><SectionHead n={l({ en: '03 · London so far', ur: '03 · اب تک لندن' })} title={{ en: 'The real rules, with sources.', ur: 'اصل قواعد، ماخذ کے ساتھ۔' }} /></Reveal>
+        <Reveal><SectionHead title={{ en: 'The real rules, with sources.', ur: 'اصل قواعد، ماخذ کے ساتھ۔' }} /></Reveal>
         <ol className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">{LONDON.map((r, i) => <Reveal key={i} delay={(i % 2) * 0.08}><li className="panel h-full p-5"><p className="mono">{l(r.when)}</p><p className="mt-2 text-[1.04rem]">{l(r.t)}</p><div className="mt-3"><SourceChip id={r.src} /></div></li></Reveal>)}</ol>
       </section>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
-        <Reveal><SectionHead n={l({ en: '04 · The price signal', ur: '04 · قیمت کا اشارہ' })} title={{ en: 'How big is the charge, really?', ur: 'چارج واقعی کتنا بڑا ہے؟' }} /></Reveal>
+        <Reveal><SectionHead title={{ en: 'How big is the charge, really?', ur: 'چارج واقعی کتنا بڑا ہے؟' }} /></Reveal>
         <Reveal><Calc /></Reveal>
       </section>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]" id="design">
-        <Reveal><SectionHead n={l({ en: '05 · Your turn', ur: '05 · اب آپ کی باری' })} title={{ en: 'Design a Lahore ULEZ.', ur: 'لاہور کا ULEZ ڈیزائن کریں۔' }} body={{ en: 'Four choices. Two of them link to something real that has already happened.', ur: 'چار انتخابات۔ ان میں سے دو کسی ایسی اصل بات سے جڑے ہیں جو ہو چکی ہے۔' }} /></Reveal>
+        <Reveal><SectionHead title={{ en: 'Design a Lahore ULEZ.', ur: 'لاہور کا ULEZ ڈیزائن کریں۔' }} body={{ en: 'Four choices. Two of them link to something real that has already happened.', ur: 'چار انتخابات۔ ان میں سے دو کسی ایسی اصل بات سے جڑے ہیں جو ہو چکی ہے۔' }} /></Reveal>
         <Design />
       </section>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
-        <Reveal><SectionHead n={l({ en: '06 · From the essay', ur: '06 · مضمون سے' })} title={{ en: 'What the author found.', ur: 'مصنف نے کیا پایا۔' }} /></Reveal>
+        <Reveal><SectionHead title={{ en: 'What the author found.', ur: 'مصنف نے کیا پایا۔' }} /></Reveal>
         <Reveal><div className="panel p-6"><Draft /><p className="mt-4 max-w-[62ch] text-[1.04rem]">{l({ en: 'The three to five findings from the Economics Extended Essay will go here in the author’s own words. Until then, this block is a placeholder.', ur: 'اقتصادیات کے توسیعی مضمون کے تین سے پانچ نتائج مصنف کے اپنے الفاظ میں یہاں آئیں گے۔ تب تک یہ حصہ محض جگہ روکنے کے لیے ہے۔' })}</p></div></Reveal>
       </section>
       <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
-        <Reveal><SectionHead n={l({ en: '07 · Check yourself', ur: '07 · خود کو جانچیں' })} title={{ en: 'Four quick questions.', ur: 'چار مختصر سوالات۔' }} /></Reveal>
+        <Reveal><SectionHead title={{ en: 'Four quick questions.', ur: 'چار مختصر سوالات۔' }} /></Reveal>
         <Quiz />
       </section>
+      <NextPage to="/classroom" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Take it to class.', ur: 'اسے کلاس میں لے جائیں۔' }} />
     </>
   )
 }

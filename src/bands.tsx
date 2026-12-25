@@ -17,12 +17,12 @@ export type Band = {
 }
 
 export const BANDS: Band[] = [
-  { i: 0, from: 0, to: 9.0, color: '#3f9d9b', nameKey: 'band.0.name', sayKey: 'band.0.say' },
-  { i: 1, from: 9.1, to: 35.4, color: '#c2a93c', nameKey: 'band.1.name', sayKey: 'band.1.say' },
-  { i: 2, from: 35.5, to: 55.4, color: '#dd8a3f', nameKey: 'band.2.name', sayKey: 'band.2.say' },
-  { i: 3, from: 55.5, to: 125.4, color: '#c4513f', nameKey: 'band.3.name', sayKey: 'band.3.say' },
-  { i: 4, from: 125.5, to: 225.4, color: '#8a3f6e', nameKey: 'band.4.name', sayKey: 'band.4.say' },
-  { i: 5, from: 225.5, to: 700, color: '#4a2430', nameKey: 'band.5.name', sayKey: 'band.5.say' },
+  { i: 0, from: 0, to: 9.0, color: '#2f8f83', nameKey: 'band.0.name', sayKey: 'band.0.say' },
+  { i: 1, from: 9.1, to: 35.4, color: '#cfa63a', nameKey: 'band.1.name', sayKey: 'band.1.say' },
+  { i: 2, from: 35.5, to: 55.4, color: '#d9823a', nameKey: 'band.2.name', sayKey: 'band.2.say' },
+  { i: 3, from: 55.5, to: 125.4, color: '#c2462f', nameKey: 'band.3.name', sayKey: 'band.3.say' },
+  { i: 4, from: 125.5, to: 225.4, color: '#7c2f55', nameKey: 'band.4.name', sayKey: 'band.4.say' },
+  { i: 5, from: 225.5, to: 700, color: '#3a1626', nameKey: 'band.5.name', sayKey: 'band.5.say' },
 ]
 
 export const bandOf = (v: number) => BANDS.find((b) => v < b.to + 0.05) ?? BANDS[BANDS.length - 1]
@@ -80,8 +80,8 @@ export function PatternDefs() {
           </pattern>
         ))}
         <pattern id="gap-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
-          <rect width="6" height="6" fill="rgba(238,241,238,0.7)" />
-          <line x1="0" y1="0" x2="0" y2="6" stroke="#1d2226" strokeOpacity="0.5" strokeWidth="1" />
+          <rect width="6" height="6" fill="rgba(255, 250, 240,0.7)" />
+          <line x1="0" y1="0" x2="0" y2="6" stroke="#17352f" strokeOpacity="0.5" strokeWidth="1" />
         </pattern>
       </defs>
     </svg>
@@ -91,7 +91,7 @@ export function PatternDefs() {
 /** A small square swatch filled with a band's hatch. */
 export function Swatch({ i, size = 26 }: { i: number; size?: number }) {
   return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false" style={{ borderRadius: 6, border: '1px solid rgba(29,34,38,.35)' }}>
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false" style={{ borderRadius: 6, border: '1px solid rgba(23, 53, 47,.35)' }}>
       <rect width={size} height={size} fill={`url(#band-${i})`} />
     </svg>
   )

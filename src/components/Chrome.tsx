@@ -1,154 +1,35 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import { useClarity } from '../clarity'
 import { useLang, type Key } from '../i18n'
 import { SETTLE } from '../motion'
 import { LogoMark } from './Logo'
-
-/* ---------------------------------- SKY ---------------------------------- */
-/** The fixed atmosphere: gradient, sun, drifting haze, dust motes and grain. */
-export function Sky() {
-  const cv = useRef<HTMLCanvasElement>(null)
-  const { clarity, calm, reduced } = useClarity()
-  const calmRef = useRef(calm)
-  calmRef.current = calm
-
-  useEffect(() => {
-    if (reduced) return
-    const canvas = cv.current!
-    const ctx = canvas.getContext('2d')!
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-    let w = 0
-    let h = 0
-    let raf = 0
-    let c = clarity.get()
-    const off = clarity.on('change', (v) => (c = v))
-    const n = window.innerWidth < 700 ? 34 : 72
-    const motes = Array.from({ length: n }, () => ({
-      x: Math.random(),
-      y: Math.random(),
-      r: Math.random() * 2.1 + 0.6,
-      vx: (Math.random() * 0.5 + 0.2) * 0.000012,
-      ph: Math.random() * 6.28,
-      a: Math.random() * 0.5 + 0.25,
-    }))
-    const resize = () => {
-      w = window.innerWidth
-      h = window.innerHeight
-      canvas.width = w * dpr
-      canvas.height = h * dpr
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    }
-    resize()
-    window.addEventListener('resize', resize)
-    let prev = performance.now()
-    const loop = (t: number) => {
-      const dt = Math.min(64, t - prev)
-      prev = t
-      if (!document.hidden) {
-        ctx.clearRect(0, 0, w, h)
-        const k = 1 - c
-        for (const m of motes) {
-          if (!calmRef.current) {
-            m.x += m.vx * dt
-            if (m.x > 1.02) m.x = -0.02
-          }
-          const y = m.y * h + Math.sin(t / 2600 + m.ph) * 9
-          ctx.beginPath()
-          ctx.arc(m.x * w, y, m.r, 0, 6.283)
-          ctx.fillStyle = `rgba(92,82,64,${(m.a * k * 0.5).toFixed(3)})`
-          ctx.fill()
-        }
-      }
-      raf = requestAnimationFrame(loop)
-    }
-    raf = requestAnimationFrame(loop)
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
-      off()
-    }
-  }, [clarity, reduced])
-
-  return (
-    <div className="sky" aria-hidden="true">
-      <div className="sky-grad" />
-      <div className="sun">
-        <div className="sun-glow" />
-        <div className="sun-disc" />
-      </div>
-      <div className="haze h1" />
-      <div className="haze h2" />
-      <div className="haze h3" />
-      {!reduced && <canvas ref={cv} className="motes" />}
-      <div className="grain" />
-    </div>
-  )
-}
-
-/* ---------------------------------- CURSOR ---------------------------------- */
-/** A thin ring that trails the pointer and swells over links. Mouse users only. */
-export function Cursor() {
-  const { reduced } = useClarity()
-  const [fine, setFine] = useState(false)
-  const x = useSpring(-100, { stiffness: 260, damping: 28, mass: 0.6 })
-  const y = useSpring(-100, { stiffness: 260, damping: 28, mass: 0.6 })
-  const s = useSpring(1, { stiffness: 300, damping: 24 })
-
-  useEffect(() => {
-    setFine(matchMedia('(pointer: fine)').matches && !reduced)
-  }, [reduced])
-
-  useEffect(() => {
-    if (!fine) return
-    const move = (e: PointerEvent) => {
-      x.set(e.clientX)
-      y.set(e.clientY)
-      const el = e.target as HTMLElement | null
-      s.set(el?.closest('a,button,[role=button]') ? 1.7 : 1)
-    }
-    window.addEventListener('pointermove', move)
-    return () => window.removeEventListener('pointermove', move)
-  }, [fine, x, y, s])
-
-  if (!fine) return null
-  return <motion.div className="cursor" aria-hidden="true" style={{ x, y, scale: s }} />
-}
-
-/* ---------------------------------- GAUGE ---------------------------------- */
-/** A ruler on the page edge. A small sun climbs it as the page clears. */
-export function Gauge() {
-  const { clarity } = useClarity()
-  const { t } = useLang()
-  const top = useTransform(clarity, [0, 1], ['100%', '0%'])
-  return (
-    <div className="gauge" role="img" aria-label={t('gauge.label')} title={t('gauge.label')}>
-      <div className="track" />
-      <motion.div className="dot" style={{ top }} />
-    </div>
-  )
-}
+import { BRAND } from '../brand'
+import { Icon } from './Bits'
+import { Rooftops } from './Rooftops'
+import { openSmoke } from './SmokeScreen'
 
 /* ---------------------------------- NAV ---------------------------------- */
 const LINKS: { to: string; k: Key; end?: boolean }[] = [
   { to: '/', k: 'nav.home', end: true },
+  { to: '/punjab', k: 'nav.punjab' },
+  { to: '/my-air', k: 'nav.myair' },
   { to: '/ledger', k: 'nav.ledger' },
+  { to: '/causes', k: 'nav.causes' },
+  { to: '/protect', k: 'nav.protect' },
   { to: '/ulez', k: 'nav.ulez' },
   { to: '/classroom', k: 'nav.classroom' },
   { to: '/about', k: 'nav.about' },
 ]
 
-function Wordmark() {
+function Wordmark({ light = false, both = false }: { light?: boolean; both?: boolean }) {
   const { lang } = useLang()
   return (
-    <Link to="/" className="flex items-center gap-2.5" aria-label="Lahore Air Ledger · لاہور ایئر لیجر">
-      <LogoMark size={34} />
-      <span className="leading-none">
-        <span className="display block max-w-[5.6rem] whitespace-normal text-[0.98rem] leading-[1.05] lg:max-w-none lg:whitespace-nowrap lg:text-[1.05rem]" style={{ fontFamily: lang === 'ur' ? 'var(--font-ur-display)' : undefined, lineHeight: lang === 'ur' ? 1.5 : undefined }}>
-          {lang === 'ur' ? 'لاہور ایئر لیجر' : 'Lahore Air Ledger'}
-        </span>
-      </span>
+    <Link to="/" className="wm" aria-label={`${BRAND.name.en} · ${BRAND.name.ur}`}>
+      <LogoMark size={38} light={light} />
+      {(both || lang === 'en') && <span className="wm-en" lang="en" dir="ltr">{BRAND.name.en}</span>}
+      {(both || lang === 'ur') && <span className="wm-ur" lang="ur" dir="rtl">{BRAND.name.ur}</span>}
     </Link>
   )
 }
@@ -172,7 +53,7 @@ function Controls({ open, setOpen }: { open?: boolean; setOpen?: (b: boolean) =>
         <button aria-pressed={lang === 'ur'} onClick={() => setLang('ur')} lang="ur" style={{ fontFamily: 'var(--font-ur)', lineHeight: 1.9 }}>اردو</button>
       </div>
       {setOpen && (
-        <button className="icon-btn lg:hidden" aria-expanded={open} aria-label={open ? t('nav.close') : t('nav.menu')} onClick={() => setOpen(!open)}>
+        <button className="icon-btn nav-burger" aria-expanded={open} aria-label={open ? t('nav.close') : t('nav.menu')} onClick={() => setOpen(!open)}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 8h16M4 16h16" />}
           </svg>
@@ -185,27 +66,22 @@ function Controls({ open, setOpen }: { open?: boolean; setOpen?: (b: boolean) =>
 /** Desktop: a ledger index. Numbered tabs on a ruled strip, a sun that travels to the page you are on. */
 function IndexStrip() {
   const { t } = useLang()
-  const { scrollYProgress } = useScroll()
-  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 26 })
   return (
     <nav className="ix" aria-label="Primary">
       <ol className="ix-list">
-        {LINKS.map((l, i) => (
+        {LINKS.map((l) => (
           <li key={l.to}>
             <NavLink to={l.to} end={l.end} className="ix-link">
               {({ isActive }) => (
                 <>
-                  {isActive && <motion.span layoutId="ix-tab" className="ix-tab" transition={{ type: 'spring', stiffness: 360, damping: 34 }} />}
-                  {isActive && <motion.span layoutId="ix-sun" className="ix-sun" transition={{ type: 'spring', stiffness: 260, damping: 22 }} />}
-                  <span className="ix-no" aria-hidden="true">0{i}</span>
-                  <span className="ix-label" aria-current={isActive ? 'page' : undefined}>{t(l.k)}</span>
+                  {isActive && <motion.span layoutId="ix-tab" className="ix-tab" transition={{ type: 'spring', stiffness: 360, damping: 34 }} ><LogoMark size={24} /></motion.span>}
+                  <span aria-current={isActive ? 'page' : undefined}>{t(l.k)}</span>
                 </>
               )}
             </NavLink>
           </li>
         ))}
       </ol>
-      <div className="ix-ruler" aria-hidden="true"><motion.i style={{ scaleX: fill }} /></div>
     </nav>
   )
 }
@@ -235,12 +111,12 @@ export function Nav() {
     <motion.header className="nav" animate={{ y: hidden ? -110 : 0 }} transition={{ duration: 0.6, ease: SETTLE }}>
       {/* desktop */}
       <div className="nav-desk">
-        <div className="nd-brand"><Wordmark /><span className="nd-sub mono" aria-hidden="true">PM2.5 · 2019–2025</span></div>
+        <div className="nd-brand"><Wordmark /></div>
         <IndexStrip />
         <div className="nd-tools"><Controls /></div>
       </div>
       {/* mobile: unchanged bar */}
-      <div className="nav-bar lg:!hidden">
+      <div className="nav-bar">
         <Wordmark />
         <div className="ms-auto"><Controls open={open} setOpen={setOpen} /></div>
         <div className="nav-progress" aria-hidden="true"><motion.i style={{ scaleX: bar }} /></div>
@@ -249,8 +125,8 @@ export function Nav() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[-1] px-6 pt-28 pb-10"
-            style={{ background: 'color-mix(in srgb, var(--bg-mid) 94%, transparent)', backdropFilter: 'blur(22px)' }}
+            className="fixed inset-0 z-[-1] overflow-y-auto px-6 pt-24 pb-10"
+            style={{ background: '#fffaf0' }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -258,10 +134,9 @@ export function Nav() {
           >
             <nav className="mx-auto flex max-w-xl flex-col gap-1" aria-label="Mobile">
               {LINKS.map((l, i) => (
-                <motion.div key={l.to} initial={{ opacity: 0, y: 24, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ delay: 0.08 + i * 0.07, duration: 0.8, ease: SETTLE }}>
-                  <NavLink to={l.to} end={l.end} className="display flex items-baseline justify-between border-b border-[var(--color-line)] py-4 text-[2.1rem]" aria-label={t(l.k)}>
+                <motion.div key={l.to} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + i * 0.045, duration: 0.8, ease: SETTLE }}>
+                  <NavLink to={l.to} end={l.end} className="display flex items-baseline justify-between border-b border-[var(--color-line)] py-2.5 text-[1.75rem]" aria-label={t(l.k)}>
                     <span>{t(l.k)}</span>
-                    <span className="mono">0{i}</span>
                   </NavLink>
                 </motion.div>
               ))}
@@ -279,14 +154,21 @@ export function Nav() {
 
 /* ---------------------------------- FOOTER ---------------------------------- */
 export function Footer() {
-  const { t } = useLang()
+  const { pathname } = useLocation()
+  const { t, lang } = useLang()
+  const { reduced } = useClarity()
   return (
-    <footer className="mt-24 border-t border-[var(--color-line)] pb-12 pt-10">
+    <footer className="foot" data-roofs={pathname !== '/'}>
+      {pathname !== '/' && <Rooftops key={pathname} />}
       <div className="wrap grid gap-8 md:grid-cols-[1.2fr_1fr]">
-        <p className="max-w-[56ch] text-[0.95rem]">{t('footer.rule')}</p>
+        <div>
+          <Wordmark light both />
+          <p className="mt-4 text-[1.2rem] font-semibold">{BRAND.line[lang]}</p>
+          <p className="mt-3 max-w-[56ch] text-[0.95rem] opacity-90">{t('footer.rule')}</p>
+          {!reduced && <button className="foot-smoke" onClick={() => openSmoke({ mode: 'intro' })}><Icon name="smoke" size={18} />{lang === 'ur' ? 'دھوئیں کا پردہ پھر دیکھیں' : 'Bring back the smoke screen'}</button>}
+        </div>
         <div className="md:justify-self-end">
-          <p className="mono">{t('footer.phase')}</p>
-          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
+          <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
             {LINKS.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className="underline decoration-1 underline-offset-4">
@@ -294,6 +176,7 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li><Link to="/fly" className="underline decoration-1 underline-offset-4">{t('portal.fly.title')}</Link></li>
           </ul>
         </div>
       </div>

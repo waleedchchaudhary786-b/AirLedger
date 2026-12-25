@@ -26,7 +26,8 @@ export const STATS = {
   aboveWho: valid.filter((d) => d[1] > 15).length,
   mean: Math.round((valid.reduce((s, d) => s + d[1], 0) / valid.length) * 10) / 10,
 }
-export const dayValue = (iso: string) => DAYS.find(([d]) => d === iso)?.[1] ?? null
+const DAY_MAP = new Map(DAYS)
+export const dayValue = (iso: string) => DAY_MAP.get(iso) ?? null
 export const monthIndex = (iso: string) => MONTHS_S.findIndex((m) => m.m === iso.slice(0, 7))
 
 /** Average of the monthly means for each calendar month, over the years that have one. */
@@ -35,8 +36,4 @@ export const SEASON = Array.from({ length: 12 }, (_, k) => {
   return { k, mean: vs.length ? Math.round((vs.reduce((a, b) => a + b, 0) / vs.length) * 10) / 10 : null, years: vs.length }
 })
 
-export const MONTHS_LABEL = {
-  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-  ur: ['جنوری', 'فروری', 'مارچ', 'اپریل', 'مئی', 'جون', 'جولائی', 'اگست', 'ستمبر', 'اکتوبر', 'نومبر', 'دسمبر'],
-}
-export const monthLabel = (m: string, lang: 'en' | 'ur') => `${MONTHS_LABEL[lang][+m.slice(5) - 1]} ${m.slice(0, 4)}`
+export { MONTHS_LABEL, monthLabel } from './months'

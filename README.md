@@ -1,14 +1,41 @@
-# Lahore Air Ledger · لاہور ایئر لیجر
+# Khula Aasman · کھلا آسمان
 
-A bilingual (English and Urdu) interactive site that puts Lahore's air quality next to the policies the city used, such as school closures, smog lockdowns and traffic rules. It also explains, for a 15-year-old reader, what a London-style Ultra Low Emission Zone (ULEZ) could do in Lahore.
+Punjab's air, day by day. A bilingual (English and Urdu) interactive site about PM2.5 in all 36 districts of Punjab, the causes, the policies people tried, and what a reader can do. The name means "open sky". It began as Lahore Air Ledger, which is why the repository is still called `AirLedger`.
+
+An **open-sky day** is a day with PM2.5 at or below 15 µg/m³, the WHO 24-hour guideline. The number lives in `src/brand.ts`.
 
 ## Pages
 
-- **Home**: the last full day on record, a day finder, the six AQI bands, and a scroll-drawn chart of every month.
-- **The record**: an explorable monthly chart, a season clock, one dot for every day, year comparison and a sourced policy timeline.
-- **ULEZ**: how a ULEZ works, London's rules with sources, a price-signal calculator, "Design a Lahore ULEZ" and a quiz.
-- **Classroom**: a timer, three discussion questions, a fact-or-opinion sort and a printable worksheet.
-- **About**: methods, gap handling, accessibility, roadmap and every source.
+- **Home**: a kite for every month (the higher the kite, the cleaner the month), the count of open-sky days, a poster to save, the live estimate and the time machine.
+- **Punjab**: the district map by day or month, the race, comparisons, and the open-sky ranking.
+- **My air**: pick a district and dates, see the harm in cigarettes (Berkeley Earth's 22 µg/m³ rule), a year of brush strokes, and share it.
+- **The record**: Lahore's long U.S. Consulate record, with the day finder, draw-your-guess, year comparison, CSV download and policy timeline.
+- **Causes**: what makes smog, why winter traps it, the cost, and a true-or-false quiz.
+- **Protect**: advice by person and air quality, masks, a cleaner room and who to call.
+- **ULEZ**: how London's zone works and "Design a Lahore ULEZ".
+- **Classroom**: a lesson plan, sorting task, printable worksheet and a bilingual glossary.
+- **About**: methods, gaps, accessibility, roadmap and every source.
+
+## Look
+
+Painted morning sky, paper cards, Young Serif and Hanken Grotesk, Gulzar for Urdu. `src/paint.ts` paints the sky, roofs and kites once on canvas, and they are only moved or faded after that. All kites use one fixed logarithmic scale (`heightOf`), so any two districts or years can be compared. Never move a kite to make room for text.
+
+`public/og.jpg`, the icons and the favicon come from `scripts/brand_assets.py`, which photographs the built site.
+
+## Motion
+
+Everything that moves is dust, haze, smoke, a kite or a bird, because the site is about air. Please keep it that way: no brush sweeps, stamps, tilted notes, count-ups or word-by-word reveals, which belong to other projects.
+
+- `Dust.tsx`: page titles settle out of a few thousand specks. The real text is always in the page.
+- `WordReveal` in `motion.tsx`: section headings start in haze and clear as the string's kite goes past.
+- `Hoist`: a small kite hauls each card up on a line, then lets go.
+- `SmokeNumber`: figures fill with smoke from below. The true number is visible from the start.
+- `Flush.tsx`: the page change, a roof of pigeons taking off.
+- `HeadKite.tsx`: one kite per page header (shapes in `KiteShapes.tsx`). People can pull it about.
+- `Rooftops.tsx`: windows and a flock at the end of every page.
+- Hero wind only pushes kites sideways, because their height is the data.
+
+All of it stops with the calm button or the system's reduced-motion setting, and pauses off screen.
 
 ## Data
 
@@ -38,6 +65,48 @@ npm run build    # type-check and build to dist/
 
 Built with Vite, React, TypeScript, Tailwind CSS and Framer Motion. It has no API keys or secrets.
 
+### Keeping it fast
+
+Test with the processor slowed down (Chrome DevTools, Performance, CPU 4x or 6x). A fast computer hides every problem below.
+
+- **One clock.** Draw with `onFrame(el, fn)` from `src/ticker.ts`, never with your own `requestAnimationFrame` loop. It sleeps when nothing is on screen, gives way to scrolling, and sets `data-lite` on slow devices.
+- **Nothing runs off screen.** CSS animations that loop must sit inside one of the `STAGES` in `ticker.ts`, so they pause when out of view.
+- **Paint in the background.** The sky, roofs and texture go through `paintOn` in `src/painter.ts`, which uses a worker and falls back to the page.
+- **Do not read layout while scrolling**, and do not write scroll state to `:root`.
+- Animate `transform` and `opacity` only. No `backdrop-filter`, no animated blur.
+- Many small items that appear together use one `Seen` group, not one watcher each.
+- Home builds its first screen first and the rest in slices. Other pages load on demand.
+
+`public/sw.js` keeps a copy for offline use. Pages come from the network first, so a new version always shows.
+
+### Features worth knowing
+
+- `src/pages/Fly.tsx`: the kite game. The course is the district's real daily PM2.5 on the fixed `heightOf` scale. Do not smooth or ease it to make it kinder.
+- `src/sound.ts`: a year as music, on the same scale.
+- Home's sky thickens with the month being touched (`veil` in `clarity.tsx`).
+
 ## Deploying
 
 `.github/workflows/deploy.yml` builds and publishes to GitHub Pages on every push to `main`. Turn it on once in **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
+## Punjab data (added 23 December 2026)
+
+`src/data/punjab.json` holds daily PM2.5 for Punjab's 36 districts, 1 January 2025 to 3 December 2026 (25,272 district days, 43% measured, the rest PAQI estimates and marked as such).
+
+- Values: Pakistan Air Quality Initiative (PAQI), CC BY 4.0, read through `github.com/zulfkicar/smog-replay`, commit `060bc4f`.
+- Shapes: WFP 2022 district boundaries from `github.com/AhmadAmmar/shared-geodata`, simplified.
+- Rebuild: `python3 scripts/build_punjab.py <smog-replay> <shared-geodata> <commit> <date>` (needs `shapely` 2.1 or newer).
+- The script stops before the first day that uses PAQI's forecast map. A forecast is not a record.
+
+**Never join the two Lahore records.** On all 47 shared complete days in January and February 2025 the U.S. Consulate monitor read higher than PAQI's Lahore average, about 1.5 times on average. A joined line would show a clean-up that did not happen. `TwoRecords.tsx` explains this to readers.
+
+**Next provinces.** Add the names to `INFO` in the script, set `province`, and switch the page to the new file. The map, race, panel and compare tools read everything from the JSON.
+
+## Live estimate
+
+`src/components/Live.tsx` asks Open-Meteo (Copernicus CAMS, about 45 km) from the reader's browser. No key. It is always labelled as a model estimate and shows a calm message when it cannot load. Free for non-commercial use.
+
+## Smoke screen
+
+`src/components/SmokeScreen.tsx`. Runs once per visit, lifts by itself in about three seconds, and can be wiped. `openSmoke({ mode: 'hold', value })` shows a district's number as thickness. The shader is removed when the smoke is gone. No WebGL: soft CSS puffs. Reduced motion: no intro, still tint only.
+

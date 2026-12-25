@@ -10,7 +10,7 @@ export const TYPE_LABEL: Record<EventType, Bi> = {
   other: { en: 'Other measures', ur: 'دیگر اقدامات' },
 }
 
-/** Real, sourced events from the smog seasons of 2023 and 2024. Each links to the report it came from. */
+/** Real, sourced events from the smog seasons of 2023 to 2026. Each links to the report it came from. */
 export const EVENTS: PolicyEvent[] = [
   {
     id: 'p1',
@@ -124,4 +124,9 @@ export const EVENTS: PolicyEvent[] = [
     body: { en: 'Construction within Lahore was banned for one week. Projects of national priority were exempt.', ur: 'لاہور کی حدود میں ایک ہفتے کے لیے تعمیرات پر پابندی رہی۔ قومی ترجیح کے منصوبے مستثنیٰ تھے۔' },
     source: 'tribune-extended',
   },
+  { id: 'e11', date: '2024-11-13', type: 'school', title: { en: 'School closures reach nearly all of Punjab', ur: 'اسکول بندش تقریباً پورے پنجاب تک' }, body: { en: 'After 18 districts, the closure of schools was extended to all but five districts of the province.', ur: '18 اضلاع کے بعد اسکولوں کی بندش صوبے کے پانچ کے سوا تمام اضلاع تک بڑھا دی گئی۔' }, source: 'tribune-extended-most' },
+  { id: 'f1', date: '2025-11-03', type: 'school', title: { en: 'Later mornings instead of closed schools', ur: 'بند اسکولوں کے بجائے دیر سے صبح' }, body: { en: 'EPA Punjab ordered every school, public and private, to open no earlier than 8:45 am from 3 November 2025 to 31 January 2026.', ur: 'EPA پنجاب نے ہر سرکاری اور نجی اسکول کو 3 نومبر 2025 سے 31 جنوری 2026 تک صبح 8:45 سے پہلے نہ کھلنے کا حکم دیا۔' }, source: 'schools-845' },
+  { id: 'g1', date: '2026-07-01', type: 'other', title: { en: 'A 32-point plan before the smog season', ur: 'سموگ کے موسم سے پہلے 32 نکاتی منصوبہ' }, body: { en: 'EPA Punjab’s pre-smog order for July to September covers inspections, transport and fuel, awareness and health advice. For schools it lists awareness sessions, not closures.', ur: 'جولائی سے ستمبر کے لیے EPA پنجاب کا حکم معائنوں، ٹرانسپورٹ اور ایندھن، آگاہی اور صحت کے مشورے پر ہے۔ اسکولوں کے لیے اس میں آگاہی نشستیں ہیں، بندش نہیں۔' }, source: 'pakera-plan' },
+  { id: 'g2', date: '2026-11-11', type: 'school', title: { en: 'Government rules out closing schools', ur: 'حکومت نے اسکول بند کرنے سے انکار کیا' }, body: { en: 'With smog high across the province, the Punjab government said it would not close schools.', ur: 'صوبے بھر میں شدید سموگ کے دوران پنجاب حکومت نے کہا کہ وہ اسکول بند نہیں کرے گی۔' }, source: 'bloom-schools' },
+  { id: 'g3', date: '2026-12-18', type: 'other', title: { en: '1,231 sites checked and 45 sealed in one day', ur: 'ایک دن میں 1,231 مقامات کی جانچ، 45 سیل' }, body: { en: 'The Nation reported a province-wide sweep of polluting sites over 24 hours.', ur: 'دی نیشن نے 24 گھنٹوں میں صوبے بھر میں آلودگی پھیلانے والے مقامات کے خلاف کارروائی کی خبر دی۔' }, source: 'nation-seals' },
 ]
