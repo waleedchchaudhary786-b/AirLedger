@@ -120,7 +120,7 @@ export default function Classroom() {
         </Later>
       </div>
       <div className="print-only wrap" ref={ref}>
-        <h1 className="display text-[2rem]">{l({ en: 'Khula Aasman worksheet', ur: 'کھلا آسمان ورک شیٹ' })}</h1>
+        <h1 className="display text-[2rem]">{l({ en: 'Lahore Air Ledger worksheet', ur: 'لاہور ایئر لیجر ورک شیٹ' })}</h1>
         <p>{l({ en: 'Name: ____________   Class: ______', ur: 'نام: ____________   جماعت: ______' })}</p>
         {QS.map((q, i) => <div key={i} style={{ marginTop: '1.4rem' }}><p><strong>{i + 1}. {l(q.q)}</strong></p><div style={{ height: '6rem', borderBottom: '1px solid #000' }} /><div style={{ height: '2rem', borderBottom: '1px solid #000' }} /></div>)}
       </div>

@@ -1,6 +1,6 @@
 // Lets the site open without a connection after one visit, and makes later visits quicker.
 // Pages come from the network first, so a new version is never hidden. Hashed files never change, so they come from the cache.
-const C = 'khula-aasman-1', MAX = 90
+const C = 'lahore-air-ledger-1', MAX = 90
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((n) => n !== C).map((n) => caches.delete(n)))).then(() => self.clients.claim())))
 const keep = async (req, res) => { if (res && res.ok && res.type === 'basic') { const c = await caches.open(C); await c.put(req, res.clone()); const k = await c.keys(); if (k.length > MAX) await Promise.all(k.slice(0, k.length - MAX).map((r) => c.delete(r))) } return res }

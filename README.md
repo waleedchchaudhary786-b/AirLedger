@@ -1,6 +1,6 @@
-# Khula Aasman · کھلا آسمان
+# Lahore Air Ledger · لاہور ایئر لیجر
 
-Punjab's air, day by day. A bilingual (English and Urdu) interactive site about PM2.5 in all 36 districts of Punjab, the causes, the policies people tried, and what a reader can do. The name means "open sky". It began as Lahore Air Ledger, which is why the repository is still called `AirLedger`.
+Punjab's air, day by day. A bilingual (English and Urdu) interactive site about PM2.5 in all 36 districts of Punjab, the causes, the policies people tried, and what a reader can do. It began with Lahore alone, which is where the name comes from.
 
 An **open-sky day** is a day with PM2.5 at or below 15 µg/m³, the WHO 24-hour guideline. The number lives in `src/brand.ts`.
 

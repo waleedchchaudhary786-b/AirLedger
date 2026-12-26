@@ -1,6 +1,6 @@
 /** The name lives here and nowhere else (index.html and the manifest aside). */
 export const BRAND = {
-  name: { en: 'Khula Aasman', ur: 'کھلا آسمان' },
+  name: { en: 'Lahore Air Ledger', ur: 'لاہور ایئر لیجر' },
   line: { en: 'Punjab’s air, day by day', ur: 'پنجاب کی ہوا، دن بہ دن' },
   url: 'https://waleedchchaudhary786-b.github.io/AirLedger/',
 }

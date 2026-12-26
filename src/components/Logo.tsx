@@ -1,6 +1,6 @@
 /**
  * THE MARK: a window opened onto a clear sky. Its shutters are shaped like lungs, because the sky outside is the air you breathe.
- * Khula means open and aasman means sky. The shutters open a little further when you point at it (index.css).
+ * The shutters open a little further when you point at it (index.css).
  */
 const FRAME = 'M15 41V20C15 15 18.5 14 20.8 11.5C22.5 9.7 23.5 7.5 24 4.500C24.5 7.5 25.5 9.7 27.2 11.500C29.5 14 33 15 33 20V41Z'
 export function LogoMark({ size = 38, light = false }: { size?: number; light?: boolean }) {
