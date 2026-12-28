@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { BRAND } from '../brand'
 import { useClarity } from '../clarity'
 import { useLang, type Bi } from '../i18n'
@@ -10,7 +10,8 @@ import { DAYS, META, MONTHS_LABEL, SEASON, YEARS } from '../data/aq'
 import { fmtDate } from '../data/sources'
 import { Icon, SourceChip } from './Bits'
 import { Mark } from './Logo'
-import { KiteShape, type KiteKind } from './KiteShapes'
+import { TONE, cutScene } from './cutPaper'
+import { papers, worldOf } from './world'
 
 const VAL = new Map(DAYS)
 
@@ -19,7 +20,7 @@ export function Contents({ items }: { items: { id: string; t: Bi }[] }) {
   const { l } = useLang()
   const { scrollToY } = useClarity()
   return (
-    <nav className="wrap pb-4" aria-label={l({ en: 'On this page', ur: 'اس صفحے پر' })}>
+    <nav className="tabs" aria-label={l({ en: 'On this page', ur: 'اس صفحے پر' })}>
       <ol className="contents-row">
         {items.map((it, i) => (
           <motion.li key={it.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.06, duration: 0.6, ease: SETTLE }}>
@@ -34,21 +35,15 @@ export function Contents({ items }: { items: { id: string; t: Bi }[] }) {
 }
 
 /* ------------------------------ next page ------------------------------ */
-const KIND: Record<string, KiteKind> = { '/punjab': 'punjab', '/my-air': 'air', '/ledger': 'record', '/causes': 'causes', '/protect': 'protect', '/ulez': 'ulez', '/classroom': 'class', '/about': 'about', '/fly': 'fly' }
 export function NextPage({ to, title, kicker }: { to: string; title: Bi; kicker: Bi }) {
   const { l } = useLang()
+  const ref = useRef<HTMLAnchorElement>(null), run = useInView(ref), w = worldOf(to)
   return (
-    <section className="wrap pt-[clamp(3rem,8vh,6rem)]">
-      <Reveal>
-        <Link to={to} className="next-page">
-          <span className="mono relative">{l(kicker)}</span>
-          <span className="relative flex items-end justify-between gap-6">
-            <span className="display text-[clamp(2rem,6vw,4.4rem)]">{l(title)}</span>
-            <span className="next-art" aria-hidden="true"><svg viewBox="-100 -90 200 180" className="ks" data-run="1">{to === '/' ? <g transform="translate(-74 -76) scale(3.1)"><Mark light /></g> : <KiteShape kind={KIND[to] ?? 'about'} />}</svg></span>
-            <span className="arrow text-[clamp(2rem,5vw,3.6rem)] leading-none" aria-hidden="true">→</span>
-          </span>
-        </Link>
-      </Reveal>
+    <section className="sheet onward" data-k="1" data-cut="1" style={{ ...papers(w), ['--sh' as string]: TONE[w][0] }}>
+      <Link ref={ref} to={to} className="onward-a wrap">
+        <span className="onward-say"><span className="mono">{l(kicker)}</span><span className="display">{l(title)}</span><span className="onward-go"><span className="arrow" aria-hidden="true">→</span></span></span>
+        <span className="onward-art" aria-hidden="true" dir="ltr"><svg viewBox="80 0 440 260" preserveAspectRatio="xMidYMax slice" className="ks cut" data-run={run ? '1' : '0'} dangerouslySetInnerHTML={{ __html: cutScene(w) }} /></span>
+      </Link>
     </section>
   )
 }

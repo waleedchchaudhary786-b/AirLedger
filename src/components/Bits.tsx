@@ -2,7 +2,8 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLang, type Bi } from '../i18n'
 import { FETCHED, SOURCES, fmtDate } from '../data/sources'
-import { HeadKite } from './HeadKite'
+import { Stage } from './Stage'
+import type { World } from './world'
 import { KiteShape, type KiteKind } from './KiteShapes'
 import { SETTLE, WordReveal, useReduced } from '../motion'
 
@@ -59,20 +60,16 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
 }
 
 /* ------------------------------ page head ------------------------------ */
-export function PageHead({ title, desc, kind, art }: { title: Bi; desc?: Bi; kind: KiteKind; art?: ReactNode }) {
+export function PageHead({ title, desc, kind, tabs }: { title: Bi; desc?: Bi; kind: World; tabs?: ReactNode }) {
   const { l } = useLang()
   return (
-    <header className="ph wrap pb-6 pt-32 md:pt-40">
-      <h1 className="display mt-4 max-w-[17ch] text-[clamp(2.4rem,8vw,6.2rem)] [html[lang=ur]_&]:max-w-[22ch] [html[lang=ur]_&]:text-[clamp(2rem,6vw,4.6rem)]">
-        <WordReveal text={l(title)} onMount delay={0.05} />
-      </h1>
-      {desc && (
-        <motion.p className="mt-6 max-w-[52ch] text-[clamp(1.05rem,2vw,1.28rem)] font-medium" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7, duration: 0.8 }}>
-          {l(desc)}
-        </motion.p>
-      )}
-      <HeadKite kind={kind}>{art}</HeadKite>
-    </header>
+    <Stage world={kind}>
+      <div className="st-text">
+        <h1 className="display">{l(title)}</h1>
+        {desc && <p>{l(desc)}</p>}
+        {tabs}
+      </div>
+    </Stage>
   )
 }
 

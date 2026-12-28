@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { useInView } from 'framer-motion'
+import { useInView, useSpring } from 'framer-motion'
 import { OPEN, BRAND } from '../brand'
 import { BANDS, Glyph, bandOf } from '../bands'
 import { useClarity } from '../clarity'
@@ -10,11 +10,11 @@ import { fmtDate } from '../data/sources'
 import { useLang } from '../i18n'
 import { SmokeNumber, WordReveal } from '../motion'
 import { drawKite, heightOf } from '../paint'
-import { paintOn } from '../painter'
 import { onFrame } from '../ticker'
 import { giveFile, poster } from '../paintData'
 import { Icon, SourceChip } from './Bits'
 import { DistrictSelect } from './DistrictBits'
+import { PaperSky } from './PaperSky'
 
 const FRESH = (() => { try { return !sessionStorage.getItem('lal-smoke') } catch { return false } })()
 export const openCount = (sel: number, year: number) => {
@@ -30,7 +30,7 @@ type Gust = { x: number; y: number; d: number; t: number; L: number }
 function KiteSky({ sel, year, pick, setPick }: { sel: number; year: number; pick: number; setPick: (i: number) => void }) {
   const { l, t, lang } = useLang()
   const { reduced, calm, veil } = useClarity()
-  const box = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), roof = useRef<HTMLCanvasElement>(null), tag = useRef<HTMLDivElement>(null)
+  const box = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null), tag = useRef<HTMLDivElement>(null)
   const ks = useRef<K[]>([]), geo = useRef({ W: 0, H: 0, s: 20, L: 0, R: 0 }), pickR = useRef(pick), draw = useRef<(t: number) => void>(() => {}), gusts = useRef<Gust[]>([]), wind = useRef({ x: 0, t: 0 })
   const [xs, setXs] = useState<number[]>([])
   pickR.current = pick
@@ -49,7 +49,6 @@ function KiteSky({ sel, year, pick, setPick }: { sel: number; year: number; pick
       if (W === w) return
       w = W
       const D = Math.min(1.75, devicePixelRatio || 1), nar = W < 860, rtl = document.documentElement.dir === 'rtl'
-      paintOn(roof.current!, { kind: 'roofs', w: W, h: 330, far: 142, near: 104 }).then(() => roof.current?.classList.add('in'))
       const a = nar ? 24 : rtl ? Math.max(46, W / 2 - 590) : Math.max(560, W / 2 - 20), b = nar ? W - 24 : rtl ? Math.min(W - 560, W / 2 + 20) : Math.min(W - 70, W / 2 + 560)
       // the canvas covers only the part of the sky the kites use
       const L = nar ? 0 : Math.max(0, Math.floor(a - 120)), Rr = nar ? W : Math.min(W, Math.ceil(b + 120)), k = cv.current!
@@ -113,13 +112,13 @@ function KiteSky({ sel, year, pick, setPick }: { sel: number; year: number; pick
     if (dt < 120) ks.current.forEach((k) => { const q = Math.hypot(k.x - X, k.y - Y); if (q < 190) k.gv = (k.gv ?? 0) + v * 26 * (1 - q / 190) })
   }
   const near = (e: React.PointerEvent) => { const r = cv.current!.getBoundingClientRect(), X = e.clientX - r.left + geo.current.L, Y = e.clientY - r.top; let b = -1, d = 70; ks.current.forEach((k, m) => { const q = Math.hypot(k.x - X, (k.y - Y) * 0.7); if (k.v != null && q < d) { d = q; b = m } }); if (b >= 0 && b !== pick) setPick(b) }
-  const v = vals[pick]
+  const v = vals[pick], thick = useSpring(veil, { stiffness: 46, damping: 16 })
   const near0 = useInView(cv, { amount: 0.35 })
   useEffect(() => { veil.set(near0 && v != null ? 0.86 * Math.pow(heightOf(v), 1.5) : 0) }, [near0, v, veil])
   useEffect(() => () => veil.set(0), [veil])
   return (
     <div ref={box} className="kh-sky">
-      <canvas ref={roof} className="kh-roof" aria-hidden="true" />
+      <PaperSky veil={thick} />
       <canvas ref={cv} className="kh-kites" role="img" aria-label={l({ en: `Kites for each month of ${year} in ${DISTRICTS[sel].en}. ${vals.map((q, m) => (q == null ? '' : `${MONTHS_LABEL.en[m]} ${Math.round(q)}`)).filter(Boolean).join(', ')} µg/m³.`, ur: `${DISTRICTS[sel].ur} میں ${year} کے ہر مہینے کی پتنگ۔` })} onPointerMove={(e) => { stir(e); near(e) }} onPointerDown={(e) => { near(e); if (!reduced && !calm) { const r = e.currentTarget.getBoundingClientRect(), X = e.clientX - r.left; blow(X < r.width / 2 ? 1 : -1, e.clientY - r.top) } }} />
       {v != null && <div ref={tag} className="kh-tag" aria-live="polite"><b dir="ltr">{Math.round(v)}</b><span>{l({ en: `${MONTHS_FULL[pick]} average, µg/m³`, ur: `${MONTHS_LABEL.ur[pick]} کا اوسط` })}<i><Glyph i={bandOf(v).i} size={15} />{t(BANDS[bandOf(v).i].nameKey)}</i></span></div>}
       <div className="kh-m" dir="ltr">{xs.map((x, m) => <button key={m} style={{ left: x }} disabled={vals[m] == null} aria-pressed={m === pick} onClick={() => setPick(m)} aria-label={MONTHS_LABEL[lang][m]}><span className="lo">{MONTHS_LABEL[lang][m]}</span><span className="sh">{lang === 'ur' ? m + 1 : MONTHS_LABEL.en[m][0]}</span></button>)}</div>
@@ -129,6 +128,7 @@ function KiteSky({ sel, year, pick, setPick }: { sel: number; year: number; pick
 
 export default function Hero() {
   const { l, lang } = useLang()
+  useEffect(() => { dispatchEvent(new Event('lal:home')) }, []) // the paper wings may open again
   const [sel, setS] = useState(() => DISTRICTS.findIndex((d) => d.id === savedDistrict()))
   const [year, setYear] = useState(2026)
   const D = DISTRICTS[sel]

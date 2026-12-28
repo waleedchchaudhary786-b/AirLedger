@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Sheet } from './Sheet'
 import { Link } from 'react-router-dom'
 import { useInView } from 'framer-motion'
 import { DISTRICTS, PN, pIndex, pIso, saveDistrict, savedDistrict } from '../data/punjab'
@@ -34,7 +35,7 @@ export default function HomePunjab() {
   const top = DISTRICTS.map((d, k) => ({ k, v: d.v[i] })).sort((a, c) => c.v - a.v).slice(0, 3)
   const over = DISTRICTS.filter((d) => d.v[i] > 35).length
   return (
-    <section id="punjab" className="wrap scroll-mt-24 py-[clamp(4rem,12vh,8rem)]">
+    <Sheet id="punjab" world="punjab" tone={0}>
       <Reveal><SectionHead title={{ en: 'Watch the smog arrive, district by district.', ur: 'سموگ کو ضلع بہ ضلع آتے دیکھیں۔' }} /></Reveal>
       <div ref={box} className="hp">
         <div className="hp-map"><PunjabMap api={api} sel={sel} onSel={pick} uid="hp" /></div>
@@ -55,6 +56,6 @@ export default function HomePunjab() {
           <div className="mt-2"><SourceChip id="paqi-data" /></div>
         </div>
       </div>
-    </section>
+    </Sheet>
   )
 }

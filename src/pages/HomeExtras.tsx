@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Sheet } from '../components/Sheet'
 import { useLang, type Bi } from '../i18n'
 import { Reveal, SETTLE, useReduced } from '../motion'
 import { Accordion, Icon, SectionHead, type IconName } from '../components/Bits'
@@ -23,7 +24,7 @@ export function DataStatus() {
   const done = ROAD.filter((r) => r.done).length
   const nSources = new Set(EVENTS.map((e) => e.source)).size
   return (
-    <section className="wrap py-[clamp(3rem,8vh,6rem)]">
+    <Sheet world="protect" tone={1}>
       <Reveal>
         <SectionHead title={{ en: 'What is real here, and what is not.', ur: 'یہاں کیا اصلی ہے اور کیا نہیں۔' }} />
       </Reveal>
@@ -80,7 +81,7 @@ export function DataStatus() {
           </div>
         </Reveal>
       </div>
-    </section>
+    </Sheet>
   )
 }
 
@@ -96,13 +97,13 @@ const FAQ: { q: Bi; a: Bi }[] = [
 export function Faq() {
   const { l } = useLang()
   return (
-    <section className="wrap py-[clamp(3rem,8vh,6rem)]">
+    <Sheet world="about" tone={0}>
       <Reveal>
         <SectionHead title={{ en: 'Short answers.', ur: 'مختصر جوابات۔' }} />
       </Reveal>
       <Reveal>
         <Accordion items={FAQ} />
       </Reveal>
-    </section>
+    </Sheet>
   )
 }

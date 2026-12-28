@@ -10,11 +10,11 @@ import { Icon, SourceChip } from './Bits'
  * Copernicus CAMS global forecast. No key, no cookie, and only the 36 district centres are sent.
  * It is a coarse model (about 45 km), so it is always labelled and never mixed into the record.
  */
-type Row = { cur: number; at: string; hours: { t: string; v: number }[]; days: { d: string; v: number }[] }
+export type Row = { cur: number; at: string; hours: { t: string; v: number }[]; days: { d: string; v: number }[] }
 let cache: { rows: Row[]; got: number } | null = null
 
 type Api = { current?: { time: string; pm2_5: number | null }; hourly?: { time: string[]; pm2_5: (number | null)[] } }
-async function load(signal: AbortSignal) {
+export async function load(signal: AbortSignal) {
   if (cache && Date.now() - cache.got < 20 * 60e3) return cache
   const q = new URLSearchParams({ latitude: DISTRICTS.map((d) => d.lat.toFixed(2)).join(), longitude: DISTRICTS.map((d) => d.lon.toFixed(2)).join(), current: 'pm2_5', hourly: 'pm2_5', timezone: 'Asia/Karachi', forecast_days: '4' })
   const r = await fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?${q}`, { signal })
@@ -31,6 +31,17 @@ async function load(signal: AbortSignal) {
   })
   cache = { rows, got: Date.now() }
   return cache
+}
+
+/** The same estimate for other parts of the site. It asks once and shares the answer. */
+export function useLive(want = true) {
+  const [state, setState] = useState<'wait' | 'ok' | 'fail'>(cache ? 'ok' : 'wait'), [rows, setRows] = useState<Row[]>(cache?.rows ?? [])
+  const go = useCallback(() => {
+    const ac = new AbortController(), id = setTimeout(() => ac.abort(), 12000)
+    setState('wait'); load(ac.signal).then((c) => { setRows(c.rows); setState('ok') }).catch(() => setState('fail')).finally(() => clearTimeout(id))
+  }, [])
+  useEffect(() => { if (want) go() }, [want, go])
+  return { state, rows, again: go }
 }
 
 export function Live({ sel, onSel }: { sel: number; onSel: (i: number) => void }) {

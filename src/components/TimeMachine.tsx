@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Sheet } from './Sheet'
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { useClarity } from '../clarity'
 import { useLang } from '../i18n'
@@ -168,7 +169,7 @@ export function TimeMachine() {
   const ev = evIdx >= 0 ? EV[evIdx].e : null
 
   return (
-    <section id="machine" className="wrap py-[clamp(3rem,8vh,6rem)]">
+    <Sheet id="machine" world="record" tone={1}>
       <Reveal>
         <h2 className="display mt-3 max-w-[18ch] text-[clamp(2rem,5.4vw,4.2rem)]">{l({ en: 'Play the record back.', ur: 'ریکارڈ کو دوبارہ چلائیں۔' })}</h2>
         <p className="mt-4 max-w-[60ch] text-[1.05rem]">{l({ en: 'Every bar is one real day. Press play and watch the smog seasons roll in, or drag to any date. Policies appear on the day they were reported.', ur: 'ہر پٹی ایک اصل دن ہے۔ چلائیں اور سموگ کے موسم آتے دیکھیں، یا کسی بھی تاریخ پر لے جائیں۔ پالیسیاں اسی دن ظاہر ہوتی ہیں جس دن ان کی خبر آئی۔' })}</p>
@@ -236,6 +237,6 @@ export function TimeMachine() {
         {l({ en: 'Numbers are real daily means, preliminary. The fog is an illustration that thickens with the number.', ur: 'اعداد اصل روزانہ اوسط ہیں، ابتدائی۔ دھند ایک تصویری خاکہ ہے جو عدد کے ساتھ گہری ہوتی ہے۔' })}
         <SourceChip id="airnow-lahore" />
       </p>
-    </section>
+    </Sheet>
   )
 }

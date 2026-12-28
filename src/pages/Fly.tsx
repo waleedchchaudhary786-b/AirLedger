@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Sheet } from '../components/Sheet'
 import { useClarity, useClarityRange } from '../clarity'
 import { useLang } from '../i18n'
 import { BANDS, bandOf } from '../bands'
@@ -117,7 +118,7 @@ export default function Fly() {
   return (
     <>
       <PageHead kind="fly" title={{ en: 'Fly over a real year.', ur: 'ایک اصل سال کے اوپر اڑائیں۔' }} desc={{ en: 'The smoke below you is your district’s air, day by day. Keep the kite above it.', ur: 'نیچے کا دھواں آپ کے ضلع کی ہوا ہے، دن بہ دن۔ پتنگ کو اس کے اوپر رکھیں۔' }} />
-      <section className="wrap" id="game">
+      <Sheet id="game">
         <div className="mb-4 flex flex-wrap items-end gap-3"><div className="w-full max-w-xs"><DistrictSelect id="fly-d" sel={sel} onSel={pick} label={{ en: 'District', ur: 'ضلع' }} /></div><div className="seg2" role="group" aria-label={l({ en: 'Year', ur: 'سال' })}>{[2025, 2026].map((y) => <button key={y} aria-pressed={y === year} onClick={() => { setYear(y); setMode('ready') }}>{y}</button>)}</div></div>
         <div ref={stage} className="fly" data-mode={mode} dir="ltr">
           <canvas ref={cv} tabIndex={0} role="application" aria-label={l({ en: 'Kite game. Hold the space bar to climb, let go to sink.', ur: 'پتنگ کا کھیل۔ اوپر جانے کے لیے اسپیس دبائے رکھیں، نیچے آنے کے لیے چھوڑ دیں۔' })} onPointerDown={(e) => { if (mode === 'fly') { e.preventDefault(); g.current.up = true } }} onContextMenu={(e) => e.preventDefault()} />
@@ -136,7 +137,7 @@ export default function Fly() {
           )}
         </div>
         <p className="mt-4 max-w-[72ch]">{l({ en: `One step is one day. The top of the smoke is that day’s PM2.5, on the same fixed scale as the kites on Home, so a hard month here was a hard month to breathe. Small suns are open-sky days, at ${OPEN} µg/m³ or less, and they mend the cloth. ≈ marks PAQI’s estimates. The record ends on ${fmtDate(PMETA.last, 'en')}.`, ur: `ایک قدم ایک دن ہے۔ دھوئیں کی اونچائی اس دن کا PM2.5 ہے، اسی پیمانے پر جو ہوم کی پتنگوں کا ہے، یعنی یہاں کا مشکل مہینہ سانس لینے کے لیے بھی مشکل تھا۔ چھوٹے سورج کھلے آسمان کے دن ہیں، ${OPEN} مائیکروگرام یا کم، اور وہ کپڑا ٹھیک کرتے ہیں۔ ≈ PAQI کے تخمینے کا نشان ہے۔ ریکارڈ ${fmtDate(PMETA.last, 'ur')} پر ختم ہوتا ہے۔` })} <SourceChip id="paqi-data" /></p>
-      </section>
+      </Sheet>
       <NextPage to="/my-air" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'What did you breathe?', ur: 'آپ نے کیا سانس لیا؟' }} />
     </>
   )

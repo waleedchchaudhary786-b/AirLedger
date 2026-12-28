@@ -3,23 +3,24 @@ import { HashRouter, MemoryRouter, Route, Routes, useLocation } from 'react-rout
 
 // The hosted preview cannot use #/paths, so it keeps the route in memory.
 const Router = import.meta.env.VITE_MEMORY ? MemoryRouter : HashRouter
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, type MotionStyle } from 'framer-motion'
 import { LangProvider, useLang } from './i18n'
 import { ClarityProvider, useClarity } from './clarity'
 import { PatternDefs } from './bands'
 import { Footer, Nav } from './components/Chrome'
 import { SmokeScreen } from './components/SmokeScreen'
-import { Sky } from './components/Sky'
 import Home from './pages/Home'
 import { Palette, ToTop } from './components/Palette'
 import { pauseOffscreen } from './ticker'
-import { Flush } from './components/Flush'
+import { SHUT, Wings } from './components/Wings'
+import { papers, worldOf } from './components/world'
 import { gusts } from './gust'
 
 const Me = lazy(() => import('./me/Me'))
 
 // Every page but Home loads on demand, then quietly in advance once the browser is idle.
 const load = {
+  today: () => import('./pages/Today'),
   myair: () => import('./pages/MyAir'),
   fly: () => import('./pages/Fly'),
   punjab: () => import('./pages/Punjab'),
@@ -30,6 +31,7 @@ const load = {
   classroom: () => import('./pages/Classroom'),
   about: () => import('./pages/About'),
 }
+const Today = lazy(load.today)
 const Punjab = lazy(load.punjab)
 const Causes = lazy(load.causes)
 const Protect = lazy(load.protect)
@@ -61,19 +63,23 @@ function Pages() {
   const { l } = useLang()
   return (
     <>
-      <Flush k={loc.pathname} />
+      <Wings k={loc.pathname} />
       <AnimatePresence mode="wait" initial={false} onExitComplete={scrollTop}>
         <motion.main
           id="main"
           key={loc.pathname}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { delay: reduced ? 0 : 0.1, duration: reduced ? 0.2 : 0.7, ease: [0.33, 0, 0.2, 1] } }}
-          exit={{ opacity: 0, transition: { delay: reduced ? 0 : 0.1, duration: reduced ? 0.2 : 0.42, ease: [0.4, 0, 0.6, 1] } }}
+          data-world={worldOf(loc.pathname)}
+          style={papers(worldOf(loc.pathname)) as MotionStyle}
+          // the paper wings do the change: the old page stays as it is until they have met, and the new one is there in full when they part
+          initial={reduced ? { opacity: 0 } : false}
+          animate={{ opacity: 1, transition: { duration: 0.2 } }}
+          exit={{ opacity: reduced ? 0 : 0.99, transition: { duration: reduced ? 0.2 : SHUT } }}
         >
           <Net say={l({ en: 'This page did not open properly.', ur: 'یہ صفحہ ٹھیک سے نہیں کھلا۔' })} again={l({ en: 'Load it again', ur: 'دوبارہ لوڈ کریں' })}>
           <Suspense fallback={<div style={{ minHeight: '100svh' }} />}>
           <Routes location={loc}>
             <Route path="/" element={<Home />} />
+            <Route path="/today" element={<Today />} />
             <Route path="/punjab" element={<Punjab />} />
             <Route path="/causes" element={<Causes />} />
             <Route path="/protect" element={<Protect />} />
@@ -111,7 +117,6 @@ function Shell() {
         {t('skip')}
       </a>
       <PatternDefs />
-      <Sky />
       <Nav />
       <Palette />
       <ToTop />

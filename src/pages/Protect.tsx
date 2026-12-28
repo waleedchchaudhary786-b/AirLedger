@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Sheet } from '../components/Sheet'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
@@ -6,24 +7,8 @@ import { Later, Reveal, SETTLE, useReduced } from '../motion'
 import { BANDS, Glyph, bandRange } from '../bands'
 import { Icon, PageHead, SectionHead, SourceChip, type IconName } from '../components/Bits'
 import { Contents, NextPage } from '../components/Extras'
+import { SAY, WHO } from '../data/advice'
 import { Masks, Room } from '../components/ProtectScenes'
-
-/* ------------------------------ the air coach ------------------------------ */
-const WHO: { icon: IconName; t: Bi; s: boolean }[] = [
-  { icon: 'heart', t: { en: 'Heart or lung condition', ur: 'دل یا پھیپھڑوں کا مرض' }, s: true },
-  { icon: 'child', t: { en: 'Child or teenager', ur: 'بچہ یا نوجوان' }, s: true },
-  { icon: 'home', t: { en: 'Older adult', ur: 'بزرگ' }, s: true },
-  { icon: 'hammer', t: { en: 'Works or trains outdoors', ur: 'باہر کام یا ورزش کرنے والا' }, s: true },
-  { icon: 'check', t: { en: 'Everyone else', ur: 'باقی سب' }, s: false },
-]
-const SAY: { s: [Bi, Bi]; e: [Bi, Bi] }[] = [
-  { s: [{ en: 'Go outside and enjoy it.', ur: 'باہر جائیں اور لطف اٹھائیں۔' }, { en: 'No limits at this level.', ur: 'اس درجے پر کوئی پابندی نہیں۔' }], e: [{ en: 'Go outside and enjoy it.', ur: 'باہر جائیں اور لطف اٹھائیں۔' }, { en: 'No limits at this level.', ur: 'اس درجے پر کوئی پابندی نہیں۔' }] },
-  { s: [{ en: 'Fine for most. Watch how you feel.', ur: 'زیادہ تر کے لیے ٹھیک۔ اپنی طبیعت پر نظر رکھیں۔' }, { en: 'If smoke bothers you easily, think about shorter or lighter exercise outdoors.', ur: 'اگر دھواں آپ کو جلدی تنگ کرتا ہے تو باہر ورزش مختصر یا ہلکی رکھنے کا سوچیں۔' }], e: [{ en: 'Carry on as normal.', ur: 'معمول کے مطابق رہیں۔' }, { en: 'Nothing special to do at this level.', ur: 'اس درجے پر کچھ خاص کرنے کی ضرورت نہیں۔' }] },
-  { s: [{ en: 'Make outdoor effort shorter and lighter.', ur: 'باہر کی محنت مختصر اور ہلکی کریں۔' }, { en: 'Cut down on long or heavy exertion. Take more breaks.', ur: 'لمبی یا بھاری مشقت کم کریں۔ زیادہ وقفے لیں۔' }], e: [{ en: 'Carry on, but look out for others.', ur: 'معمول جاری رکھیں، مگر دوسروں کا خیال رکھیں۔' }, { en: 'This level is a warning for children, older people, outdoor workers and anyone with a heart or lung condition.', ur: 'یہ درجہ بچوں، بزرگوں، باہر کام کرنے والوں اور دل یا پھیپھڑوں کے مریضوں کے لیے تنبیہ ہے۔' }] },
-  { s: [{ en: 'Skip long or heavy exertion outdoors.', ur: 'باہر لمبی یا بھاری مشقت سے بچیں۔' }, { en: 'Move sport and exercise indoors, or to a cleaner day.', ur: 'کھیل اور ورزش اندر کریں، یا صاف دن پر رکھیں۔' }], e: [{ en: 'Cut down on long or heavy exertion.', ur: 'لمبی یا بھاری مشقت کم کریں۔' }, { en: 'Take more breaks when you are active outside.', ur: 'باہر سرگرمی کے دوران زیادہ وقفے لیں۔' }] },
-  { s: [{ en: 'No physical activity outdoors.', ur: 'باہر کوئی جسمانی سرگرمی نہیں۔' }, { en: 'Move everything indoors or put it off.', ur: 'سب کچھ اندر کریں یا ملتوی کریں۔' }], e: [{ en: 'Skip long or heavy exertion outdoors.', ur: 'باہر لمبی یا بھاری مشقت سے بچیں۔' }, { en: 'Move it indoors or to a cleaner day.', ur: 'اسے اندر کریں یا صاف دن پر رکھیں۔' }] },
-  { s: [{ en: 'Stay indoors and keep activity low.', ur: 'اندر رہیں اور سرگرمی کم رکھیں۔' }, { en: 'Keep the air inside as clean as you can. The room guide below shows how.', ur: 'اندر کی ہوا جتنی ہو سکے صاف رکھیں۔ نیچے کمرے کا طریقہ دیکھیں۔' }], e: [{ en: 'No physical activity outdoors.', ur: 'باہر کوئی جسمانی سرگرمی نہیں۔' }, { en: 'At this level the warning is for everyone.', ur: 'اس درجے پر تنبیہ سب کے لیے ہے۔' }] },
-]
 
 function Coach() {
   const { l, t } = useLang()
@@ -81,17 +66,16 @@ export default function Protect() {
   const { l } = useLang()
   return (
     <>
-      <PageHead kind="protect" title={{ en: 'What to do on a bad day.', ur: 'خراب دن پر کیا کریں۔' }} desc={{ en: 'Plain steps for you, your children and your parents, each one from a public health source.', ur: 'آپ، آپ کے بچوں اور والدین کے لیے سادہ قدم، ہر ایک صحت عامہ کے ماخذ سے۔' }} />
-      <Contents items={[{ id: 'coach', t: { en: 'Should I go out?', ur: 'کیا باہر جاؤں؟' } }, { id: 'masks', t: { en: 'Masks', ur: 'ماسک' } }, { id: 'room', t: { en: 'A cleaner room', ur: 'صاف کمرہ' } }, { id: 'call', t: { en: 'Who to call', ur: 'کسے کال کریں' } }]} />
+      <PageHead kind="protect" title={{ en: 'What to do on a bad day.', ur: 'خراب دن پر کیا کریں۔' }} desc={{ en: 'Plain steps for you, your children and your parents, each one from a public health source.', ur: 'آپ، آپ کے بچوں اور والدین کے لیے سادہ قدم، ہر ایک صحت عامہ کے ماخذ سے۔' }} tabs={<Contents items={[{ id: 'coach', t: { en: 'Should I go out?', ur: 'کیا باہر جاؤں؟' } }, { id: 'masks', t: { en: 'Masks', ur: 'ماسک' } }, { id: 'room', t: { en: 'A cleaner room', ur: 'صاف کمرہ' } }, { id: 'call', t: { en: 'Who to call', ur: 'کسے کال کریں' } }]} />} />
       <Later>
-      <section id="coach" className="wrap scroll-mt-24 py-[clamp(2rem,5vh,4rem)]"><Reveal><Coach /></Reveal></section>
-      <section id="masks" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]"><Reveal><SectionHead title={{ en: 'The gap at the side is the problem.', ur: 'اصل مسئلہ اطراف کا خلا ہے۔' }} /></Reveal><Reveal><Masks items={MASKS} /></Reveal></section>
-      <section id="room" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]"><Reveal><SectionHead title={{ en: 'Make one room better than the street.', ur: 'ایک کمرہ گلی سے بہتر بنائیں۔' }} body={{ en: 'Tick each step as you do it. Your ticks stay on this device.', ur: 'ہر قدم کرتے ہی نشان لگائیں۔ آپ کے نشان اسی آلے پر رہتے ہیں۔' }} /></Reveal><Reveal><Room items={STEPS} /></Reveal>
-        <Reveal><div className="coalert"><Icon name="fire" size={30} /><div><p className="display text-[clamp(1.4rem,3.4vw,2rem)]">{l({ en: 'Never burn coal, wood or an unvented gas heater in a closed room.', ur: 'بند کمرے میں کوئلہ، لکڑی یا بغیر چمنی کا گیس ہیٹر کبھی نہ جلائیں۔' })}</p><p className="mt-2">{l({ en: 'It fills the room with carbon monoxide. You cannot see it or smell it, and it can kill people in their sleep. Headache, dizziness and vomiting are early signs: get everyone outside and call 1122.', ur: 'یہ کمرے کو کاربن مونو آکسائیڈ سے بھر دیتا ہے۔ یہ نہ نظر آتی ہے نہ اس کی بو ہے، اور نیند میں جان لے سکتی ہے۔ سر درد، چکر اور قے ابتدائی علامات ہیں: سب کو باہر نکالیں اور 1122 پر کال کریں۔' })}</p><div className="mt-3"><SourceChip id="cdc-co" /></div></div></div></Reveal></section>
-      <section id="call" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
+      <Sheet id="coach"><Reveal><Coach /></Reveal></Sheet>
+      <Sheet id="masks"><Reveal><SectionHead title={{ en: 'The gap at the side is the problem.', ur: 'اصل مسئلہ اطراف کا خلا ہے۔' }} /></Reveal><Reveal><Masks items={MASKS} /></Reveal></Sheet>
+      <Sheet id="room"><Reveal><SectionHead title={{ en: 'Make one room better than the street.', ur: 'ایک کمرہ گلی سے بہتر بنائیں۔' }} body={{ en: 'Tick each step as you do it. Your ticks stay on this device.', ur: 'ہر قدم کرتے ہی نشان لگائیں۔ آپ کے نشان اسی آلے پر رہتے ہیں۔' }} /></Reveal><Reveal><Room items={STEPS} /></Reveal>
+        <Reveal><div className="coalert"><Icon name="fire" size={30} /><div><p className="display text-[clamp(1.4rem,3.4vw,2rem)]">{l({ en: 'Never burn coal, wood or an unvented gas heater in a closed room.', ur: 'بند کمرے میں کوئلہ، لکڑی یا بغیر چمنی کا گیس ہیٹر کبھی نہ جلائیں۔' })}</p><p className="mt-2">{l({ en: 'It fills the room with carbon monoxide. You cannot see it or smell it, and it can kill people in their sleep. Headache, dizziness and vomiting are early signs: get everyone outside and call 1122.', ur: 'یہ کمرے کو کاربن مونو آکسائیڈ سے بھر دیتا ہے۔ یہ نہ نظر آتی ہے نہ اس کی بو ہے، اور نیند میں جان لے سکتی ہے۔ سر درد، چکر اور قے ابتدائی علامات ہیں: سب کو باہر نکالیں اور 1122 پر کال کریں۔' })}</p><div className="mt-3"><SourceChip id="cdc-co" /></div></div></div></Reveal></Sheet>
+      <Sheet id="call">
         <Reveal><SectionHead title={{ en: 'Two numbers worth saving.', ur: 'دو نمبر جو محفوظ کر لیں۔' }} /></Reveal>
         <div className="grid gap-5 md:grid-cols-2">{CALLS.map((c, i) => <Reveal key={c.n} delay={i * 0.1}><div className="callcard" data-hot={c.hot}><div className="flex items-center justify-between"><p className="mono">{l(c.t)}</p><Icon name={c.icon} size={28} /></div><a href={`tel:${c.tel}`} className="num" dir="ltr">{c.n}</a><p>{l(c.d)}</p><div className="mt-4"><SourceChip id={c.src} /></div></div></Reveal>)}</div>
-      </section>
+      </Sheet>
       <NextPage to="/ulez" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'What would a ULEZ do here?', ur: 'یہاں ULEZ کیا کر سکتا ہے؟' }} />
       </Later>
     </>

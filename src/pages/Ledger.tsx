@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Sheet } from '../components/Sheet'
 import { animate, motion, useInView, useScroll, useSpring } from 'framer-motion'
 import { EventWindow } from '../components/EventWindow'
 import { LahoreDay } from '../components/LahoreDay'
@@ -409,8 +410,7 @@ export default function Ledger() {
   ]
   return (
     <>
-      <PageHead kind="record" title={{ en: 'Lahore’s air, beside the rules.', ur: 'لاہور کی ہوا، قواعد کے ساتھ۔' }} desc={{ en: 'Real hourly measurements from the U.S. Consulate in Lahore, May 2019 to February 2025, next to the policies Punjab used. Every number links to where it came from.', ur: 'امریکی قونصل خانہ لاہور کی اصل گھنٹہ وار پیمائشیں، مئی 2019 سے فروری 2025 تک، پنجاب کی پالیسیوں کے ساتھ۔ ہر عدد اپنے ماخذ سے جڑا ہے۔' }} />
-      <Contents items={[
+      <PageHead kind="record" title={{ en: 'Lahore’s air, beside the rules.', ur: 'لاہور کی ہوا، قواعد کے ساتھ۔' }} desc={{ en: 'Real hourly measurements from the U.S. Consulate in Lahore, May 2019 to February 2025, next to the policies Punjab used. Every number links to where it came from.', ur: 'امریکی قونصل خانہ لاہور کی اصل گھنٹہ وار پیمائشیں، مئی 2019 سے فروری 2025 تک، پنجاب کی پالیسیوں کے ساتھ۔ ہر عدد اپنے ماخذ سے جڑا ہے۔' }} tabs={<Contents items={[
         { id: 'today', t: { en: 'One day', ur: 'ایک دن' } },
         { id: 'chart', t: { en: 'Explore', ur: 'کھوجیں' } },
         { id: 'guess', t: { en: 'Draw your guess', ur: 'اپنا اندازہ' } },
@@ -420,46 +420,46 @@ export default function Ledger() {
         { id: 'compare', t: { en: 'Compare', ur: 'موازنہ' } },
         { id: 'two', t: { en: 'Two monitors', ur: 'دو ریکارڈ' } },
         { id: 'timeline', t: { en: 'Policies', ur: 'پالیسیاں' } },
-      ]} />
+      ]} />} />
       <Later>
-      <section className="wrap py-8">
+      <Sheet>
         <div className="grid gap-3 md:grid-cols-3">{TIPS.map((tp, i) => <Reveal key={i} delay={i * 0.08}><p className="panel h-full p-5 text-[0.98rem]">{l(tp)}</p></Reveal>)}</div>
-      </section>
-      <section className="wrap py-[clamp(2rem,5vh,3.5rem)]"><Stats /></section>
+      </Sheet>
+      <Sheet><Stats /></Sheet>
       <LahoreDay />
-      <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]" id="chart">
+      <Sheet id="chart">
         <Reveal><SectionHead title={{ en: 'Move through the months.', ur: 'مہینوں میں چلیں۔' }} body={{ en: 'Pick a year, then hover or use the arrow keys. Lettered flags are months with sourced policy events.', ur: 'کوئی سال چنیں، پھر ماؤس یا تیر والے بٹن استعمال کریں۔ حرف والے جھنڈے وہ مہینے ہیں جن میں ماخذ والے پالیسی واقعات ہوئے۔' }} /></Reveal>
         <Reveal><ExploreChart /></Reveal>
-      </section>
-      <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]" id="guess">
+      </Sheet>
+      <Sheet id="guess">
         <Reveal><SectionHead title={{ en: 'Draw the year before you see it.', ur: 'دیکھنے سے پہلے سال کی لکیر خود بنائیں۔' }} body={{ en: 'How dirty is the air in each month, on average? Draw your guess from January to December, then reveal what the monitor recorded.', ur: 'ہر مہینے ہوا اوسطاً کتنی گندی ہوتی ہے؟ جنوری سے دسمبر تک اپنا اندازہ بنائیں، پھر دیکھیں مانیٹر نے کیا ریکارڈ کیا۔' }} /></Reveal>
         <Reveal><DrawGuess /></Reveal>
-      </section>
-      <section className="wrap cv py-[clamp(2.5rem,6vh,4.5rem)]" id="season">
+      </Sheet>
+      <Sheet id="season" inner="cv">
         <Reveal><SectionHead title={{ en: 'A year, as a clock.', ur: 'ایک سال، گھڑی کی شکل میں۔' }} /></Reveal>
         <SeasonClock />
-      </section>
-      <section className="wrap cv py-[clamp(2.5rem,6vh,4.5rem)]" id="thisdate">
+      </Sheet>
+      <Sheet id="thisdate" inner="cv">
         <Reveal><SectionHead title={{ en: 'One date, every year.', ur: 'ایک تاریخ، ہر سال۔' }} body={{ en: 'It opens on today. Try a birthday, an exam or the first day of a school closure.', ur: 'یہ آج کی تاریخ پر کھلتا ہے۔ کوئی سالگرہ، امتحان یا اسکول بندش کا پہلا دن آزمائیں۔' }} /></Reveal>
         <Reveal><ThisDate /></Reveal>
-      </section>
-      <section className="wrap cv py-[clamp(2.5rem,6vh,4.5rem)]" id="days">
+      </Sheet>
+      <Sheet id="days" inner="cv">
         <Reveal><SectionHead title={{ en: 'One dot for every day.', ur: 'ہر دن کے لیے ایک نقطہ۔' }} body={{ en: 'Rows are months and columns are days. The dirtier the air, the bigger and darker the dot.', ur: 'قطاریں مہینے ہیں اور کالم دن۔ ہوا جتنی گندی، نقطہ اتنا بڑا اور گہرا۔' }} /></Reveal>
         <Reveal><DotYear /></Reveal>
-      </section>
-      <section className="wrap cv py-[clamp(2.5rem,6vh,4.5rem)]" id="compare">
+      </Sheet>
+      <Sheet id="compare" inner="cv">
         <Reveal><SectionHead title={{ en: 'Put two years side by side.', ur: 'دو برسوں کو آمنے سامنے رکھیں۔' }} /></Reveal>
         <Reveal><CompareYears /></Reveal>
-      </section>
-      <section className="wrap cv scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]" id="two">
+      </Sheet>
+      <Sheet id="two" inner="cv">
         <Reveal><SectionHead title={{ en: 'Why we never join the two records.', ur: 'ہم دونوں ریکارڈ کیوں نہیں جوڑتے۔' }} /></Reveal>
         <Reveal><TwoRecords /></Reveal>
-      </section>
-      <section className="wrap cv py-[clamp(2.5rem,6vh,4.5rem)]" id="timeline">
+      </Sheet>
+      <Sheet id="timeline" inner="cv">
         <Reveal><SectionHead title={{ en: 'What was done, and when.', ur: 'کیا کیا گیا، اور کب۔' }} body={{ en: 'Each event links to the news report it came from. They run from 2023 to December 2026 and cover all of Punjab. The small charts show Lahore’s daily PM2.5 for a week on each side. They are context, not proof that a policy worked or failed, because weather moves smog too.', ur: 'ہر واقعہ اپنی خبری رپورٹ سے جڑا ہے۔ یہ 2023 سے دسمبر 2026 تک پورے پنجاب کے ہیں۔ چھوٹے چارٹ واقعے سے ایک ہفتہ پہلے اور بعد لاہور کا روزانہ PM2.5 دکھاتے ہیں۔ یہ سیاق و سباق ہیں، اس بات کا ثبوت نہیں کہ پالیسی کامیاب یا ناکام رہی، کیونکہ موسم بھی سموگ کو بدلتا ہے۔' }} /></Reveal>
         <Timeline />
         <div className="mt-8"><FetchedNote /></div>
-      </section>
+      </Sheet>
       <NextPage to="/causes" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Where does the smoke come from?', ur: 'دھواں کہاں سے آتا ہے؟' }} />
       </Later>
     </>

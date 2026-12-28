@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Sheet } from '../components/Sheet'
 import { motion } from 'framer-motion'
 import { useClarityRange } from '../clarity'
 import { useLang } from '../i18n'
@@ -68,7 +69,7 @@ export default function MyAir() {
     <>
       <PageHead kind="air" title={{ en: 'What did you breathe?', ur: 'آپ نے کیا سانس لیا؟' }} desc={{ en: 'Choose where you live and the dates you were there. Nothing you enter leaves this page.', ur: 'اپنا ضلع اور وہ تاریخیں چنیں جب آپ وہاں تھے۔ آپ جو چنتے ہیں وہ اس صفحے سے باہر نہیں جاتا۔' }} />
       <Later>
-      <section className="wrap pb-8">
+      <Sheet>
         <div className="panel p-5 sm:p-8">
           <div className="grid items-end gap-4 md:grid-cols-[1.3fr_1fr_1fr]">
             <DistrictSelect id="ma-d" sel={sel} onSel={pick} label={{ en: 'District', ur: 'ضلع' }} />
@@ -77,9 +78,9 @@ export default function MyAir() {
           </div>
           <div className="mt-4 flex flex-wrap gap-2">{PRE.map((p) => <button key={p.a} className="pick" aria-pressed={a === p.a && b === p.b} onClick={() => { setA(p.a); setB(p.b) }}>{l(p.t)}</button>)}</div>
         </div>
-      </section>
+      </Sheet>
 
-      <section className="wrap pb-[clamp(2.5rem,6vh,4.5rem)]" aria-live="polite">
+      <Sheet aria-live="polite">
         <div className="ma">
           <div className="ma-main">
             <p>{l(R.days === 1 ? { en: `On ${range1} in ${D.en}, the air did about as much harm as`, ur: `${range1} کو ${D.ur} کی ہوا نے تقریباً اتنا نقصان کیا جتنا` } : { en: `On an average day in ${D.en}, ${range}, the air did about as much harm as`, ur: `${D.ur} میں، ${range} تک، ایک اوسط دن کی ہوا نے تقریباً اتنا نقصان کیا جتنا` })}</p>
@@ -100,16 +101,16 @@ export default function MyAir() {
         </div>
         <p className="mt-5 max-w-[72ch] text-[0.95rem]">{l({ en: `The cigarette figure is a rough rule from Berkeley Earth, an independent research group: 22 µg/m³ for a day is about one cigarette. It compares harm across whole populations. It is not a count for your own lungs, and it assumes you breathed outdoor air all day. ${R.m} of these ${R.days} days were measured, the rest estimated.`, ur: `سگریٹ والا عدد ایک آزاد تحقیقی گروپ برکلے ارتھ کا موٹا اندازہ ہے: ایک دن کے لیے 22 مائیکروگرام تقریباً ایک سگریٹ۔ یہ پوری آبادی کے نقصان کا موازنہ ہے، آپ کے اپنے پھیپھڑوں کی گنتی نہیں، اور یہ فرض کرتا ہے کہ آپ نے سارا دن باہر کی ہوا لی۔ ان ${R.days} دنوں میں سے ${R.m} ناپے گئے، باقی تخمینہ ہیں۔` })}</p>
         <div className="mt-3 flex flex-wrap gap-2"><SourceChip id="berkeley-cig" /><SourceChip id="paqi-data" /><SourceChip id="crea-punjab" /></div>
-      </section>
+      </Sheet>
 
-      <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
+      <Sheet>
         <Reveal><SectionHead title={{ en: 'Same days, somewhere else.', ur: 'وہی دن، کہیں اور۔' }} body={{ en: `${D.en} came ${R.rank} of 36 for these dates, where 1 is the cleanest.`, ur: `ان تاریخوں میں ${D.ur} کا نمبر 36 میں سے ${R.rank} رہا، جہاں 1 سب سے صاف ہے۔` }} /></Reveal>
         <div className="panel p-5 sm:p-8"><ul className="else">{three.map((x) => <li key={x.i} data-me={x.i === sel}><span className="font-semibold">{l(DISTRICTS[x.i])}{x.i === sel ? l({ en: ', you', ur: '، آپ' }) : x.i === R.clean.i ? l({ en: ', cleanest', ur: '، سب سے صاف' }) : l({ en: ', dirtiest', ur: '، سب سے آلودہ' })}</span><span className="else-b" aria-hidden="true"><motion.i animate={{ scaleX: x.v / R.dirty.v }} initial={false} transition={{ duration: 0.8, ease: SETTLE }} style={{ background: BANDS[bandOf(x.v).i].color }} /></span><span className="num" dir="ltr">{Math.round(x.v)}</span></li>)}</ul></div>
-      </section>
-      <section id="year" className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
+      </Sheet>
+      <Sheet id="year">
         <Reveal><SectionHead title={{ en: `Every day of ${b.slice(0, 4)}, one brush stroke.`, ur: `${b.slice(0, 4)} کا ہر دن، برش کی ایک لکیر۔` }} body={{ en: `${D.en}. Taller and darker means dirtier air. A small sun marks an open-sky day.`, ur: `${D.ur}۔ لمبی اور گہری لکیر کا مطلب زیادہ گندی ہوا ہے۔ چھوٹا سورج کھلے آسمان کا دن ہے۔` }} /></Reveal>
         <div className="panel p-4 sm:p-7"><Strokes sel={sel} year={+b.slice(0, 4)} /><StrokesKey /></div>
-      </section>
+      </Sheet>
       <NextPage to="/ledger" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Lahore’s long record', ur: 'لاہور کا طویل ریکارڈ' }} />
       </Later>
     </>

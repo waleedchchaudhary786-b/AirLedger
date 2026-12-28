@@ -37,6 +37,7 @@ const TIPS: Record<string, Bi> = {
   '/': { en: 'Each kite in the sky is a month. The higher it flies, the cleaner the air was. You can drag them.', ur: 'آسمان کی ہر پتنگ ایک مہینہ ہے۔ جتنی اونچی، ہوا اتنی صاف تھی۔ آپ انہیں کھینچ سکتے ہیں۔' },
   '/punjab': { en: 'Press play and watch the whole province change day by day.', ur: 'چلائیں دبائیں اور پورے صوبے کو دن بہ دن بدلتا دیکھیں۔' },
   '/causes': { en: 'Try the slider in the smoke scene. It shows how cold air traps the smoke.', ur: 'دھوئیں کے منظر میں سلائیڈر چلائیں۔ یہ دکھاتا ہے کہ ٹھنڈی ہوا دھوئیں کو کیسے روک لیتی ہے۔' },
+  '/today': { en: 'Start with the desk. Tell it where you are and who it is for.', ur: 'میز سے شروع کریں۔ بتائیں آپ کہاں ہیں اور کس کے لیے پوچھ رہے ہیں۔' },
   '/protect': { en: 'Tell the first tool who you are and it changes its advice.', ur: 'پہلے ٹول کو بتائیں آپ کون ہیں، مشورہ اسی کے مطابق بدلے گا۔' },
   '/my-air': { en: 'Pick your dates and district. Then listen to the year.', ur: 'اپنی تاریخیں اور ضلع چنیں۔ پھر پورا سال سنیں۔' },
   '/fly': { en: 'Hold to climb, let go to sink. The smoke below is your district’s real year.', ur: 'اوپر جانے کے لیے دبا کر رکھیں، نیچے آنے کے لیے چھوڑ دیں۔ نیچے کا دھواں آپ کے ضلع کا اصل سال ہے۔' },

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Sheet } from './Sheet'
 import { motion, useSpring, useTransform } from 'framer-motion'
 import { useLang } from '../i18n'
 import { Reveal, SETTLE, SmokeNumber, useReduced } from '../motion'
@@ -112,7 +113,7 @@ export function LahoreDay() {
   const gap = dayValue(day) == null
 
   return (
-    <section id="today" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
+    <Sheet id="today">
       <Reveal>
         <h2 className="display mt-3 max-w-[18ch] text-[clamp(2rem,5.4vw,4.2rem)]">{t('today.title')}</h2>
         <p className="mt-4 max-w-[60ch] text-[1.05rem]">{l({ en: `The U.S. Consulate monitor stopped reporting to AirNow in February 2025, so its last complete day, ${fmtDate(LAST_DAY, 'en')}, is the last one in this record. It is the longest single-monitor record we have for Lahore, so we keep it whole and separate from the Punjab map.`, ur: `امریکی قونصل خانے کے مانیٹر نے فروری 2025 میں AirNow کو رپورٹ کرنا بند کر دیا، اس لیے اس کا آخری مکمل دن، ${fmtDate(LAST_DAY, 'ur')}، اس ریکارڈ کا آخری دن ہے۔ یہ لاہور کا ایک ہی مانیٹر والا ہمارا سب سے طویل ریکارڈ ہے، اس لیے ہم اسے پنجاب کے نقشے سے الگ رکھتے ہیں۔` })} <SourceChip id="nakai-repo" /></p>
@@ -181,7 +182,7 @@ export function LahoreDay() {
           </div>
         </Reveal>
       </div>
-    </section>
+    </Sheet>
   )
 }
 

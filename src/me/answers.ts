@@ -207,6 +207,10 @@ const GO: Record<string, Go> = {
   live: { to: '/punjab', at: 'live', say: bi('Open the live estimate', 'تازہ تخمینہ کھولیں') },
   map: { to: '/punjab', say: bi('Open the map', 'نقشہ کھولیں') },
   mine: { to: '/my-air', say: bi('Count what I breathed', 'میں نے کیا سانس لیا، گنیں') },
+  desk: { to: '/today', at: 'desk', say: bi('Open your day', 'اپنا دن کھولیں') },
+  size: { to: '/today', at: 'purifier', say: bi('Size a purifier', 'پیوریفائر کا سائز') },
+  report: { to: '/today', at: 'report', say: bi('Write the complaint', 'شکایت لکھیں') },
+  plan: { to: '/today', at: 'plan', say: bi('Plan a date', 'تاریخ طے کریں') },
   masks: { to: '/protect', at: 'masks', say: bi('Compare masks', 'ماسک کا موازنہ') },
   room: { to: '/protect', at: 'room', say: bi('Build a cleaner room', 'صاف کمرہ بنائیں') },
   coach: { to: '/protect', at: 'coach', say: bi('Get advice for me', 'میرے لیے مشورہ') },
@@ -421,7 +425,7 @@ const TOPICS: [RegExp, Reply][] = [
         'ایک کمرہ چنیں جس میں پورا گھر رہے۔ کھڑکیاں دروازے بند کریں اور ایئر پیوریفائر چلائیں۔ 2012 یا بعد کے باکس فین پر اچھا فلٹر لگانا سستا متبادل ہے۔ ہوا صاف ہو تو کھول دیں۔',
       ),
       src: ['epa-reduce', 'wa-doh'],
-      go: [GO.room],
+      go: [GO.size, GO.room],
       next: [ASK.mask, ASK.out, ASK.winter],
     },
   ],
@@ -438,6 +442,17 @@ const TOPICS: [RegExp, Reply][] = [
     },
   ],
   [
+    /\b(wedding|shaadi|shadi|match|party|picnic|event|exam|plan ahead)\b|شادی|میچ|تقریب|پکنک/,
+    {
+      say: bi(
+        'Pick the month on the Your day page. It shows every real day of that month in the last two years, so you can choose a kinder one. It is a record, not a forecast.',
+        '"آپ کا دن" کے صفحے پر مہینہ چنیں۔ وہ اس مہینے کا ہر اصل دن دکھاتا ہے، پچھلے دو سال کا، تاکہ آپ بہتر مہینہ چن سکیں۔ یہ ریکارڈ ہے، پیش گوئی نہیں۔',
+      ),
+      src: ['paqi-data'],
+      go: [GO.plan],
+    },
+  ],
+  [
     /report|complain|helpline|1373|shikayat|شکایت|ہیلپ ?لائن/,
     {
       say: bi(
@@ -446,7 +461,7 @@ const TOPICS: [RegExp, Reply][] = [
       ),
       tel: '1373',
       src: ['green-punjab'],
-      go: [GO.calls],
+      go: [GO.report, GO.calls],
     },
   ],
   [

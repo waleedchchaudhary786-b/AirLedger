@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Sheet } from '../components/Sheet'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useClarityRange } from '../clarity'
@@ -88,34 +89,33 @@ export default function Causes() {
   const { l } = useLang()
   return (
     <>
-      <PageHead kind="causes" title={{ en: 'Where does the smoke come from?', ur: 'دھواں کہاں سے آتا ہے؟' }} desc={{ en: 'Three studies, three answers. Here they are side by side, with the reasons they disagree.', ur: 'تین مطالعے، تین جواب۔ یہاں وہ ساتھ ساتھ ہیں، اور یہ بھی کہ وہ مختلف کیوں ہیں۔' }} />
-      <Contents items={[{ id: 'shares', t: { en: 'Who makes it', ur: 'کون بناتا ہے' } }, { id: 'lid', t: { en: 'Why winter', ur: 'سردی ہی کیوں' } }, { id: 'debate', t: { en: 'Whose smog', ur: 'سموگ کس کی' } }, { id: 'myths', t: { en: 'True or not', ur: 'درست یا غلط' } }, { id: 'cost', t: { en: 'The cost', ur: 'قیمت' } }, { id: 'fix', t: { en: 'What could help', ur: 'کیا مدد کر سکتا ہے' } }]} />
+      <PageHead kind="causes" title={{ en: 'Where does the smoke come from?', ur: 'دھواں کہاں سے آتا ہے؟' }} desc={{ en: 'Three studies, three answers. Here they are side by side, with the reasons they disagree.', ur: 'تین مطالعے، تین جواب۔ یہاں وہ ساتھ ساتھ ہیں، اور یہ بھی کہ وہ مختلف کیوں ہیں۔' }} tabs={<Contents items={[{ id: 'shares', t: { en: 'Who makes it', ur: 'کون بناتا ہے' } }, { id: 'lid', t: { en: 'Why winter', ur: 'سردی ہی کیوں' } }, { id: 'debate', t: { en: 'Whose smog', ur: 'سموگ کس کی' } }, { id: 'myths', t: { en: 'True or not', ur: 'درست یا غلط' } }, { id: 'cost', t: { en: 'The cost', ur: 'قیمت' } }, { id: 'fix', t: { en: 'What could help', ur: 'کیا مدد کر سکتا ہے' } }]} />} />
       <Later>
-      <section id="shares" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
+      <Sheet id="shares">
         <Reveal><SectionHead title={{ en: 'Transport comes first in all three.', ur: 'تینوں میں ٹرانسپورٹ سب سے آگے ہے۔' }} body={{ en: 'The size of its share changes a lot. Switch between studies and check what each one counted before you quote a number.', ur: 'مگر اس کا حصہ بہت بدلتا ہے۔ مطالعے بدلیں، اور کوئی عدد دہرانے سے پہلے دیکھیں کہ اس نے کیا گنا۔' }} /></Reveal>
         <Reveal><Shares /></Reveal>
-      </section>
-      <section id="lid" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
+      </Sheet>
+      <Sheet id="lid">
         <Reveal><SectionHead title={{ en: 'Same smoke, lower ceiling.', ur: 'دھواں وہی، چھت نیچی۔' }} body={{ en: 'Air usually gets colder as you go up, so smoke keeps rising. On still winter nights a warm layer can sit on top of cold ground air. It works like a lid.', ur: 'عام طور پر اوپر جاتے ہوئے ہوا ٹھنڈی ہوتی ہے، اس لیے دھواں اٹھتا رہتا ہے۔ سردیوں کی ساکن راتوں میں زمین کی ٹھنڈی ہوا کے اوپر گرم تہہ بیٹھ سکتی ہے۔ یہ ڈھکن کا کام کرتی ہے۔' }} /></Reveal>
         <Reveal><Inversion /></Reveal>
         <div className="mt-4 flex flex-wrap gap-2"><SourceChip id="arab-pmd" /><SourceChip id="tns-smog" /></div>
-      </section>
-      <section id="debate" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
+      </Sheet>
+      <Sheet id="debate">
         <Reveal><SectionHead title={{ en: 'People disagree. Here is who says what.', ur: 'لوگ متفق نہیں۔ کون کیا کہتا ہے، یہ رہا۔' }} /></Reveal>
         <div className="grid gap-5 md:grid-cols-3">{SIDES.map((s, i) => <Reveal key={i} delay={i * 0.1}><div className="panel flex h-full flex-col p-6"><h3 className="display text-[1.6rem]">{l(s.t)}</h3><p className="mb-5 mt-3">{l(s.b)}</p><div className="mt-auto flex flex-wrap gap-2">{s.src.map((x) => <SourceChip key={x} id={x} />)}</div></div></Reveal>)}</div>
-      </section>
-      <section id="myths" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
+      </Sheet>
+      <Sheet id="myths">
         <Reveal><SectionHead title={{ en: 'True or not?', ur: 'درست یا غلط؟' }} body={{ en: 'Eight things people say about smog. Decide first, then check.', ur: 'سموگ کے بارے میں لوگوں کی آٹھ باتیں۔ پہلے فیصلہ کریں، پھر جانچیں۔' }} /></Reveal>
         <Myths />
-      </section>
-      <section id="cost" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
+      </Sheet>
+      <Sheet id="cost">
         <Reveal><SectionHead title={{ en: 'Counted in months of life.', ur: 'زندگی کے مہینوں میں شمار۔' }} /></Reveal>
         <Reveal><Cost /></Reveal>
-      </section>
-      <section id="fix" className="wrap scroll-mt-24 py-[clamp(2.5rem,6vh,4.5rem)]">
+      </Sheet>
+      <Sheet id="fix">
         <Reveal><SectionHead title={{ en: 'One idea on the list is a clean air zone.', ur: 'فہرست میں ایک خیال صاف ہوا کا زون ہے۔' }} /></Reveal>
         <Reveal><Lead art="ulez" text={{ en: 'PAQI says its full set of measures could cut Lahore’s PM2.5 by up to half. It puts transport first: regular checks on diesel trucks and buses, better fuel, and low-emission zones in central Lahore. That last one is close to what London did.', ur: 'PAQI کے مطابق اس کے تمام اقدامات مل کر لاہور کا PM2.5 آدھا تک کم کر سکتے ہیں۔ وہ ٹرانسپورٹ کو پہلے رکھتا ہے: ڈیزل ٹرکوں اور بسوں کی باقاعدہ جانچ، بہتر ایندھن، اور مرکزی لاہور میں کم اخراج والے زون۔ یہ آخری خیال لندن کے اقدام کے قریب ہے۔' }}><div className="mt-5 flex flex-wrap items-center gap-3"><Link to="/ulez" className="btn"><Icon name="camera" size={18} /><span>{l({ en: 'See how a zone works', ur: 'دیکھیں زون کیسے چلتا ہے' })}</span></Link><SourceChip id="dawn-paqi-fixes" /></div></Lead></Reveal>
-      </section>
+      </Sheet>
       <NextPage to="/protect" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Protect yourself', ur: 'اپنا بچاؤ کریں' }} />
       </Later>
     </>

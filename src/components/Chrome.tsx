@@ -7,12 +7,13 @@ import { SETTLE } from '../motion'
 import { LogoMark } from './Logo'
 import { BRAND } from '../brand'
 import { Icon } from './Bits'
-import { Rooftops } from './Rooftops'
+import { PaperSky } from './PaperSky'
 import { openSmoke } from './SmokeScreen'
 
 /* ---------------------------------- NAV ---------------------------------- */
 const LINKS: { to: string; k: Key; end?: boolean }[] = [
   { to: '/', k: 'nav.home', end: true },
+  { to: '/today', k: 'nav.today' },
   { to: '/punjab', k: 'nav.punjab' },
   { to: '/my-air', k: 'nav.myair' },
   { to: '/ledger', k: 'nav.ledger' },
@@ -161,7 +162,7 @@ export function Footer() {
   const { reduced } = useClarity()
   return (
     <footer className="foot" data-roofs={pathname !== '/'}>
-      {pathname !== '/' && <Rooftops key={pathname} />}
+      {pathname !== '/' && <PaperSky mode="night" className="foot-sky" />}
       <div className="wrap grid gap-8 md:grid-cols-[1.2fr_1fr]">
         <div>
           <Wordmark light both />

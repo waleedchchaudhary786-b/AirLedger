@@ -110,3 +110,9 @@ Test with the processor slowed down (Chrome DevTools, Performance, CPU 4x or 6x)
 
 `src/components/SmokeScreen.tsx`. Runs once per visit, lifts by itself in about three seconds, and can be wiped. `openSmoke({ mode: 'hold', value })` shows a district's number as thickness. The shader is removed when the smoke is gone. No WebGL: soft CSS puffs. Reduced motion: no intro, still tint only.
 
+## The paper theatre (December 2026)
+
+- `src/components/Stage.tsx`: the opening scene of every page, seven paper layers. `Sheet.tsx`: every section below it. `Wings.tsx`: changing page. `PaperSky.tsx`: the city on Home and in the footer. `world.ts` and `cutPaper.ts`: the colours and drawings of each page. Styles are in `src/theatre.css`.
+- `src/pages/Today.tsx` is the all-in-one page. `Desk.tsx` (advice), `DayDial.tsx` (next 24 hours, live model) and `DayTools.tsx` (month planner, purifier size, complaint, fridge card). The advice text is in `src/data/advice.ts` with its sources.
+- `src/components/Library.tsx`: every source as a book on a shelf, on the About page.
+- With the hold-your-breath button or reduced motion on, all of this stands still.

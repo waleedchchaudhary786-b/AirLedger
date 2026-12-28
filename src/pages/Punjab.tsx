@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { Sheet } from '../components/Sheet'
 import { useClarity, useClarityRange } from '../clarity'
 import { useLang } from '../i18n'
 import { Later, SmokeNumber, Reveal, Hoist } from '../motion'
@@ -72,7 +73,7 @@ function Explorer({ sel, setSel }: { sel: number; setSel: (i: number) => void })
   }
 
   return (
-    <section id="map" className="wrap scroll-mt-24 py-[clamp(1.5rem,4vh,3rem)]">
+    <Sheet id="map">
       <div className="px-grid">
         <div className="panel px-main">
           <div className="px-tools">
@@ -115,7 +116,7 @@ function Explorer({ sel, setSel }: { sel: number; setSel: (i: number) => void })
           <span className="sr-only" aria-live="polite">{!play ? `${l(DISTRICTS[sel])}, ${Math.round(values[sel])}, ${t(BANDS[bandOf(values[sel]).i].nameKey)}` : ''}</span>
         </div>
       </div>
-    </section>
+    </Sheet>
   )
 }
 
@@ -127,7 +128,7 @@ function Facts() {
   const { l, lang } = useLang()
   const F = FACTS
   return (
-    <section id="facts" className="wrap scroll-mt-24 py-[clamp(3rem,8vh,6rem)]">
+    <Sheet id="facts">
       <Reveal><SectionHead title={{ en: 'A Punjab problem, not a Lahore problem.', ur: 'یہ پنجاب کا مسئلہ ہے، صرف لاہور کا نہیں۔' }} body={{ en: `Worked out from the daily values on this page, 1 January to ${fmtDate(PMETA.last, 'en')}.`, ur: `اس صفحے کی روزانہ اقدار سے نکالا گیا، 1 جنوری سے ${fmtDate(PMETA.last, 'ur')} تک۔` }} /></Reveal>
       <div className="pfacts">
         <Fact n={F.allWho} k={0} suffix={` / ${F.days}`}>{l({ en: 'days in 2026 when not one of the 36 districts met the WHO daily guideline of 15 µg/m³.', ur: '2026 کے وہ دن جب 36 میں سے ایک ضلع بھی عالمی ادارۂ صحت کی روزانہ حد 15 مائیکروگرام پر پورا نہ اترا۔' })}</Fact>
@@ -137,7 +138,7 @@ function Facts() {
       </div>
       <div className="mt-5 flex flex-wrap gap-2"><SourceChip id="paqi-data" /><SourceChip id="who-2021" /><SourceChip id="crea-punjab" /></div>
       <p className="mt-3 max-w-[70ch] text-[0.92rem]">{lang === 'en' ? `Over both years ${F.measuredPct}% of the ${F.total.toLocaleString('en-GB')} district days were measured. The rest are PAQI estimates.` : `دونوں برسوں کے ${F.total.toLocaleString('en-GB')} ضلعی دنوں میں سے ${F.measuredPct}% ناپے گئے۔ باقی PAQI کے تخمینے ہیں۔`}</p>
-    </section>
+    </Sheet>
   )
 }
 
@@ -151,7 +152,7 @@ function Compare({ sel }: { sel: number }) {
   const vals = (d: typeof A) => Array.from({ length: 12 }, (_, k) => d.m[`2026-${String(k + 1).padStart(2, '0')}`] ?? null)
   const wins = m26.filter((m) => A.m[m] > B.m[m]).length
   return (
-    <section id="compare" className="wrap scroll-mt-24 py-[clamp(3rem,8vh,6rem)]">
+    <Sheet id="compare">
       <Reveal><SectionHead title={{ en: 'Put two districts next to each other.', ur: 'دو اضلاع کو ساتھ رکھیں۔' }} /></Reveal>
       <Reveal>
         <div className="panel p-5 sm:p-8">
@@ -161,7 +162,7 @@ function Compare({ sel }: { sel: number }) {
           <div className="mt-4"><SourceChip id="paqi-data" /></div>
         </div>
       </Reveal>
-    </section>
+    </Sheet>
   )
 }
 
@@ -179,22 +180,21 @@ export default function Punjab() {
   const setSel = useCallback((i: number) => { setS(i); saveDistrict(DISTRICTS[i].id) }, [])
   return (
     <>
-      <PageHead kind="punjab" art={<MapArt />} title={{ en: 'Thirty-six districts, one sky.', ur: 'چھتیس اضلاع، ایک آسمان۔' }} desc={{ en: `Every district of Punjab, every day from 1 January 2025 to ${fmtDate(PMETA.last, 'en')}. Press play and watch the smog arrive.`, ur: `پنجاب کا ہر ضلع، 1 جنوری 2025 سے ${fmtDate(PMETA.last, 'ur')} تک ہر دن۔ چلائیں اور سموگ کو آتا دیکھیں۔` }} />
-      <Contents items={[{ id: 'map', t: { en: 'Map', ur: 'نقشہ' } }, { id: 'race', t: { en: 'Ranking', ur: 'درجہ بندی' } }, { id: 'live', t: { en: 'Now and next', ur: 'ابھی اور آگے' } }, { id: 'facts', t: { en: 'In numbers', ur: 'اعداد میں' } }, { id: 'open', t: { en: 'Open-sky days', ur: 'کھلے آسمان کے دن' } }, { id: 'compare', t: { en: 'Compare', ur: 'موازنہ' } }, { id: 'method', t: { en: 'Method', ur: 'طریقہ' } }]} />
+      <PageHead kind="punjab" title={{ en: 'Thirty-six districts, one sky.', ur: 'چھتیس اضلاع، ایک آسمان۔' }} desc={{ en: `Every district of Punjab, every day from 1 January 2025 to ${fmtDate(PMETA.last, 'en')}. Press play and watch the smog arrive.`, ur: `پنجاب کا ہر ضلع، 1 جنوری 2025 سے ${fmtDate(PMETA.last, 'ur')} تک ہر دن۔ چلائیں اور سموگ کو آتا دیکھیں۔` }} tabs={<Contents items={[{ id: 'map', t: { en: 'Map', ur: 'نقشہ' } }, { id: 'race', t: { en: 'Ranking', ur: 'درجہ بندی' } }, { id: 'live', t: { en: 'Now and next', ur: 'ابھی اور آگے' } }, { id: 'facts', t: { en: 'In numbers', ur: 'اعداد میں' } }, { id: 'open', t: { en: 'Open-sky days', ur: 'کھلے آسمان کے دن' } }, { id: 'compare', t: { en: 'Compare', ur: 'موازنہ' } }, { id: 'method', t: { en: 'Method', ur: 'طریقہ' } }]} />} />
       <Later>
       <Explorer sel={sel} setSel={setSel} />
-      <section id="live" className="wrap scroll-mt-24 py-[clamp(3rem,8vh,6rem)]">
+      <Sheet id="live">
         <Reveal><SectionHead title={{ en: 'What the model expects.', ur: 'ماڈل کیا توقع رکھتا ہے۔' }} /></Reveal>
         <div className="mb-4 max-w-sm"><DistrictSelect id="live-d" sel={sel} onSel={setSel} label={{ en: 'District', ur: 'ضلع' }} /></div>
         <Live sel={sel} onSel={setSel} />
-      </section>
+      </Sheet>
       <Facts />
-      <section id="open" className="wrap scroll-mt-24 py-[clamp(3rem,8vh,6rem)]">
+      <Sheet id="open">
         <Reveal><SectionHead title={{ en: 'Who saw an open sky in 2026?', ur: '2026 میں کھلا آسمان کسے ملا؟' }} body={{ en: 'One sun is one day at or under 15 µg/m³, the WHO daily guideline. Tap a district to load it on the map.', ur: 'ایک سورج ایک دن ہے جب ہوا 15 مائیکروگرام یا کم رہی، یعنی عالمی ادارۂ صحت کی روزانہ حد میں۔ نقشے پر لانے کے لیے ضلع دبائیں۔' }} /></Reveal>
         <SkyLeague onSel={(i) => { setSel(i); document.getElementById('map')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }} />
-      </section>
+      </Sheet>
       <Compare sel={sel} />
-      <section id="method" className="wrap scroll-mt-24 py-[clamp(3rem,8vh,6rem)]">
+      <Sheet id="method">
         <Reveal><SectionHead title={{ en: 'How far to trust this map.', ur: 'اس نقشے پر کتنا بھروسا کریں۔' }} /></Reveal>
         <Accordion items={[
           { q: { en: 'Who measured this?', ur: 'یہ کس نے ناپا؟' }, a: { en: 'The Pakistan Air Quality Initiative, an independent research and advocacy group with its own monitors. Its data are open under CC BY 4.0. We read them through an open archive called smog-replay and fixed the exact version we used, so anyone can check our numbers.', ur: 'پاکستان ایئر کوالٹی انیشی ایٹو نے، جو اپنے مانیٹروں والا ایک آزاد تحقیقی اور عوامی آگاہی ادارہ ہے۔ اس کا ڈیٹا CC BY 4.0 کے تحت کھلا ہے۔ ہم نے اسے smog-replay نامی کھلے آرکائیو سے لیا اور استعمال شدہ ورژن محفوظ کر دیا، تاکہ کوئی بھی ہمارے اعداد جانچ سکے۔' } },
@@ -203,7 +203,7 @@ export default function Punjab() {
           { q: { en: 'Why only 36 districts?', ur: 'صرف 36 اضلاع کیوں؟' }, a: { en: 'Punjab has created newer districts since these boundaries were drawn in 2022. The daily archive still uses the 36, so the map does too. Islamabad is its own territory, which is why there is a hole near Rawalpindi. The other provinces come next.', ur: '2022 کی ان حدود کے بعد پنجاب میں نئے اضلاع بنے ہیں۔ روزانہ آرکائیو اب بھی 36 استعمال کرتا ہے، اس لیے نقشہ بھی۔ اسلام آباد الگ علاقہ ہے، اسی لیے راولپنڈی کے قریب خالی جگہ ہے۔ دوسرے صوبے اگلے مرحلے میں آئیں گے۔' } },
         ]} />
         <div className="mt-5 flex flex-wrap gap-2"><SourceChip id="paqi-data" /><SourceChip id="smog-replay" /><SourceChip id="wfp-bounds" /><SourceChip id="epd-h1-2026" /></div>
-      </section>
+      </Sheet>
       <NextPage to="/my-air" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'What did you breathe?', ur: 'آپ نے کیا سانس لیا؟' }} />
       </Later>
     </>

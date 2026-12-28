@@ -70,6 +70,9 @@ export const SOURCES: Record<string, Source> = {
   'epa-iaq': { id: 'epa-iaq', outlet: 'U.S. EPA, wildfires and indoor air', url: 'https://epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq', note: 'Page date not shown.', fetched: '2026-12-23' },
   'epa-inhale': { id: 'epa-inhale', outlet: 'U.S. EPA, HERO database', url: 'https://hero.epa.gov/hero/index.cfm/reference/details/reference_id/684995', note: 'Study summary: from 3 weeks to under 7 years, children inhale 1.6 to 4.3 times more air per kilogram than adults.', fetched: '2026-12-23' },
   'who-news-2021': { id: 'who-news-2021', outlet: 'World Health Organization', date: '2021-09-22', url: 'https://who.int/news/item/22-09-2021-new-who-global-air-quality-guidelines-aim-to-save-millions-of-lives-from-air-pollution', fetched: '2026-12-23' },
+  'wa-cleaner': { id: 'wa-cleaner', outlet: 'Washington State Dept of Health, air cleaners', url: 'https://doh.wa.gov/community-and-environment/air-quality/indoor-air/portable-air-cleaners/choosing', note: 'Smoke CADR of at least two thirds of the room area, nearer the full area in heavy smoke. Filters only, no ionizer or ozone. Page date not shown.', fetched: '2026-12-26' },
+  'epa-diy': { id: 'epa-diy', outlet: 'U.S. EPA, do-it-yourself air cleaners', date: '2026-07-16', url: 'https://www.epa.gov/sciencematters/do-it-yourself-air-cleaners-making-cleaner-air-more-accessible', note: 'Date is the page’s last update.', fetched: '2026-12-26' },
+  'dawn-burning-ban': { id: 'dawn-burning-ban', outlet: 'Dawn', date: '2026-09-10', url: 'https://www.dawn.com/news/2028719', note: 'Reports the Punjab EPA saying open burning of solid waste is prohibited under the 2023 smog rules.', fetched: '2026-12-28' },
   'fastco-pm': { id: 'fastco-pm', outlet: 'Fast Company', date: '2023-06-27', url: 'https://fastcompany.com/90907366/how-to-protect-yourself-from-wildfire-smoke', fetched: '2026-12-23' },
 }
 
