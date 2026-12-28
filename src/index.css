@@ -6518,20 +6518,6 @@ html[lang="ur"] .me-say .display {
 :root {
   --wind: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' preserveAspectRatio='none' fill='none' stroke='%23e9a06b' stroke-linecap='round'%3E%3Cpath d='M4 16C24 6 40 24 62 15S98 8 114 15' stroke-width='2.4'/%3E%3Cpath d='M30 28C48 21 62 34 92 26' stroke-width='1.7' stroke-opacity='.7'/%3E%3C/svg%3E");
 }
-:is(.btn, .pick, .opt, .who, .bandpick, .foot-smoke, .contents-row button, .chip)[data-gust]:not(:disabled) {
-  background-image: var(--wind);
-  transform-origin: 50% -14px;
-  background-repeat: no-repeat;
-  background-size: 74% 100%;
-  animation:
-    0.85s ease-out swing,
-    0.95s ease-in both windline;
-}
-:is(.opt, .bandpick, .who)[data-gust]:not(:disabled) {
-  animation:
-    0.8s ease-out nudge,
-    1.05s ease-in both windline;
-}
 @keyframes swing {
   22% {
     transform: translateY(-3px) rotate(-3.2deg);
@@ -6559,9 +6545,6 @@ html[lang="ur"] .me-say .display {
     background-position: 480%;
   }
 }
-[dir="rtl"] :is(.pick, .opt, .who, .bandpick, .foot-smoke, .contents-row button, .chip)[data-gust] {
-  animation-direction: normal, reverse;
-}
 .sourced > span[aria-hidden] {
   display: inline-block;
 }
@@ -6578,7 +6561,7 @@ html[lang="ur"] .me-say .display {
     transform: translate(-9px, 11px);
   }
 }
-:is(.btn, .icon-btn, .pick, .who, .foot-smoke)[data-gust]:not(:disabled) svg {
+.icon-btn[data-gust] svg {
   animation: 0.75s ease-in-out tugged;
 }
 @keyframes tugged {
