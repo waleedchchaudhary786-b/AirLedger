@@ -17,7 +17,6 @@ import { SHUT, Wings } from './components/Wings'
 import { papers, worldOf } from './components/world'
 import { gusts } from './gust'
 import { chads } from './chads'
-import { lamp } from './lamp'
 
 const Me = lazy(() => import('./me/Me'))
 
@@ -122,7 +121,6 @@ function Shell() {
   useEffect(pauseOffscreen, [])
   useEffect(gusts, [])
   useEffect(chads, [])
-  useEffect(lamp, [])
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-[var(--color-ink)] focus:px-4 focus:py-2 focus:text-[var(--color-pearl)]">
