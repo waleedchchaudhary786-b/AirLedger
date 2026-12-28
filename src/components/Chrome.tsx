@@ -2,27 +2,33 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
 import { useClarity } from '../clarity'
-import { useLang, type Key } from '../i18n'
+import { useLang } from '../i18n'
 import { SETTLE } from '../motion'
 import { LogoMark } from './Logo'
 import { BRAND } from '../brand'
 import { Icon } from './Bits'
+import { cutScene } from './cutPaper'
+import { Jhandi, type Item } from './Jhandi'
+import { turnPage } from './Wings'
+import { papers, worldOf } from './world'
 import { PaperSky } from './PaperSky'
 import { openSmoke } from './SmokeScreen'
 
 /* ---------------------------------- NAV ---------------------------------- */
-const LINKS: { to: string; k: Key; end?: boolean }[] = [
-  { to: '/', k: 'nav.home', end: true },
-  { to: '/today', k: 'nav.today' },
-  { to: '/punjab', k: 'nav.punjab' },
-  { to: '/my-air', k: 'nav.myair' },
-  { to: '/ledger', k: 'nav.ledger' },
-  { to: '/causes', k: 'nav.causes' },
-  { to: '/protect', k: 'nav.protect' },
-  { to: '/ulez', k: 'nav.ulez' },
-  { to: '/classroom', k: 'nav.classroom' },
-  { to: '/about', k: 'nav.about' },
+const LINKS: Item[] = [
+  { to: '/today', k: 'nav.today', say: 'portal.today.desc' },
+  { to: '/punjab', k: 'nav.punjab', say: 'portal.punjab.desc' },
+  { to: '/my-air', k: 'nav.myair', say: 'portal.myair.desc' },
+  { to: '/ledger', k: 'nav.ledger', say: 'portal.ledger.desc' },
+  { to: '/causes', k: 'nav.causes', say: 'portal.causes.desc' },
+  { to: '/body', k: 'nav.body', say: 'portal.body.desc' },
+  { to: '/protect', k: 'nav.protect', say: 'portal.protect.desc' },
+  { to: '/fixes', k: 'nav.fix', say: 'portal.fix.desc' },
+  { to: '/ulez', k: 'nav.ulez', say: 'portal.ulez.desc' },
+  { to: '/classroom', k: 'nav.classroom', say: 'portal.classroom.desc' },
+  { to: '/about', k: 'nav.about', say: 'portal.about.desc' },
 ]
+const ALL: Item[] = [{ to: '/', k: 'nav.home', end: true }, ...LINKS]
 
 function Wordmark({ light = false, both = false }: { light?: boolean; both?: boolean }) {
   const { lang } = useLang()
@@ -50,8 +56,8 @@ function Controls({ open, setOpen }: { open?: boolean; setOpen?: (b: boolean) =>
       </button>
       <div className="seg" role="group" aria-label="Language">
         <span className="seg-thumb" style={{ insetInlineStart: lang === 'en' ? 3 : 'calc(50%)' }} />
-        <button aria-pressed={lang === 'en'} onClick={() => setLang('en')} lang="en">EN</button>
-        <button aria-pressed={lang === 'ur'} onClick={() => setLang('ur')} lang="ur" style={{ fontFamily: 'var(--font-ur)', lineHeight: 1.9 }}>اردو</button>
+        <button aria-pressed={lang === 'en'} onClick={() => lang !== 'en' && turnPage(() => setLang('en'))} lang="en">EN</button>
+        <button aria-pressed={lang === 'ur'} onClick={() => lang !== 'ur' && turnPage(() => setLang('ur'))} lang="ur" style={{ fontFamily: 'var(--font-ur)', lineHeight: 1.9 }}>اردو</button>
       </div>
       {setOpen && (
         <button className="icon-btn nav-burger" aria-expanded={open} aria-label={open ? t('nav.close') : t('nav.menu')} onClick={() => setOpen(!open)}>
@@ -64,33 +70,34 @@ function Controls({ open, setOpen }: { open?: boolean; setOpen?: (b: boolean) =>
   )
 }
 
-/** Desktop: a ledger index. Numbered tabs on a ruled strip, a sun that travels to the page you are on. */
-function IndexStrip() {
-  const { t } = useLang()
-  const { reduced, calm } = useClarity()
-  const [hot, setHot] = useState<string | null>(null)
+/** The opened menu on a phone: a coloured sheet drops down with four strings of flags on it, each flag a small window into its page. */
+function FlagMenu({ close }: { close: () => void }) {
+  const { t, lang } = useLang()
+  const rows = [ALL.slice(0, 3), ALL.slice(3, 6), ALL.slice(6, 9), ALL.slice(9)]
   return (
-    <nav className="ix" aria-label="Primary" onPointerLeave={() => setHot(null)}>
-      <ol className="ix-list">
-        {LINKS.map((l) => (
-          <li key={l.to}>
-            <NavLink to={l.to} end={l.end} className="ix-link" onPointerEnter={(e) => { if (e.pointerType === 'mouse' && !reduced && !calm) setHot(l.to) }} onClick={() => setHot(null)}>
-              {({ isActive }) => (
-                <>
-                  {(hot ? hot === l.to : isActive) && <motion.span layoutId="ix-tab" className="ix-tab" transition={{ type: 'spring', stiffness: 210, damping: 19 }} />}
-                  <span aria-current={isActive ? 'page' : undefined}>{t(l.k)}</span>
-                </>
-              )}
-            </NavLink>
-          </li>
+    <motion.div className="fm" initial={{ y: '-104%' }} animate={{ y: 0 }} exit={{ y: '-104%' }} transition={{ duration: 0.62, ease: [0.5, 0, 0.12, 1] }}>
+      <nav className="fm-in" aria-label="Mobile">
+        {rows.map((r, n) => (
+          <div key={n} className="fm-row">
+            <svg viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M-6 3Q150 30 306 3" fill="none" stroke="#fff6e4" strokeWidth="2.4" vectorEffect="non-scaling-stroke" /></svg>
+            {r.map((q, i) => { const w = q.to === '/' ? 'fly' : worldOf(q.to); return (
+              <NavLink key={q.to} to={q.to} end={q.end} className="fm-a" data-cut={(n * 3 + i) % 4} style={{ ...papers(w), ['--i' as string]: n * 3 + i, ['--y' as string]: `${[9, 14, 9][i]}px` }} onClick={close}>
+                <svg viewBox="180 0 240 236" preserveAspectRatio="xMidYMax slice" aria-hidden="true" dangerouslySetInnerHTML={{ __html: cutScene(w) }} /><span>{t(q.k)}</span>
+              </NavLink>
+            ) })}
+          </div>
         ))}
-      </ol>
-    </nav>
+        <div className="fm-end">
+          <button className="btn btn-glaze sm:hidden" onClick={() => { close(); window.dispatchEvent(new Event('lal:palette')) }}><Icon name="search" size={18} /><span>{lang === 'ur' ? 'تلاش' : 'Search'}</span></button>
+          <Link to="/fly" className="btn btn-glaze" onClick={close}><Icon name="play" size={18} /><span>{t('portal.fly.title')}</span></Link>
+        </div>
+      </nav>
+      <i className="fm-edge" aria-hidden="true" />
+    </motion.div>
   )
 }
 
 export function Nav() {
-  const { t, lang } = useLang()
   const { clarity } = useClarity()
   const loc = useLocation()
   const [open, setOpen] = useState(false)
@@ -115,7 +122,7 @@ export function Nav() {
       {/* desktop */}
       <div className="nav-desk">
         <div className="nd-brand"><Wordmark /></div>
-        <IndexStrip />
+        <Jhandi items={LINKS} />
         <div className="nd-tools"><Controls /></div>
       </div>
       {/* mobile: unchanged bar */}
@@ -127,28 +134,7 @@ export function Nav() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            className="fixed inset-0 z-[-1] overflow-y-auto px-6 pt-24 pb-10"
-            style={{ background: '#fffaf0' }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-          >
-            <nav className="mx-auto flex max-w-xl flex-col gap-1" aria-label="Mobile">
-              {LINKS.map((l, i) => (
-                <motion.div key={l.to} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + i * 0.045, duration: 0.8, ease: SETTLE }}>
-                  <NavLink to={l.to} end={l.end} className="display flex items-baseline justify-between border-b border-[var(--color-line)] py-2.5 text-[1.75rem]" aria-label={t(l.k)}>
-                    <span>{t(l.k)}</span>
-                  </NavLink>
-                </motion.div>
-              ))}
-              <motion.button initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.8, ease: SETTLE }} className="btn btn-ghost mt-6 self-start sm:hidden" onClick={() => { setOpen(false); window.dispatchEvent(new Event('lal:palette')) }}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.2" /><path d="m15.2 15.2 5 5" /></svg>
-                {lang === 'ur' ? 'تلاش' : 'Search'}
-              </motion.button>
-            </nav>
-          </motion.div>
+          <FlagMenu close={() => setOpen(false)} />
         )}
       </AnimatePresence>
     </motion.header>
@@ -163,6 +149,7 @@ export function Footer() {
   return (
     <footer className="foot" data-roofs={pathname !== '/'}>
       {pathname !== '/' && <PaperSky mode="night" className="foot-sky" />}
+      {pathname !== '/' && !reduced && <button className="foot-moon" onClick={() => window.dispatchEvent(new Event('lal:flock'))} aria-label={lang === 'ur' ? 'کبوتر اڑائیں' : 'Send up the pigeons'} title={lang === 'ur' ? 'کبوتر اڑائیں' : 'Send up the pigeons'} />}
       <div className="wrap grid gap-8 md:grid-cols-[1.2fr_1fr]">
         <div>
           <Wordmark light both />
@@ -173,7 +160,7 @@ export function Footer() {
         </div>
         <div className="md:justify-self-end">
           <ul className="flex flex-wrap gap-x-5 gap-y-1 text-[0.95rem]">
-            {LINKS.map((l) => (
+            {ALL.map((l) => (
               <li key={l.to}>
                 <Link to={l.to} className="underline decoration-1 underline-offset-4">
                   {t(l.k)}

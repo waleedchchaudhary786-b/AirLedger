@@ -12,14 +12,18 @@ import { SmokeScreen } from './components/SmokeScreen'
 import Home from './pages/Home'
 import { Palette, ToTop } from './components/Palette'
 import { pauseOffscreen } from './ticker'
+import { Flush } from './components/Flush'
 import { SHUT, Wings } from './components/Wings'
 import { papers, worldOf } from './components/world'
 import { gusts } from './gust'
+import { chads } from './chads'
 
 const Me = lazy(() => import('./me/Me'))
 
 // Every page but Home loads on demand, then quietly in advance once the browser is idle.
 const load = {
+  body: () => import('./pages/Body'),
+  fixes: () => import('./pages/Fixes'),
   today: () => import('./pages/Today'),
   myair: () => import('./pages/MyAir'),
   fly: () => import('./pages/Fly'),
@@ -31,6 +35,8 @@ const load = {
   classroom: () => import('./pages/Classroom'),
   about: () => import('./pages/About'),
 }
+const Body = lazy(load.body)
+const Fixes = lazy(load.fixes)
 const Today = lazy(load.today)
 const Punjab = lazy(load.punjab)
 const Causes = lazy(load.causes)
@@ -64,6 +70,7 @@ function Pages() {
   return (
     <>
       <Wings k={loc.pathname} />
+      <Flush k={loc.pathname} />
       <AnimatePresence mode="wait" initial={false} onExitComplete={scrollTop}>
         <motion.main
           id="main"
@@ -80,6 +87,8 @@ function Pages() {
           <Routes location={loc}>
             <Route path="/" element={<Home />} />
             <Route path="/today" element={<Today />} />
+            <Route path="/body" element={<Body />} />
+            <Route path="/fixes" element={<Fixes />} />
             <Route path="/punjab" element={<Punjab />} />
             <Route path="/causes" element={<Causes />} />
             <Route path="/protect" element={<Protect />} />
@@ -111,6 +120,7 @@ function Shell() {
   usePrefetch()
   useEffect(pauseOffscreen, [])
   useEffect(gusts, [])
+  useEffect(chads, [])
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-[var(--color-ink)] focus:px-4 focus:py-2 focus:text-[var(--color-pearl)]">

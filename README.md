@@ -116,3 +116,5 @@ Test with the processor slowed down (Chrome DevTools, Performance, CPU 4x or 6x)
 - `src/pages/Today.tsx` is the all-in-one page. `Desk.tsx` (advice), `DayDial.tsx` (next 24 hours, live model) and `DayTools.tsx` (month planner, purifier size, complaint, fridge card). The advice text is in `src/data/advice.ts` with its sources.
 - `src/components/Library.tsx`: every source as a book on a shelf, on the About page.
 - With the hold-your-breath button or reduced motion on, all of this stands still.
+- `Jhandi.tsx` is the desktop menu: a string of paper flags with a small physics loop that sleeps when nothing moves. On phones the same flags hang in the opened menu (`FlagMenu` in `Chrome.tsx`). `Haveli.tsx` draws the page cards on Home as jharokha windows with doors. `Flush.tsx` is the flock at a page change, and the moon in the footer. `chads.ts` drops punched paper from pressed buttons.
+- `src/pages/Body.tsx` (what smog does, and an asthma attack step by step) and `src/pages/Fixes.tsx` (Beijing, Kraków, London, Article 9A and the fines). `Family.tsx` holds the family list and the AQI to PM2.5 turner on Your day.

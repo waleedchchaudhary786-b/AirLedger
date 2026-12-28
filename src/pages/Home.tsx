@@ -10,7 +10,7 @@ import { TimeMachine } from '../components/TimeMachine'
 import { Desk } from '../components/Desk'
 import HomePunjab from '../components/HomePunjab'
 import { PaperSky } from '../components/PaperSky'
-import { Window, type WindowKind } from '../components/Window'
+import { Jharokha, type WindowKind } from '../components/Haveli'
 import { DataStatus, Faq } from './HomeExtras'
 
 const Hero = lazy(() => import('../components/Hero'))
@@ -46,19 +46,22 @@ const PORTALS: { to: string; art: WindowKind; title: Key; desc: Key }[] = [
   { to: '/fly', art: 'fly', title: 'portal.fly.title', desc: 'portal.fly.desc' },
   { to: '/ledger', art: 'record', title: 'portal.ledger.title', desc: 'portal.ledger.desc' },
   { to: '/causes', art: 'causes', title: 'portal.causes.title', desc: 'portal.causes.desc' },
+  { to: '/body', art: 'body', title: 'portal.body.title', desc: 'portal.body.desc' },
   { to: '/protect', art: 'protect', title: 'portal.protect.title', desc: 'portal.protect.desc' },
+  { to: '/fixes', art: 'fix', title: 'portal.fix.title', desc: 'portal.fix.desc' },
   { to: '/ulez', art: 'ulez', title: 'portal.ulez.title', desc: 'portal.ulez.desc' },
   { to: '/classroom', art: 'class', title: 'portal.classroom.title', desc: 'portal.classroom.desc' },
+  { to: '/about', art: 'about', title: 'portal.about.title', desc: 'portal.about.desc' },
 ]
 
 function Portals() {
   const { t, l } = useLang()
   return (
-    <Sheet world="class" tone={2} id="pages">
+    <Sheet world="ulez" tone={3} id="pages" className="wall" stand={null}>
       <Reveal>
         <h2 className="display text-[clamp(2rem,5.4vw,4.2rem)]"><WordReveal key={l({ en: 'e', ur: 'u' })} text={l({ en: 'Go further in.', ur: 'اور آگے جائیں۔' })} delay={0.25} /></h2>
       </Reveal>
-      <div className="wins">{PORTALS.map((p, i) => <Window key={p.to} to={p.to} kind={p.art} title={t(p.title)} desc={t(p.desc)} i={i} />)}</div>
+      <div className="haveli">{PORTALS.map((p, i) => <Jharokha key={p.to} to={p.to} kind={p.art} title={t(p.title)} desc={t(p.desc)} i={i} />)}</div>
     </Sheet>
   )
 }

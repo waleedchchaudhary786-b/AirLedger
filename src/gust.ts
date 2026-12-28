@@ -1,7 +1,7 @@
 import { moving } from './ticker'
 
 /** THE GUST: whatever you point at, touch or tab to is marked data-gust, along with what it sits in. index.css does the rest. One listener for the whole site. */
-const HOT = '.panel, .pfact, .callcard, .words > div, .next-page, .win, .btn, .pick, .chip, .contents-row button, .opt, .who, .bandpick, .icon-btn, .foot-smoke, .nav-link, .acc-btn, .haze, .league button, .race button, .shares li, .else li, .pillars li, .to-top, .foot a, .logo-link, .cig, .myth, .ma, .tm, .fly, .smoke-card, .ticket, .coalert, .me-dot, .me-wear button, .term-btn, .ch-tool, .ch-send'
+const HOT = '.panel, .pfact, .callcard, .words > div, .next-page, .jk, .onward-a, .btn, .pick, .chip, .contents-row button, .opt, .who, .bandpick, .icon-btn, .foot-smoke, .nav-link, .acc-btn, .haze, .league button, .race button, .shares li, .else li, .pillars li, .to-top, .foot a, .logo-link, .cig, .myth, .ma, .tm, .fly, .smoke-card, .ticket, .coalert, .me-dot, .me-wear button, .term-btn, .ch-tool, .ch-send'
 export function gusts() {
   const root = document.documentElement
   let on: Element[] = [], t = 0

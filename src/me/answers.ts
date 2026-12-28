@@ -207,6 +207,11 @@ const GO: Record<string, Go> = {
   live: { to: '/punjab', at: 'live', say: bi('Open the live estimate', 'تازہ تخمینہ کھولیں') },
   map: { to: '/punjab', say: bi('Open the map', 'نقشہ کھولیں') },
   mine: { to: '/my-air', say: bi('Count what I breathed', 'میں نے کیا سانس لیا، گنیں') },
+  aid: { to: '/body', at: 'asthma', say: bi('Asthma attack, step by step', 'دمے کا دورہ، قدم بہ قدم') },
+  body: { to: '/body', at: 'map', say: bi('See the body', 'جسم دیکھیں') },
+  cities: { to: '/fixes', at: 'cities', say: bi('Three cities that did it', 'تین شہر جنہوں نے کیا') },
+  rights: { to: '/fixes', at: 'rights', say: bi('Read your right', 'اپنا حق پڑھیں') },
+  aqi: { to: '/today', at: 'aqi', say: bi('Turn AQI into PM2.5', 'AQI کو PM2.5 میں بدلیں') },
   desk: { to: '/today', at: 'desk', say: bi('Open your day', 'اپنا دن کھولیں') },
   size: { to: '/today', at: 'purifier', say: bi('Size a purifier', 'پیوریفائر کا سائز') },
   report: { to: '/today', at: 'report', say: bi('Write the complaint', 'شکایت لکھیں') },
@@ -405,6 +410,19 @@ function goOut(D: District): Reply {
 
 /** What people ask that is not a number. The first four win over everything else in the question. */
 const TOPICS: [RegExp, Reply][] = [
+  // someone in trouble comes before everything else
+  [
+    /asthma attack|inhaler|can'?t breathe|cannot breathe|دمے کا دورہ|انہیلر|سانس نہیں آ/,
+    {
+      say: bi(
+        'Sit up straight and use the reliever inhaler. Call 1122 now if they get worse, are no better after the most puffs allowed, or have no inhaler. The full steps are one tap away.',
+        'سیدھے بیٹھیں اور آرام دینے والا انہیلر لیں۔ حالت بگڑے، زیادہ سے زیادہ پف کے بعد بھی بہتری نہ ہو، یا انہیلر نہ ہو تو فوراً 1122 پر کال کریں۔ پورے قدم ایک ٹیپ پر ہیں۔',
+      ),
+      tel: '1122',
+      src: ['nhs-asthma', 'rescue-1122'],
+      go: [GO.aid],
+    },
+  ],
   [
     /\bmasks?\b|n95|kn95|surgical|dupatta|ماسک|دوپٹہ/,
     {
@@ -439,6 +457,39 @@ const TOPICS: [RegExp, Reply][] = [
       src: ['epa-inhale', 'who-news-2021', 'noaa-aqi-msgs'],
       go: [GO.coach],
       next: [ASK.out, ASK.mask],
+    },
+  ],
+  [
+    /beijing|krak[oó]w|other cit|solved?\b|بیجنگ|کراکوف|دوسرے شہر/,
+    {
+      say: bi(
+        'Yes, it has been done. Beijing’s yearly PM2.5 fell from 89.5 in 2013 to 27 in 2025, by the city’s own figures. Kraków’s fell 40% from 2010 to 2021. Neither did it with one rule or in one year.',
+        'جی ہاں، یہ ہو چکا ہے۔ شہر کے اپنے اعداد کے مطابق بیجنگ کا سالانہ PM2.5 2013 میں 89.5 سے 2025 میں 27 پر آ گیا۔ کراکوف میں 2010 سے 2021 تک 40% کمی آئی۔ کسی نے یہ ایک قاعدے یا ایک سال میں نہیں کیا۔',
+      ),
+      src: ['beijing-2025', 'krakow-ban'],
+      go: [GO.cities],
+    },
+  ],
+  [
+    /\b(right to|rights?|constitution|9a|fine for|fines|law)\b|آئین|حقوق|جرمان|قانون/,
+    {
+      say: bi(
+        'Article 9A of the Constitution, added in October 2024, says every person is entitled to a clean, healthy and sustainable environment. Punjab’s 2023 smog rules also set fines for burning garbage, smoking vehicles and kilns.',
+        'آئین کا آرٹیکل 9A، جو اکتوبر 2024 میں شامل ہوا، کہتا ہے کہ ہر شخص صاف، صحت مند اور پائیدار ماحول کا حقدار ہے۔ پنجاب کے 2023 کے سموگ قواعد کچرا جلانے، دھواں دیتی گاڑیوں اور بھٹوں پر جرمانے بھی رکھتے ہیں۔',
+      ),
+      src: ['article-9a', 'tribune-fines'],
+      go: [GO.rights],
+    },
+  ],
+  [
+    /\b(heart attack|stroke|brain|dementia|pregnan\w*|what does (smog|it) do)\b|دماغ|فالج|حمل|دل کا دورہ/,
+    {
+      say: bi(
+        'Fine particles can trigger heart attacks and strokes, irritate the lungs and are likely to slow the growth of children’s lungs. Chest pain or trouble breathing is an emergency: call 1122.',
+        'باریک ذرات دل کے دورے اور فالج کا سبب بن سکتے ہیں، پھیپھڑوں میں جلن پیدا کرتے ہیں، اور ان سے بچوں کے پھیپھڑوں کی نشوونما کم ہونے کا امکان ہے۔ سینے کا درد یا سانس کی دشواری ایمرجنسی ہے: 1122 پر کال کریں۔',
+      ),
+      src: ['epa-heart', 'epa-course'],
+      go: [GO.body],
     },
   ],
   [
@@ -554,6 +605,7 @@ const TOPICS: [RegExp, Reply][] = [
         'AQI کئی آلودگیوں کو ایک اسکور میں بدلتا ہے۔ 300 کا AQI 300 مائیکروگرام نہیں، اس لیے دونوں کو نہ ملائیں۔ میرے تمام اعداد مائیکروگرام میں ہیں۔',
       ),
       src: ['epa-aqi-2024'],
+      go: [GO.aqi],
       next: [ASK.pm, bi('What is the limit?', 'حد کیا ہے؟')],
     },
   ],
@@ -622,7 +674,8 @@ const TOPICS: [RegExp, Reply][] = [
 
 const DISTRESS = /want to die|kill (myself|my self)|suicid|end my life|dont want to live|do not want to live|self harm|marna chahta|marna chahti|khudkushi|خودکشی|مرنا چاہت|جینا نہیں/
 
-const FIRST = [0, 1, 3, 9].map((e) => TOPICS[e])
+// asthma, masks, purifier, heart and brain, report, deaths: these are asked with a place or a date in the same breath
+const FIRST = [0, 1, 2, 6, 8, 14].map((e) => TOPICS[e])
 
 const URGENT =
   /chest pain|cant breathe|cannot breathe|can not breathe|trouble breathing|struggl\w+ (to|with) breath|blue lips|difficulty breathing|hard to breathe|emergency|1122|saans nahi|sans nahi|seene (mein|me|mai) dard|سینے میں درد|سانس نہیں|سانس لینے میں|ہونٹ نیلے|ایمرجنسی/

@@ -3,6 +3,7 @@ import { PageHead, SectionHead } from '../components/Bits'
 import { DayDial } from '../components/DayDial'
 import { FridgeCard, PlanMonth, Purifier, Report } from '../components/DayTools'
 import { Desk, pkNow } from '../components/Desk'
+import { AqiTurn, Family } from '../components/Family'
 import { Contents, NextPage } from '../components/Extras'
 import { Sheet } from '../components/Sheet'
 import { useClarityRange } from '../clarity'
@@ -16,6 +17,7 @@ export default function Today() {
     <div className="contents" style={{ '--hh': `${(n.h % 12) * 30 + n.m / 2}deg`, '--mm': `${n.m * 6}deg` } as CSSProperties}>
       <PageHead kind="today" title={{ en: 'Your day, sorted.', ur: 'آپ کا دن، آسان۔' }} desc={{ en: 'One page for a smoggy morning. What to do, when to go out, what to buy and who to call.', ur: 'سموگ والی صبح کے لیے ایک صفحہ۔ کیا کریں، کب نکلیں، کیا خریدیں اور کسے کال کریں۔' }} tabs={<Contents items={[
         { id: 'desk', t: { en: 'What do I do?', ur: 'کیا کروں؟' } },
+        { id: 'family', t: { en: 'My family', ur: 'میرے گھر والے' } },
         { id: 'hours', t: { en: 'Best hours', ur: 'بہتر گھنٹے' } },
         { id: 'plan', t: { en: 'Plan ahead', ur: 'آگے کا سوچیں' } },
         { id: 'purifier', t: { en: 'Purifier size', ur: 'پیوریفائر' } },
@@ -24,6 +26,8 @@ export default function Today() {
       ]} />} />
       <Later>
         <Sheet id="desk"><Reveal><SectionHead title={{ en: 'What do I do today?', ur: 'آج کیا کروں؟' }} /></Reveal><Desk full /></Sheet>
+        <Sheet id="family"><Reveal><SectionHead title={{ en: 'Everyone at home, at once.', ur: 'گھر کا ہر فرد، ایک ساتھ۔' }} body={{ en: 'Stand your family up. Each paper person gets their own advice, and goes indoors when they should.', ur: 'اپنے گھر والوں کو کھڑا کریں۔ ہر کاغذی فرد کو اپنا مشورہ ملتا ہے، اور ضرورت ہو تو وہ گھر کے اندر چلا جاتا ہے۔' }} /></Reveal><Family /></Sheet>
+        <Sheet id="aqi"><Reveal><SectionHead title={{ en: 'Your app says 180. Of what?', ur: 'ایپ کہتی ہے 180۔ کس چیز کا؟' }} /></Reveal><AqiTurn /></Sheet>
         <Sheet id="hours"><Reveal><SectionHead title={{ en: 'The next 24 hours, as a flower.', ur: 'اگلے 24 گھنٹے، ایک پھول کی طرح۔' }} /></Reveal><DayDial /></Sheet>
         <Sheet id="plan"><Reveal><SectionHead title={{ en: 'Planning something outdoors?', ur: 'باہر کوئی تقریب ہے؟' }} body={{ en: 'Pick the month and see how its days really went, two years in a row.', ur: 'مہینہ چنیں اور دیکھیں کہ پچھلے دو سال اس کے دن کیسے گزرے۔' }} /></Reveal><PlanMonth /></Sheet>
         <Sheet id="purifier"><Reveal><SectionHead title={{ en: 'How big a purifier does the room need?', ur: 'کمرے کے لیے کتنا بڑا پیوریفائر چاہیے؟' }} /></Reveal><Purifier /></Sheet>

@@ -3,7 +3,7 @@ import { TONE, type WindowKind } from './cutPaper'
 
 /** Every page is its own paper world, with its own set of coloured sheets. */
 export type World = WindowKind
-const OF: Record<string, World> = { '/': 'punjab', '/today': 'today', '/punjab': 'punjab', '/my-air': 'air', '/fly': 'fly', '/ledger': 'record', '/causes': 'causes', '/protect': 'protect', '/ulez': 'ulez', '/classroom': 'class', '/about': 'about' }
+const OF: Record<string, World> = { '/': 'punjab', '/today': 'today', '/punjab': 'punjab', '/my-air': 'air', '/fly': 'fly', '/ledger': 'record', '/causes': 'causes', '/protect': 'protect', '/ulez': 'ulez', '/classroom': 'class', '/about': 'about', '/body': 'body', '/fixes': 'fix' }
 export const worldOf = (path: string): World => OF[path] ?? 'punjab'
 /** The nine papers of a world as CSS variables: --t0 is the darkest, --t6 the glow in the middle. */
 export const papers = (w: World) => Object.fromEntries(TONE[w].slice(0, 9).map((c, i) => [`--t${i}`, c])) as CSSProperties

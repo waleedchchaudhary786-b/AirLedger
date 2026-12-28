@@ -7,8 +7,9 @@ import { useReduced } from '../motion'
 /** THE LIBRARY: every source on the site is a paper book on a shelf. Pull one out to see when it was written, when we read it and where it is. */
 const SHELF: { t: Bi; c: string[]; ids: RegExp }[] = [
   { t: { en: 'Air readings and maps', ur: 'ہوا کی پیمائشیں اور نقشے' }, c: ['#1f5f5a', '#26756b', '#17443f'], ids: /^(paqi-data|smog-replay|wfp-|open-meteo|airnow-|nakai|crea-|epd-h1|aqli)/ },
-  { t: { en: 'Health and safety', ur: 'صحت اور حفاظت' }, c: ['#8f2f3f', '#b8323a', '#6d2233'], ids: /^(epa-|cfr-|noaa-|who-|uc-|wa-|cdc-|rescue|berkeley|fastco)/ },
+  { t: { en: 'Health and safety', ur: 'صحت اور حفاظت' }, c: ['#8f2f3f', '#b8323a', '#6d2233'], ids: /^(who-ambient|lancet|nhs|epa-|cfr-|noaa-|who-|uc-|wa-|cdc-|rescue|berkeley|fastco)/ },
   { t: { en: 'Where the smoke comes from', ur: 'دھواں کہاں سے آتا ہے' }, c: ['#8a4a1c', '#a8641f', '#6b3514'], ids: /^(paqi-report|dawn-paqi|tribune-paqi|news-urban|tnt-|fao-|brecorder|profit|dailytimes|arab|tns-)/ },
+  { t: { en: 'Cities that cleaned up', ur: 'وہ شہر جنہوں نے ہوا صاف کی' }, c: ['#4f5a16', '#6e7a26', '#3a420f'], ids: /^(krakow|beijing|unep|london-year)/ },
   { t: { en: 'London and the price of driving', ur: 'لندن اور گاڑی چلانے کی قیمت' }, c: ['#3f3768', '#5a4c93', '#2c2650'], ids: /^(bexley|tfl-|which|gbnews|imf|tax)/ },
   { t: { en: 'Punjab’s rules, in the news', ur: 'پنجاب کے قواعد، خبروں میں' }, c: ['#1f3f52', '#2f647e', '#16303f'], ids: /./ },
 ]

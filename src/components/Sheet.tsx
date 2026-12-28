@@ -9,7 +9,7 @@ import { papers, type World } from './world'
  */
 type Stand = 'grove' | 'minar' | 'wheat' | 'kiln' | 'rickshaw' | 'lamp' | 'pencils' | 'books' | 'people' | 'flowers' | 'pots'
 const G = '#2d6b45', G2 = '#4a9159', CREAM = '#fff6e4', RED = '#c9403c', INK = '#1c2f3a'
-const person = (x: number, h: number, cloth: string, skin: string, scarf?: string) => { const r = h * 0.13, y = 130 - h + r; return `${shape(`M${x - h * 0.2} 130C${x - h * 0.17} ${130 - h * 0.5} ${x - h * 0.13} ${y + r * 1.4} ${x} ${y + r * 0.9}C${x + h * 0.13} ${y + r * 1.4} ${x + h * 0.17} ${130 - h * 0.5} ${x + h * 0.2} 130Z`, cloth)}<path d="M${x} ${y + r}C${x + h * 0.13} ${y + r * 1.4} ${x + h * 0.17} ${130 - h * 0.5} ${x + h * 0.2} 130H${x}Z" ${SHADE}/>${scarf ? shape(`M${x - r * 1.45} ${y + r * 1.9}C${x - r * 1.7} ${y - r * 1.5} ${x + r * 1.7} ${y - r * 1.5} ${x + r * 1.45} ${y + r * 1.9}Z`, scarf) : ''}<circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>${scarf ? '' : shape(`M${x - r} ${y - r * 0.15}C${x - r} ${y - r * 1.5} ${x + r} ${y - r * 1.5} ${x + r} ${y - r * 0.15}C${x + r * 0.5} ${y - r * 0.6} ${x - r * 0.5} ${y - r * 0.6} ${x - r} ${y - r * 0.15}Z`, '#2a1a1c')}${shape(`M${x - r * 0.9} ${y + r * 0.1}H${x + r * 0.9}C${x + r * 0.8} ${y + r * 0.95} ${x + r * 0.3} ${y + r} ${x} ${y + r}C${x - r * 0.3} ${y + r} ${x - r * 0.8} ${y + r * 0.95} ${x - r * 0.9} ${y + r * 0.1}Z`, '#fffaf0')}` }
+export const person = (x: number, h: number, cloth: string, skin: string, scarf?: string) => { const r = h * 0.13, y = 130 - h + r; return `${shape(`M${x - h * 0.2} 130C${x - h * 0.17} ${130 - h * 0.5} ${x - h * 0.13} ${y + r * 1.4} ${x} ${y + r * 0.9}C${x + h * 0.13} ${y + r * 1.4} ${x + h * 0.17} ${130 - h * 0.5} ${x + h * 0.2} 130Z`, cloth)}<path d="M${x} ${y + r}C${x + h * 0.13} ${y + r * 1.4} ${x + h * 0.17} ${130 - h * 0.5} ${x + h * 0.2} 130H${x}Z" ${SHADE}/>${scarf ? shape(`M${x - r * 1.45} ${y + r * 1.9}C${x - r * 1.7} ${y - r * 1.5} ${x + r * 1.7} ${y - r * 1.5} ${x + r * 1.45} ${y + r * 1.9}Z`, scarf) : ''}<circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/>${scarf ? '' : shape(`M${x - r} ${y - r * 0.15}C${x - r} ${y - r * 1.5} ${x + r} ${y - r * 1.5} ${x + r} ${y - r * 0.15}C${x + r * 0.5} ${y - r * 0.6} ${x - r * 0.5} ${y - r * 0.6} ${x - r} ${y - r * 0.15}Z`, '#2a1a1c')}${shape(`M${x - r * 0.9} ${y + r * 0.1}H${x + r * 0.9}C${x + r * 0.8} ${y + r * 0.95} ${x + r * 0.3} ${y + r} ${x} ${y + r}C${x - r * 0.3} ${y + r} ${x - r * 0.8} ${y + r * 0.95} ${x - r * 0.9} ${y + r * 0.1}Z`, '#fffaf0')}` }
 const pot = (x: number, r: number, c: string) => `${shape(`M${x - r * 0.45} ${130 - r * 1.9}H${x + r * 0.45}L${x + r * 0.4} ${130 - r * 1.6}C${x + r * 1.2} ${130 - r * 1.3} ${x + r * 1.1} ${130 - r * 0.2} ${x + r * 0.5} 130H${x - r * 0.5}C${x - r * 1.1} ${130 - r * 0.2} ${x - r * 1.2} ${130 - r * 1.3} ${x - r * 0.4} ${130 - r * 1.6}Z`, c)}<path d="M${x} ${130 - r * 1.9}H${x + r * 0.45}L${x + r * 0.4} ${130 - r * 1.6}C${x + r * 1.2} ${130 - r * 1.3} ${x + r * 1.1} ${130 - r * 0.2} ${x + r * 0.5} 130H${x}Z" ${SHADE}/>`
 /** Drawn in a box 220 wide, standing on 130. */
 const STANDS: Record<Stand, string> = {
@@ -28,7 +28,7 @@ const STANDS: Record<Stand, string> = {
 const SET: Record<World, Stand[]> = {
   punjab: ['minar', 'wheat', 'grove', 'people', 'pots'], air: ['flowers', 'people', 'grove', 'lamp'], fly: ['people', 'grove', 'minar'], record: ['books', 'lamp', 'minar', 'grove', 'pots'],
   causes: ['kiln', 'rickshaw', 'wheat', 'people', 'lamp'], protect: ['people', 'flowers', 'grove', 'pots'], ulez: ['rickshaw', 'lamp', 'people', 'grove', 'minar'], class: ['pencils', 'books', 'people', 'flowers'],
-  today: ['people', 'rickshaw', 'pots', 'flowers', 'lamp'], about: ['grove', 'flowers', 'books'],
+  today: ['people', 'rickshaw', 'pots', 'flowers', 'lamp'], about: ['grove', 'flowers', 'books'], body: ['people', 'flowers', 'lamp', 'grove', 'pots'], fix: ['grove', 'lamp', 'people', 'flowers', 'minar'],
 }
 type P = { world?: World; stand?: Stand | null; tone?: 0 | 1 | 2 | 3; children: ReactNode; inner?: string } & HTMLAttributes<HTMLElement>
 export function Sheet({ world, stand, tone, children, className = '', inner = '', style, ...rest }: P) {
@@ -45,7 +45,7 @@ export function Sheet({ world, stand, tone, children, className = '', inner = ''
   return (
     <section ref={ref} className={`sheet ${className}`} data-k={tone ?? (k % 4)} data-cut={k % 3} style={{ ...(world ? papers(world) : null), ...style }} {...rest}>
       <i className="sheet-line" aria-hidden="true" />
-      {what && n && <span ref={pop} className="stand" data-up={up || reduced || calm} data-side={k % 2} style={{ ['--at' as string]: `${[7, 9, 24, 14, 4][k % 5]}%` }} aria-hidden="true"><svg viewBox="0 0 220 134" className="ks cut" data-run={up ? '1' : '0'} dangerouslySetInnerHTML={{ __html: STANDS[what] }} /></span>}
+      {what && n && <span ref={pop} className="stand" data-what={what} data-up={up || reduced || calm} data-side={k % 2} style={{ ['--at' as string]: `${[7, 9, 24, 14, 4][k % 5]}%` }} aria-hidden="true"><svg viewBox="0 0 220 134" className="ks cut" data-run={up ? '1' : '0'} dangerouslySetInnerHTML={{ __html: STANDS[what] }} /></span>}
       <div className={`wrap sheet-in ${inner}`}>{children}</div>
     </section>
   )
