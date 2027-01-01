@@ -1,3 +1,4 @@
+import { CHECKED } from '../review'
 import { motion } from 'framer-motion'
 import { Sheet } from '../components/Sheet'
 import { useLang, type Bi } from '../i18n'
@@ -52,8 +53,8 @@ export function DataStatus() {
                 </dd>
               </div>
               <div className="flex flex-wrap gap-2">
-                <span className="chip sample">{l({ en: 'Draft', ur: 'مسودہ' })}</span>
-                <span className="text-[0.95rem]">{l({ en: 'only the essay figures in the ULEZ calculator, until the author checks them', ur: 'صرف ULEZ کیلکولیٹر میں مضمون کے اعداد، جب تک مصنف انہیں جانچ نہ لے' })}</span>
+                {!CHECKED.fines && <><span className="chip sample">{l({ en: 'Being checked', ur: 'جانچ جاری' })}</span>
+                <span className="text-[0.95rem]">{l({ en: 'the 2023 fine amounts on the Fixes page', ur: 'حل کے صفحے پر 2023 کے جرمانوں کی رقم' })}</span></>}
                 <span className="chip sourced !flex">
                   <Icon name="check" size={13} />
                   {l({ en: 'Sourced', ur: 'ماخذ والا' })}

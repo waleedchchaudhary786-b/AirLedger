@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Sheet } from '../components/Sheet'
+import { CHECKED } from '../review'
 import { AnimatePresence, motion } from 'framer-motion'
 import { SKYLINE } from '../components/Skyline'
 import { NextPage } from '../components/Extras'
@@ -254,18 +255,18 @@ export default function Ulez() {
         <Reveal><SectionHead title={{ en: 'The real rules, with sources.', ur: 'اصل قواعد، ماخذ کے ساتھ۔' }} /></Reveal>
         <ol className="m-0 grid list-none gap-4 p-0 md:grid-cols-2 md:[&>:last-child:nth-child(odd)]:col-span-2">{LONDON.map((r, i) => <Reveal key={i} delay={(i % 2) * 0.08}><li className="panel h-full p-5"><p className="mono">{l(r.when)}</p><p className="mt-2 text-[1.04rem]">{l(r.t)}</p><div className="mt-3"><SourceChip id={r.src} /></div></li></Reveal>)}</ol>
       </Sheet>
-      <Sheet>
+      {CHECKED.ulezPrices && <Sheet>
         <Reveal><SectionHead title={{ en: 'How big is the charge, really?', ur: 'چارج واقعی کتنا بڑا ہے؟' }} /></Reveal>
         <Reveal><Calc /></Reveal>
-      </Sheet>
+      </Sheet>}
       <Sheet id="design">
         <Reveal><SectionHead title={{ en: 'Design a Lahore ULEZ.', ur: 'لاہور کا ULEZ ڈیزائن کریں۔' }} body={{ en: 'Four choices. Two of them link to something real that has already happened.', ur: 'چار انتخابات۔ ان میں سے دو کسی ایسی اصل بات سے جڑے ہیں جو ہو چکی ہے۔' }} /></Reveal>
         <Design />
       </Sheet>
-      <Sheet>
+      {CHECKED.essayFindings && <Sheet>
         <Reveal><SectionHead title={{ en: 'What the author found.', ur: 'مصنف نے کیا پایا۔' }} /></Reveal>
         <Reveal><div className="panel p-6"><Draft /><p className="mt-4 max-w-[62ch] text-[1.04rem]">{l({ en: 'The three to five findings from the Economics Extended Essay will go here in the author’s own words. Until then, this block is a placeholder.', ur: 'اقتصادیات کے توسیعی مضمون کے تین سے پانچ نتائج مصنف کے اپنے الفاظ میں یہاں آئیں گے۔ تب تک یہ حصہ محض جگہ روکنے کے لیے ہے۔' })}</p></div></Reveal>
-      </Sheet>
+      </Sheet>}
       <Sheet>
         <Reveal><SectionHead title={{ en: 'Four quick questions.', ur: 'چار مختصر سوالات۔' }} /></Reveal>
         <Quiz />

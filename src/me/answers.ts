@@ -1,3 +1,4 @@
+import { CHECKED } from '../review'
 import { bandOf } from '../bands'
 import { BY_ID, DISTRICTS, I26, PMETA, PN, pIndex, pIso, savedDistrict, type District } from '../data/punjab'
 import { fmtDate } from '../data/sources'
@@ -416,7 +417,7 @@ const TOPICS: [RegExp, Reply][] = [
     {
       say: bi(
         'Sit up straight and use the reliever inhaler. Call 1122 now if they get worse, are no better after the most puffs allowed, or have no inhaler. The full steps are one tap away.',
-        'سیدھے بیٹھیں اور آرام دینے والا انہیلر لیں۔ حالت بگڑے، زیادہ سے زیادہ پف کے بعد بھی بہتری نہ ہو، یا انہیلر نہ ہو تو فوراً 1122 پر کال کریں۔ پورے قدم ایک ٹیپ پر ہیں۔',
+        CHECKED.urduAsthma ? 'سیدھے بیٹھیں اور آرام دینے والا انہیلر لیں۔ حالت بگڑے، زیادہ سے زیادہ پف کے بعد بھی بہتری نہ ہو، یا انہیلر نہ ہو تو فوراً 1122 پر کال کریں۔ پورے قدم ایک ٹیپ پر ہیں۔' : 'فوراً 1122 پر کال کریں۔ اردو ہدایات ابھی جانچی جا رہی ہیں، اس لیے پورے قدم فی الحال انگریزی میں ہیں، ایک ٹیپ پر۔',
       ),
       tel: '1122',
       src: ['nhs-asthma', 'rescue-1122'],

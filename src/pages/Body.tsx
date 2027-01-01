@@ -1,3 +1,4 @@
+import { CHECKED } from '../review'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { Icon, PageHead, SectionHead, SourceChip } from '../components/Bits'
@@ -108,9 +109,13 @@ const AID: { t: Bi; d: Bi; call?: boolean }[] = [
   { t: { en: 'See a doctor within 2 days.', ur: '2 دن کے اندر ڈاکٹر کو دکھائیں۔' }, d: { en: 'Do this even if they feel fine again. The treatment may need to change.', ur: 'طبیعت ٹھیک لگے تب بھی۔ علاج بدلنے کی ضرورت ہو سکتی ہے۔' } },
 ]
 function Aid() {
-  const { l } = useLang(), reduced = useReduced(), [i, setI] = useState(0), s = AID[i]
+  const { l: say, lang } = useLang(), reduced = useReduced(), [i, setI] = useState(0), s = AID[i]
+  // until the Urdu steps are checked, Urdu readers are told to call first and get the English steps
+  const en = lang === 'ur' && !CHECKED.urduAsthma, l = (b: Bi) => (en ? b.en : say(b))
   return (
-    <div className="aid">
+    <>
+    {en && <div className="panel mb-6 p-5 sm:p-7" lang="ur" dir="rtl"><p className="display text-[1.5rem]">سانس کی دشواری ہو تو فوراً 1122 پر کال کریں۔</p><p className="mt-2">اردو ہدایات ابھی جانچی جا رہی ہیں۔ تب تک قدم نیچے انگریزی میں ہیں۔</p><a className="btn mt-4" href="tel:1122"><Icon name="phone" size={18} /><span>1122 پر کال کریں</span></a></div>}
+    <div className="aid" lang={en ? 'en' : undefined} dir={en ? 'ltr' : undefined}>
       <ol className="aid-n">{AID.map((q, k) => <li key={k}><button aria-current={k === i ? 'step' : undefined} aria-label={`${k + 1}. ${l(q.t)}`} onClick={() => setI(k)}>{k + 1}</button></li>)}</ol>
       <div className="aid-card" data-call={!!s.call}>
         <AnimatePresence mode="wait" initial={false}><motion.div key={i} initial={{ opacity: 0, rotateX: reduced ? 0 : 70 }} animate={{ opacity: 1, rotateX: 0 }} exit={{ opacity: 0, transition: { duration: 0.08 } }} transition={{ type: 'spring', stiffness: 170, damping: 19 }} style={{ transformOrigin: '50% 0', transformPerspective: 900 }} aria-live="polite"><p className="display">{l(s.t)}</p><p>{l(s.d)}</p></motion.div></AnimatePresence>
@@ -118,6 +123,7 @@ function Aid() {
       </div>
       <div><p className="desk-note !mt-0">{l({ en: 'Written from the UK health service’s advice, with Punjab’s number in place of 999. It is not a substitute for a doctor. If you live with asthma, ask your doctor for your own written plan before smog season.', ur: 'برطانوی صحت کے ادارے کے مشورے سے لکھا گیا، 999 کی جگہ پنجاب کا نمبر۔ یہ ڈاکٹر کا متبادل نہیں۔ دمہ ہو تو سموگ کے موسم سے پہلے ڈاکٹر سے اپنا تحریری پلان لیں۔' })}</p><div className="mt-3 flex flex-wrap gap-2"><SourceChip id="nhs-asthma" /><SourceChip id="rescue-1122" /></div></div>
     </div>
+    </>
   )
 }
 
