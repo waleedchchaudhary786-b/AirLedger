@@ -66,10 +66,12 @@ class Net extends Component<{ children: ReactNode; again: string; say: string },
 
 /** Going back puts the reader where they were. A page fills in over its first moments, so this keeps asking until it is long enough and has settled. */
 function useReturn(key: string, toTop: () => void) {
-  const spots = useRef(new Map<string, number>()), now = useRef(key), type = useNavigationType()
+  const spots = useRef(new Map<string, number>()), now = useRef(key), next = useRef(key), type = useNavigationType()
+  next.current = key
   useEffect(() => {
     history.scrollRestoration = 'manual'
-    const on = () => spots.current.set(now.current, scrollY)
+    // not while the page is on its way out, or held still under the open menu: it can jump then
+    const on = () => { if (next.current === now.current && document.body.style.overflow !== 'hidden') spots.current.set(now.current, scrollY) }
     addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on)
   }, [])
   return () => {

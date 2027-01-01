@@ -36,15 +36,6 @@ function Search() {
   const { lang } = useLang()
   return <button className="icon-btn" aria-label={lang === 'ur' ? 'تلاش اور کمانڈ' : 'Search and commands'} title="Ctrl K" onClick={find}><Lens /></button>
 }
-function Calm({ wide }: { wide?: boolean }) {
-  const { t } = useLang(), { calm, setCalm } = useClarity()
-  return (
-    <button className={wide ? 'fm-t' : 'icon-btn'} aria-pressed={calm} aria-label={wide ? undefined : calm ? t('breath.on') : t('breath.label')} title={t('breath.label')} onClick={() => setCalm(!calm)}>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">{calm ? <path d="M8 6v12M16 6v12" /> : <path d="M3 9c3-3 5 3 9 0s6-3 9 0M3 15c3-3 5 3 9 0s6-3 9 0" />}</svg>
-      {wide && <span>{calm ? t('breath.on') : t('breath.off')}</span>}
-    </button>
-  )
-}
 function Tongue() {
   const { lang, setLang } = useLang()
   return (
@@ -83,7 +74,7 @@ function FlagMenu({ close }: { close: () => void }) {
   return (
     <motion.div className="fm" initial={{ y: '-104%' }} animate={{ y: 0 }} exit={{ y: '-104%' }} transition={{ duration: 0.62, ease: [0.5, 0, 0.12, 1] }}>
       <nav className="fm-in" aria-label={t('nav.menu')}>
-        <div className="fm-top"><button className="fm-t fm-find" onClick={() => { close(); find() }}><Lens /><span>{lang === 'ur' ? 'ضلع، صفحہ یا سوال تلاش کریں' : 'Find a district, page or answer'}</span></button><Calm wide /></div>
+        <div className="fm-top"><button className="fm-t fm-find" onClick={() => { close(); find() }}><Lens /><span>{lang === 'ur' ? 'ضلع، صفحہ یا سوال تلاش کریں' : 'Find a district, page or answer'}</span></button></div>
         {GROUPS.map((g, n) => (
           <section key={n} className="fm-g" aria-label={l(g.t)}>
             <h2>{l(g.t)}</h2>
@@ -139,7 +130,7 @@ export function Nav() {
       <div className="nav-desk">
         <div className="nd-brand"><Wordmark /></div>
         <Jhandi items={LINKS} />
-        <div className="nd-tools"><div className="flex items-center gap-2"><Search /><Calm /><Tongue /></div></div>
+        <div className="nd-tools"><div className="flex items-center gap-2"><Search /><Tongue /></div></div>
       </div>
       {/* phone and tablet */}
       <div className="nav-bar">

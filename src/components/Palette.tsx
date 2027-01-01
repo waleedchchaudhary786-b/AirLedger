@@ -24,7 +24,7 @@ export function Palette() {
   const nav = useNavigate()
   const loc = useLocation()
   const { lang, setLang, l, t } = useLang()
-  const { calm, setCalm, scrollToY } = useClarity()
+  const { scrollToY } = useClarity()
 
   const go = useCallback(
     (path: string, anchor?: string) => {
@@ -79,12 +79,11 @@ export function Palette() {
       { id: 'timer', label: { en: 'Discussion timer', ur: 'مباحثے کا ٹائمر' }, hint: { en: 'Classroom', ur: 'کلاس روم' }, icon: 'timer', run: () => go('/classroom', 'timer') },
       { id: 'about', label: { en: 'About and sources', ur: 'تعارف اور ماخذ' }, hint: { en: 'Page', ur: 'صفحہ' }, icon: 'link', run: () => go('/about') },
       { id: 'lang', label: lang === 'en' ? { en: 'Switch to Urdu', ur: 'اردو میں بدلیں' } : { en: 'Switch to English', ur: 'انگریزی میں بدلیں' }, hint: { en: 'Language', ur: 'زبان' }, icon: 'spark', run: () => { setLang(lang === 'en' ? 'ur' : 'en'); setOpen(false) } },
-      { id: 'calm', label: calm ? { en: 'Resume motion', ur: 'حرکت دوبارہ شروع کریں' } : { en: 'Hold your breath (pause motion)', ur: 'سانس روکیں (حرکت روکیں)' }, hint: { en: 'Motion', ur: 'حرکت' }, icon: calm ? 'play' : 'pause', run: () => { setCalm(!calm); setOpen(false) } },
       { id: 'me', label: { en: 'Dress Ghutroo the pigeon', ur: 'غٹرو کبوتر کو سجائیں' }, hint: { en: 'Play', ur: 'کھیل' }, icon: 'pencil', run: () => { setOpen(false); window.dispatchEvent(new CustomEvent('lal:me', { detail: { dress: true } })) } },
       { id: 'smoke', label: { en: 'Bring back the smoke screen', ur: 'دھوئیں کا پردہ واپس لائیں' }, hint: { en: 'Play', ur: 'کھیل' }, icon: 'smoke', run: () => { setOpen(false); openSmoke({ mode: 'intro' }) } },
       { id: 'copy', label: { en: 'Copy link to this page', ur: 'اس صفحے کا لنک نقل کریں' }, hint: { en: 'Share', ur: 'شیئر' }, icon: 'copy', run: () => { try { navigator.clipboard.writeText(window.location.href) } catch { /* ignore */ } setOpen(false) } },
     ],
-    [go, lang, setLang, calm, setCalm],
+    [go, lang, setLang],
   )
 
   const list = useMemo(() => {

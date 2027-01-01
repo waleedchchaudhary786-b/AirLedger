@@ -15,7 +15,7 @@ export function Jhandi({ items }: { items: Item[] }) {
   const { t, lang } = useLang()
   const { reduced, calm } = useClarity()
   const loc = useLocation()
-  const box = useRef<HTMLElement>(null), path = useRef<SVGPathElement>(null), shade = useRef<SVGPathElement>(null), bead = useRef<SVGGElement>(null), li = useRef<(HTMLLIElement | null)[]>([])
+  const box = useRef<HTMLElement>(null), path = useRef<SVGPathElement>(null), shade = useRef<SVGPathElement>(null), li = useRef<(HTMLLIElement | null)[]>([])
   const push = useRef<(i: number, f: number) => void>(() => {}), [hot, setHot] = useState<string | null>(null), wait = useRef(0)
   const still = reduced || calm
 
@@ -31,10 +31,6 @@ export function Jhandi({ items }: { items: Item[] }) {
       for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, e] = pts[i]; d += `C${(a + (c - a) * 0.5).toFixed(1)} ${(b + 1.5).toFixed(1)} ${(a + (c - a) * 0.5).toFixed(1)} ${(e + 1.5).toFixed(1)} ${c.toFixed(1)} ${e.toFixed(1)}` }
       path.current?.setAttribute('d', d); shade.current?.setAttribute('d', d)
       li.current.forEach((e, i) => { if (e) e.style.transform = `translate3d(0,${(sag(x[i] / W) + dy[i]).toFixed(2)}px,0) rotate(${th[i].toFixed(4)}rad)` })
-      const p = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)), rtl = document.documentElement.dir === 'rtl', X = 16 + (rtl ? 1 - p : p) * (W - 32)
-      let k = 1; while (k < pts.length - 1 && pts[k][0] < X) k++
-      const [a, b] = pts[k - 1], [c, e] = pts[k], u = Math.max(0, Math.min(1, (X - a) / (c - a || 1))), s = u * u * (3 - 2 * u)
-      bead.current?.setAttribute('transform', `translate(${X.toFixed(1)} ${(b + (e - b) * s).toFixed(1)}) rotate(${(X * 2).toFixed(0)})`)
     }
     const step = (now: number) => {
       raf = 0
@@ -53,7 +49,7 @@ export function Jhandi({ items }: { items: Item[] }) {
     }
     const wake = () => { quiet = 0; if (W && !raf && !still && !document.hidden) raf = requestAnimationFrame(step) }
     push.current = (i, f) => { w[i] += f; vy[i] += Math.abs(f) * 16; wake() }
-    const scroll = () => { const v = scrollY - sy; sy = scrollY; if (still) { draw(); return } wind += Math.max(-26, Math.min(26, v * 0.55)); wake() }
+    const scroll = () => { const v = scrollY - sy; sy = scrollY; if (still) return; wind += Math.max(-26, Math.min(26, v * 0.55)); wake() }
     let mx = 0, mt = 0
     const move = (ev: PointerEvent) => { // brushing past: only the flags under the pointer feel it
       if (ev.pointerType !== 'mouse') return
@@ -77,7 +73,7 @@ export function Jhandi({ items }: { items: Item[] }) {
 
   return (
     <nav ref={box} className="jh" aria-label="Primary" onPointerLeave={out}>
-      <svg className="jh-line" aria-hidden="true"><path ref={shade} className="jh-sh" /><path ref={path} /><g ref={bead} className="jh-bead"><circle r="7.5" fill="#efa04e" stroke="#fffaf0" strokeWidth="2.4" />{[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d="M0-10V-13" stroke="#efa04e" strokeWidth="2.6" strokeLinecap="round" transform={`rotate(${i * 60})`} />)}</g></svg>
+      <svg className="jh-line" aria-hidden="true"><path ref={shade} className="jh-sh" /><path ref={path} /></svg>
       <ol>
         {items.map((q, i) => {
           const w = worldOf(q.to)
