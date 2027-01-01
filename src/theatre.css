@@ -1162,3 +1162,30 @@ html[lang="ur"] .foot-g h2 { font-family: var(--font-ur); line-height: 1.9; }
 @media print { .dk, .rail { display: none !important; } }
 html[data-print="card"] :is(.dk, .rail) { display: none !important; }
 html:is([data-calm="1"], [data-reduced="1"]) :is(.dk-a > svg, .rail, .rail *, .here-b svg, .onward-p .arrow) { transition: none; }
+
+/* ------------------------------ the phone's bar: open sky over the rooftops ------------------------------ */
+.nav-bar, [dir="rtl"] .nav-bar { --roof: color-mix(in srgb, var(--t0) 86%, #120906); position: relative; width: 100%; max-width: none; height: calc(74px + env(safe-area-inset-top, 0px)); margin: 0; padding: env(safe-area-inset-top, 0px) max(14px, calc(50% - 360px)) 14px; border: 0; border-radius: 0; box-shadow: none; background: none; gap: 0.6rem; color: #17352f; filter: drop-shadow(0 7px 7px #12090659); }
+.barsky { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--paper), linear-gradient(color-mix(in srgb, var(--t5) 62%, #fff6e4), color-mix(in srgb, var(--t6) 55%, #fff6e4)); -webkit-mask: linear-gradient(#000 0 0) 0 0/100% calc(100% - 7px) no-repeat, radial-gradient(circle at 50% 0, #000 6.500px, #0000 7px) 50% 100%/15px 7px repeat-x; mask: linear-gradient(#000 0 0) 0 0/100% calc(100% - 7px) no-repeat, radial-gradient(circle at 50% 0, #000 6.500px, #0000 7px) 50% 100%/15px 7px repeat-x; }
+.barsky i { position: absolute; display: block; }
+.rf-path { inset-block: auto 15px; inset-inline: 30px 92px; height: 28px; }
+.rf-sun { left: -14px; top: 0; }
+.rf-far, .rf-near { inset: auto -80px 0 0; height: 34px; -webkit-mask: var(--m) 0 0/300px 30px repeat-x, linear-gradient(#000 0 0) 0 100%/100% 9px no-repeat; mask: var(--m) 0 0/300px 30px repeat-x, linear-gradient(#000 0 0) 0 100%/100% 9px no-repeat; }
+.rf-far { bottom: 7px !important; background: color-mix(in srgb, var(--t3) 62%, #fff6e4); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30'%3E%3Cpath d='M0 30V17H20V13H34V17H52C50 8 60 8 64 2C68 8 78 8 76 17H98V12H118V17H140V8L142 3 144 8V17H168V13H190V10H200V17H222C220 11 228 11 231 6C234 11 242 11 240 17H262V12H280V17H300V30Z'/%3E%3C/svg%3E"); }
+.rf-near { height: 26px; background: var(--roof); --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 30'%3E%3Cpath d='M0 30V20H14V16H30V20H44V11L46 5 48 11V20H56C54 11 62 11 66 4C70 11 78 11 76 20H84V11L86 5 88 11V20H104V14H112V17H124V14H134V21H150V18C150 13 158 13 160 9C162 13 170 13 170 18V21H186V15H206V19H214V7H212L218 1 224 7H222V19H238V16H246V13H258V16H268V21H284V18H300V30Z'/%3E%3C/svg%3E"); -webkit-mask-size: 250px 25px, 100% 9px; mask-size: 250px 25px, 100% 9px; }
+.rf-haze { inset: 0; background: linear-gradient(#b9ab9a00, #a8988a 78%); }
+.nav-bar .here, .nav-r { position: relative; top: -3px; }
+.nav-bar .wm, .here-b { text-shadow: 0 0 7px #fff6e4, 0 0 3px #fff6e4; }
+.nav-bar .here .wm-en { font-size: 1.24rem; }
+.nav-r { gap: 0.55rem; align-self: stretch; align-items: flex-start; top: 0; }
+.nav-bar .icon-btn { width: 42px; height: 42px; margin-top: 7px; background: #fffaf0; border: 0; color: #17352f; box-shadow: 0 5px 9px -5px #12090699; }
+.tflag { position: relative; width: 52px; height: 80px; padding: 0 2px 16px; display: grid; place-items: center; align-content: end; background: var(--paper), #b8323a; color: #fff6e4; font-weight: 700; font-size: 1.06rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%); transform-origin: 50% 0; animation: tflag 1.300s cubic-bezier(0.3, 1.500, 0.5, 1); }
+.tflag:before { content: ""; position: absolute; inset: 0 0 auto; height: 26px; background: radial-gradient(circle at 50% 50%, #f3a53a 5px, #f3a53a00 5.500px), #7d1f2a; }
+.tflag[lang="ur"] { font-family: var(--font-ur); font-size: 1.02rem; line-height: 1.9; padding-bottom: 13px; }
+.tflag:active { transform: scaleY(1.060); }
+@keyframes tflag { from { transform: translateY(-60px) rotate(9deg); } }
+.tflag:focus-visible { outline: 3px solid #17352f; outline-offset: -5px; }
+.here-l { top: calc(100% + 4px); }
+html:is([data-calm="1"], [data-reduced="1"]) .tflag { animation: none; }
+[dir="rtl"] .nav-bar .here { top: 1px; }
+[dir="rtl"] .nav-bar .here:has(.here-b) { top: -5px; }
+*:has(> .foot-moon) { overflow-x: clip; }

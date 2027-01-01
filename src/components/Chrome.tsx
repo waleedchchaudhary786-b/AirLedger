@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useClarity } from '../clarity'
 import { useLang } from '../i18n'
 import { SETTLE } from '../motion'
@@ -45,6 +45,27 @@ function Tongue() {
       <button aria-pressed={lang === 'ur'} onClick={() => lang !== 'ur' && turnPage(() => setLang('ur'))} lang="ur" style={{ fontFamily: 'var(--font-ur)', lineHeight: 1.9 }}>اردو</button>
     </div>
   )
+}
+
+/** The phone's bar is a strip of open sky over the rooftops. The sun crosses it as the page is read, and the haze leaves. */
+function Sky() {
+  const { scrollYProgress } = useScroll(), { lang } = useLang()
+  const p = useSpring(scrollYProgress, { stiffness: 90, damping: 22 })
+  const x = useTransform(p, (v) => `${(lang === 'ur' ? 1 - v : v) * 100}%`), y = useTransform(p, (v) => 19 - Math.sin(Math.min(1, Math.max(0, v)) * Math.PI) * 10)
+  const haze = useTransform(p, [0, 0.85], [0.75, 0]), far = useTransform(p, (v) => -v * 26), near = useTransform(p, (v) => -v * 60)
+  return (
+    <span className="barsky" aria-hidden="true">
+      <motion.i className="rf-far" style={{ x: far }} />
+      <motion.i className="rf-haze" style={{ opacity: haze }} />
+      <motion.i className="rf-path" style={{ x }}><motion.i className="rf-sun" style={{ y }}><svg viewBox="-20 -20 40 40" width="28" height="28">{Array.from({ length: 12 }, (_, i) => <path key={i} d="M-2.6-12 0-19 2.6-12Z" fill="#d9622b" transform={`rotate(${i * 30})`} />)}<circle r="11" fill="#f3a53a" /><circle r="7.500" fill="#f9c566" /></svg></motion.i></motion.i>
+      <motion.i className="rf-near" style={{ x: near }} />
+    </span>
+  )
+}
+/** The other language, on a flag that hangs from the eaves. */
+function Flag() {
+  const { lang, setLang } = useLang(), to = lang === 'en' ? 'ur' : 'en'
+  return <button className="tflag" lang={to} aria-label={to === 'ur' ? 'اردو میں پڑھیں' : 'Read in English'} onClick={() => turnPage(() => setLang(to))}><span key={to}>{to === 'ur' ? 'اردو' : 'EN'}</span></button>
 }
 
 /** In the phone's bar: the site's name at the top of a page, then the page and section being read. Tapping it lists the sections. */
@@ -94,18 +115,20 @@ function FlagMenu({ close }: { close: () => void }) {
 }
 
 export function Nav() {
-  const { clarity } = useClarity()
   const loc = useLocation()
   const [open, setOpen] = useState(false)
   const [list, setList] = useState(false)
   const [hidden, setHidden] = useState(false)
+  /** The page changing height, as it does when the language changes, is not the reader scrolling. */
+  const tall = useRef(0)
   const { scrollY } = useScroll()
-  const bar = useSpring(clarity, { stiffness: 120, damping: 24 })
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
     if (Math.abs(y - prev) < 3) return
-    setHidden(y > 140 && y > prev && !open)
+    const same = tall.current === document.documentElement.scrollHeight
+    tall.current = document.documentElement.scrollHeight
+    setHidden(y > 140 && y > prev && !open && (same || hidden))
     if (y > prev + 8) setList(false)
   })
   useEffect(() => { setOpen(false); setList(false); setHidden(false) }, [loc.pathname])
@@ -133,10 +156,10 @@ export function Nav() {
         <div className="nd-tools"><div className="flex items-center gap-2"><Search /><Tongue /></div></div>
       </div>
       {/* phone and tablet */}
-      <div className="nav-bar">
+      <div className="nav-bar" style={papers(worldOf(loc.pathname))}>
+        <Sky />
         <Here list={list && !open} setList={setList} />
-        <div className="nav-r"><Search /><Tongue /></div>
-        <div className="nav-progress" aria-hidden="true"><motion.i style={{ scaleX: bar }} /></div>
+        <div className="nav-r"><Search /><Flag /></div>
       </div>
 
       <AnimatePresence>{list && !open && <PartList close={() => setList(false)} />}</AnimatePresence>
