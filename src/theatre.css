@@ -1057,3 +1057,23 @@ html:is([data-calm="1"], [data-reduced="1"]) :is(.bd-p, .hs-hair, .hs-pm, .stp i
 .flit-w { transform-box: fill-box; transform-origin: 70% 100%; animation: flit-w 0.17s ease-in-out infinite alternate; }
 @keyframes flit-w { to { transform: scaleY(-0.55) rotate(-8deg); } }
 html:is([data-calm="1"], [data-reduced="1"]) :is(.btn, .cal-g button):is(*, :before, :after) { transition: none; }
+
+/* the quiz: after each answer, the two districts side by side for the whole year */
+.vs { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 2px dashed color-mix(in srgb, currentColor 28%, transparent); --va: #b8323a; --vb: #1f6f69; }
+.vs h3 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); }
+.vs-head { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 0.9rem 0 0.4rem; }
+.vs-head p { display: grid; gap: 0.15rem; padding-inline-start: 0.8rem; border-inline-start: 6px solid var(--va); font-size: 0.92rem; }
+.vs-head p[data-side="b"] { border-inline-start: 6px double var(--vb); }
+.vs-head strong { font-size: 1.25rem; font-weight: 400; }
+.vs dl { margin: 0 0 1.4rem; }
+.vs dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 1rem; padding: 0.8rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.vs dt { grid-column: 1/-1; font-size: 0.95rem; }
+.vs dd { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.6rem; }
+.vs dd > i { flex: 1 1 3rem; height: 12px; border-radius: 3px 7px 4px 6px; overflow: hidden; background: #1204061a; }
+.vs dd > i > i { display: block; height: 100%; background: var(--va); transform-origin: 0 50%; }
+[dir="rtl"] .vs dd > i > i { transform-origin: 100% 50%; }
+.vs dd[data-side="b"] > i > i { background: repeating-linear-gradient(115deg, var(--vb) 0 6px, #4c9a92 6px 9px); }
+.vs dd b { min-width: 2.4ch; font-size: 1.15rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.vs dd[data-top="true"] b { font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.vs dd small { flex-basis: 100%; font-size: 0.85rem; }
+.vs-note { margin-top: 1rem; max-width: 70ch; font-size: 0.9rem; }

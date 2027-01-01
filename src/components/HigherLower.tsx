@@ -7,12 +7,20 @@ import { useLang } from '../i18n'
 import { SETTLE, SmokeNumber, useReduced } from '../motion'
 import { BANDS, Glyph, bandOf } from '../bands'
 import { Icon, SourceChip } from './Bits'
+import { DuelCompare, OPENER } from './DuelCompare'
 
 /** Real monthly averages. Pairs are at least 12 µg/m³ apart, so an answer never turns on a rounding error. */
-const C = () => {
+const C = (first) => {
     let e = [],
       t = new Set(),
       n = 0
+    if (first) {
+      // the first game opens with Gujranwala against Faisalabad, in any month where the gap is clear
+      let [a, b] = OPENER,
+        far = PMONTHS.filter((m) => Math.abs(DISTRICTS[a].m[m] - DISTRICTS[b].m[m]) >= 12),
+        m = far[Math.floor(Math.random() * far.length)]
+      if (m) (t.add([m, a, b].join()), e.push({ m, a, b }))
+    }
     for (; e.length < 8 && n++ < 4e3;) {
       let n = PMONTHS[Math.floor(Math.random() * PMONTHS.length)],
         r = Math.floor(Math.random() * 36),
@@ -386,7 +394,7 @@ function HLEnd({ rounds, res, still, again }) {
 export default function HigherLower() {
   let { l: L, lang } = useLang(),
     still = useReduced(),
-    [rounds, setRounds] = useState(C),
+    [rounds, setRounds] = useState(() => C(!0)),
     [at, setAt] = useState(0),
     [res, setRes] = useState([]),
     [picked, setPicked] = useState(null),
@@ -602,6 +610,7 @@ export default function HigherLower() {
           </button>
         )}
       </div>
+      {shown && <DuelCompare key={at} a={R.a} b={R.b} />}
       <p className="mt-3 text-[0.88rem]">
         {L({
           en: 'Monthly averages in µg/m³, partly estimated. Bands are made for 24-hour values, so read them here only as a guide.',
