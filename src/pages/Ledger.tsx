@@ -1,13 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Sheet } from '../components/Sheet'
 import { animate, motion, useInView, useScroll, useSpring } from 'framer-motion'
+import { EventWindow } from '../components/EventWindow'
+import { LahoreDay } from '../components/LahoreDay'
+import { TwoRecords } from '../components/TwoRecords'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
-import { Reveal, SETTLE, useReduced } from '../motion'
+import { Later, Reveal, SETTLE, useReduced } from '../motion'
 import { BANDS, Glyph, bandOf, bandRange } from '../bands'
 import { DAYS, MONTHS_LABEL, MONTHS_S, SEASON, STATS, YEARS, YMAX, monthIndex, monthLabel } from '../data/aq'
 import { EVENTS, TYPE_LABEL, type EventType } from '../data/events'
 import { fmtDate } from '../data/sources'
 import { FLAG_LETTER, FLAG_MONTHS } from '../components/LedgerChart'
+import { Contents, DownloadCsv, DrawGuess, NextPage, ThisDate } from '../components/Extras'
 import { FetchedNote, Icon, PageHead, SectionHead, SourceChip, type IconName } from '../components/Bits'
 
 const TYPE_ICON: Record<EventType, IconName> = { school: 'school', lockdown: 'lock', traffic: 'truck', other: 'hammer' }
@@ -149,22 +154,22 @@ function ExploreChart() {
             return <rect key={b.i} x={ml} width={iw} y={top} height={bot - top} fill={`url(#band-${b.i})`} opacity={on ? 0.6 : 0.08} style={{ transition: 'opacity .5s' }} />
           })}
           {[0, 100, 200, 300, 400].filter((v) => v <= YMAX).map((v) => (
-            <g key={v}><line x1={ml} x2={ml + iw} y1={y(v)} y2={y(v)} stroke="#1d2226" strokeOpacity=".15" /><text x={ml - 6} y={y(v) + 4} textAnchor="end" fontSize="10" fontFamily="var(--font-mono)" fill="#1d2226">{v}</text></g>
+            <g key={v}><line x1={ml} x2={ml + iw} y1={y(v)} y2={y(v)} stroke="#17352f" strokeOpacity=".15" /><text x={ml - 6} y={y(v) + 4} textAnchor="end" fontSize="10" fontFamily="var(--font-mono)" fill="#17352f">{v}</text></g>
           ))}
-          <line x1={ml} x2={ml + iw} y1={y(15)} y2={y(15)} stroke="#1d2226" strokeDasharray="5 4" strokeWidth="1.3" />
-          <text x={ml + iw} y={y(15) - 4} textAnchor="end" fontSize="9.5" fontFamily="var(--font-mono)" fill="#1d2226">WHO 24h · 15</text>
+          <line x1={ml} x2={ml + iw} y1={y(15)} y2={y(15)} stroke="#17352f" strokeDasharray="5 4" strokeWidth="1.3" />
+          <text x={ml + iw} y={y(15) - 4} textAnchor="end" fontSize="9.5" fontFamily="var(--font-mono)" fill="#17352f">WHO 24h · 15</text>
           {idx.filter((i) => (yr == null ? MONTHS_S[i].m.endsWith('-01') : true)).map((i) => (
-            <text key={i} x={x(i)} y={h - 8} textAnchor="middle" fontSize="10" fontFamily="var(--font-mono)" fill="#1d2226">{yr == null ? MONTHS_S[i].m.slice(0, 4) : MONTHS_LABEL.en[+MONTHS_S[i].m.slice(5) - 1].slice(0, w < 560 ? 1 : 3)}</text>
+            <text key={i} x={x(i)} y={h - 8} textAnchor="middle" fontSize="10" fontFamily="var(--font-mono)" fill="#17352f">{yr == null ? MONTHS_S[i].m.slice(0, 4) : MONTHS_LABEL.en[+MONTHS_S[i].m.slice(5) - 1].slice(0, w < 560 ? 1 : 3)}</text>
           ))}
           {idx.filter((i) => MONTHS_S[i].mean == null).map((i) => <rect key={i} x={x(i) - half} width={half * 2} y={mt} height={ih} fill="url(#gap-hatch)" />)}
-          <motion.path key={`${yr}-${run}`} d={path} fill="none" stroke="#1d2226" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" initial={{ pathLength: reduced ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: reduced ? 0 : 1.6, ease: SETTLE }} />
-          {yr != null && idx.map((i) => MONTHS_S[i].mean != null && <circle key={i} cx={x(i)} cy={y(MONTHS_S[i].mean as number)} r="3.5" fill="#eef1ee" stroke="#1d2226" strokeWidth="1.6" />)}
+          <motion.path key={`${yr}-${run}`} d={path} fill="none" stroke="#17352f" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" initial={{ pathLength: reduced ? 1 : 0 }} animate={{ pathLength: 1 }} transition={{ duration: reduced ? 0 : 1.6, ease: SETTLE }} />
+          {yr != null && idx.map((i) => MONTHS_S[i].mean != null && <circle key={i} cx={x(i)} cy={y(MONTHS_S[i].mean as number)} r="3.5" fill="#fffaf0" stroke="#17352f" strokeWidth="1.6" />)}
           {flags && FLAG_MONTHS.map((fm) => {
             const i = monthIndex(fm + '-01')
             if (i < lo || i > hi) return null
-            return <g key={fm}><line x1={x(i)} x2={x(i)} y1={mt + 14} y2={mt + ih} stroke="#1d2226" strokeDasharray="3 4" /><circle cx={x(i)} cy={mt + 10} r="10" fill="#1d2226" /><text x={x(i)} y={mt + 14} textAnchor="middle" fontSize="11" fill="#eef1ee" fontFamily="var(--font-mono)">{FLAG_LETTER(fm)}</text></g>
+            return <g key={fm}><line x1={x(i)} x2={x(i)} y1={mt + 14} y2={mt + ih} stroke="#17352f" strokeDasharray="3 4" /><circle cx={x(i)} cy={mt + 10} r="10" fill="#17352f" /><text x={x(i)} y={mt + 14} textAnchor="middle" fontSize="11" fill="#fffaf0" fontFamily="var(--font-mono)">{FLAG_LETTER(fm)}</text></g>
           })}
-          {cur != null && <g><line x1={x(cur)} x2={x(cur)} y1={mt} y2={mt + ih} stroke="#1d2226" strokeWidth="1.5" />{m?.mean != null && <circle cx={x(cur)} cy={y(m.mean)} r="6" fill="#e8a33d" stroke="#1d2226" strokeWidth="2" />}</g>}
+          {cur != null && <g><line x1={x(cur)} x2={x(cur)} y1={mt} y2={mt + ih} stroke="#17352f" strokeWidth="1.5" />{m?.mean != null && <circle cx={x(cur)} cy={y(m.mean)} r="6" fill="#e9a06b" stroke="#17352f" strokeWidth="2" />}</g>}
         </svg>
         {evs.length > 0 && (
           <motion.ul className="m-0 mt-3 grid list-none gap-1 p-0 px-1" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}>
@@ -175,6 +180,7 @@ function ExploreChart() {
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <button className="btn btn-ghost btn-sm" onClick={() => setRun((r) => r + 1)}><Icon name="reset" size={16} />{l({ en: 'Replay', ur: 'دوبارہ چلائیں' })}</button>
         <button className="btn btn-ghost btn-sm" aria-pressed={flags} onClick={() => setFlags(!flags)}><Icon name={flags ? 'check' : 'cross'} size={16} />{l({ en: 'Policy event markers', ur: 'پالیسی واقعات کے نشان' })}</button>
+        <DownloadCsv />
         <SourceChip id="who-2021" />
       </div>
       <p className="mono mt-8">{l({ en: 'Days in each band', ur: 'ہر درجے میں دن' })} · {yr ?? l({ en: 'all years', ur: 'تمام برس' })}</p>
@@ -211,19 +217,19 @@ function SeasonClock() {
     <div className="grid items-center gap-6 lg:grid-cols-[1fr_0.9fr]">
       <div className="panel mx-auto w-full max-w-[520px] p-3">
         <svg viewBox={`0 0 ${S} ${S}`} width="100%" role="img" aria-label={l({ en: 'Average PM2.5 for each calendar month, drawn as a clock. November and December are the longest bars.', ur: 'ہر مہینے کا اوسط PM2.5، گھڑی کی شکل میں۔ نومبر اور دسمبر کی پٹیاں سب سے لمبی ہیں۔' })} style={{ display: 'block' }}>
-          {[100, 200, 300].filter((v) => v < max).map((v) => <circle key={v} cx={C} cy={C} r={r(v)} fill="none" stroke="#1d2226" strokeOpacity=".15" strokeDasharray="2 4" />)}
+          {[100, 200, 300].filter((v) => v < max).map((v) => <circle key={v} cx={C} cy={C} r={r(v)} fill="none" stroke="#17352f" strokeOpacity=".15" strokeDasharray="2 4" />)}
           {SEASON.map((m) => m.mean != null && (
-            <motion.path key={m.k} d={arc(m.k, m.mean)} fill={`url(#band-${bandOf(m.mean).i})`} stroke="#1d2226" strokeWidth={sel === m.k ? 2.6 : 1.2}
+            <motion.path key={m.k} d={arc(m.k, m.mean)} fill={`url(#band-${bandOf(m.mean).i})`} stroke="#17352f" strokeWidth={sel === m.k ? 2.6 : 1.2}
               style={{ transformOrigin: `${C}px ${C}px`, cursor: 'pointer' }} tabIndex={0} role="button" aria-label={`${MONTHS_LABEL[lang][m.k]} ${m.mean} µg/m³`}
               onPointerEnter={() => setSel(m.k)} onFocus={() => setSel(m.k)} onClick={() => setSel(m.k)}
               initial={{ scale: reduced ? 1 : 0.4, opacity: reduced ? 1 : 0 }} whileInView={{ scale: 1, opacity: 1 }} viewport={{ once: true }} transition={{ delay: reduced ? 0 : m.k * 0.07, duration: 0.9, ease: SETTLE }} />
           ))}
           {SEASON.map((m) => {
             const a = (m.k / 12) * 2 * Math.PI - Math.PI / 2
-            return <text key={m.k} x={C + (R1 + 18) * Math.cos(a)} y={C + (R1 + 18) * Math.sin(a) + 4} textAnchor="middle" fontSize="13" fontFamily={lang === 'ur' ? 'var(--font-ur)' : 'var(--font-mono)'} fill="#1d2226">{lang === 'ur' ? MONTHS_LABEL.ur[m.k] : MONTHS_LABEL.en[m.k]}</text>
+            return <text key={m.k} x={C + (R1 + 18) * Math.cos(a)} y={C + (R1 + 18) * Math.sin(a) + 4} textAnchor="middle" fontSize="13" fontFamily={lang === 'ur' ? 'var(--font-ur)' : 'var(--font-mono)'} fill="#17352f">{lang === 'ur' ? MONTHS_LABEL.ur[m.k] : MONTHS_LABEL.en[m.k]}</text>
           })}
-          <circle cx={C} cy={C} r={R0 - 6} fill="#eef1ee" stroke="#1d2226" strokeWidth="1.5" />
-          {s && s.mean != null && <><text x={C} y={C - 2} textAnchor="middle" fontSize="34" fontFamily="var(--font-display)" fill="#1d2226">{Math.round(s.mean)}</text><text x={C} y={C + 20} textAnchor="middle" fontSize="11" fontFamily="var(--font-mono)" fill="#1d2226">µg/m³</text></>}
+          <circle cx={C} cy={C} r={R0 - 6} fill="#fffaf0" stroke="#17352f" strokeWidth="1.5" />
+          {s && s.mean != null && <><text x={C} y={C - 2} textAnchor="middle" fontSize="34" fontFamily="var(--font-display)" fill="#17352f">{Math.round(s.mean)}</text><text x={C} y={C + 20} textAnchor="middle" fontSize="11" fontFamily="var(--font-mono)" fill="#17352f">µg/m³</text></>}
         </svg>
       </div>
       <div>
@@ -251,7 +257,7 @@ function DotYear() {
   const [hov, setHov] = useState<string | null>(null)
   const map = useMemo(() => new Map(DAYS), [])
   const lab = 38
-  const cell = Math.min(28, (w - lab - 8) / 31)
+  const cell = Math.min(35, (w - lab - 8) / 31)
   const H = cell * 12 + 6
   const hv = hov ? map.get(hov) : undefined
   return (
@@ -267,17 +273,17 @@ function DotYear() {
         <svg key={yr} width="100%" viewBox={`0 0 ${w} ${H}`} role="img" aria-label={l({ en: `Every day of ${yr} as a dot. Bigger, darker dots mean dirtier air. Hollow rings are gaps.`, ur: `${yr} کا ہر دن ایک نقطہ۔ بڑے اور گہرے نقطے مطلب زیادہ آلودہ ہوا۔ خالی دائرے خلا ہیں۔` })} style={{ display: 'block', direction: 'ltr' }} onPointerLeave={() => setHov(null)}>
           {Array.from({ length: 12 }, (_, mo) => (
             <g key={mo}>
-              <text x={0} y={mo * cell + cell / 2 + 4} fontSize="10" fontFamily="var(--font-mono)" fill="#1d2226">{MONTHS_LABEL.en[mo]}</text>
+              <text x={0} y={mo * cell + cell / 2 + 4} fontSize="10" fontFamily="var(--font-mono)" fill="#17352f">{MONTHS_LABEL.en[mo]}</text>
               {Array.from({ length: new Date(Date.UTC(yr, mo + 1, 0)).getUTCDate() }, (_, d) => {
                 const iso = `${yr}-${String(mo + 1).padStart(2, '0')}-${String(d + 1).padStart(2, '0')}`
                 const inRec = map.has(iso)
                 const v = map.get(iso)
                 const cx = lab + d * cell + cell / 2, cy = mo * cell + cell / 2
-                if (!inRec) return <circle key={d} cx={cx} cy={cy} r={1} fill="#1d2226" opacity=".2" />
-                if (v == null) return <circle key={d} cx={cx} cy={cy} r={cell * 0.22} fill="none" stroke="#1d2226" strokeOpacity=".5" onPointerEnter={() => setHov(iso)} onClick={() => setHov(iso)} />
+                if (!inRec) return <circle key={d} cx={cx} cy={cy} r={1} fill="#17352f" opacity=".2" />
+                if (v == null) return <circle key={d} cx={cx} cy={cy} r={cell * 0.22} fill="none" stroke="#17352f" strokeOpacity=".5" onPointerEnter={() => setHov(iso)} onClick={() => setHov(iso)} />
                 const b = bandOf(v)
                 return (
-                  <circle key={d} cx={cx} cy={cy} r={cell * (0.16 + b.i * 0.055)} fill={b.color} stroke="#1d2226" strokeWidth={hov === iso ? 2 : 0.6}
+                  <circle key={d} cx={cx} cy={cy} r={cell * (0.16 + b.i * 0.055)} fill={b.color} stroke="#17352f" strokeWidth={hov === iso ? 2 : 0.6}
                     className={reduced ? '' : 'dot-in'} style={{ animationDelay: `${(mo * 31 + d) * 3}ms` }} onPointerEnter={() => setHov(iso)} onClick={() => setHov(iso)} />
                 )
               })}
@@ -287,10 +293,10 @@ function DotYear() {
         <ul className="m-0 mt-4 flex list-none flex-wrap gap-x-4 gap-y-2 p-0 px-1">
           {BANDS.map((b) => (
             <li key={b.i} className="inline-flex items-center gap-1.5 text-[0.82rem]">
-              <svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r={3 + b.i * 1.1} fill={b.color} stroke="#1d2226" strokeWidth=".6" /></svg>{t(b.nameKey)}
+              <svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r={3 + b.i * 1.1} fill={b.color} stroke="#17352f" strokeWidth=".6" /></svg>{t(b.nameKey)}
             </li>
           ))}
-          <li className="inline-flex items-center gap-1.5 text-[0.82rem]"><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="4" fill="none" stroke="#1d2226" /></svg>{l({ en: 'Gap', ur: 'خلا' })}</li>
+          <li className="inline-flex items-center gap-1.5 text-[0.82rem]"><svg width="18" height="18" aria-hidden="true"><circle cx="9" cy="9" r="4" fill="none" stroke="#17352f" /></svg>{l({ en: 'Gap', ur: 'خلا' })}</li>
         </ul>
       </div>
     </div>
@@ -334,10 +340,10 @@ function CompareYears() {
       <div ref={ref} className="panel p-3 sm:p-5">
         <div className="mb-2 px-1"><RealChip /></div>
         <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img" aria-label={l({ en: `Monthly mean PM2.5 in ${a} and ${b}.`, ur: `${a} اور ${b} میں ماہانہ اوسط PM2.5۔` })} style={{ display: 'block' }}>
-          {[0, 100, 200, 300, 400].filter((v) => v <= YMAX).map((v) => <g key={v}><line x1={ml} x2={ml + iw} y1={y(v)} y2={y(v)} stroke="#1d2226" strokeOpacity=".15" /><text x={ml - 6} y={y(v) + 4} textAnchor="end" fontSize="10" fontFamily="var(--font-mono)" fill="#1d2226">{v}</text></g>)}
-          {MONTHS_LABEL.en.map((m, i) => (w > 520 || i % 2 === 0) && <text key={i} x={x(i)} y={h - 8} textAnchor="middle" fontSize="10" fontFamily="var(--font-mono)" fill="#1d2226">{m}</text>)}
-          <motion.path key={`a${a}`} d={line(a)} fill="none" stroke="#1d2226" strokeWidth="2.6" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: SETTLE }} />
-          <motion.path key={`b${b}`} d={line(b)} fill="none" stroke="#1d2226" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="1 6" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: SETTLE }} />
+          {[0, 100, 200, 300, 400].filter((v) => v <= YMAX).map((v) => <g key={v}><line x1={ml} x2={ml + iw} y1={y(v)} y2={y(v)} stroke="#17352f" strokeOpacity=".15" /><text x={ml - 6} y={y(v) + 4} textAnchor="end" fontSize="10" fontFamily="var(--font-mono)" fill="#17352f">{v}</text></g>)}
+          {MONTHS_LABEL.en.map((m, i) => (w > 520 || i % 2 === 0) && <text key={i} x={x(i)} y={h - 8} textAnchor="middle" fontSize="10" fontFamily="var(--font-mono)" fill="#17352f">{m}</text>)}
+          <motion.path key={`a${a}`} d={line(a)} fill="none" stroke="#17352f" strokeWidth="2.6" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: SETTLE }} />
+          <motion.path key={`b${b}`} d={line(b)} fill="none" stroke="#17352f" strokeWidth="2.6" strokeLinecap="round" strokeDasharray="1 6" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.1, ease: SETTLE }} />
         </svg>
         <p className="mt-3 px-1 text-[0.98rem]">
           {pa && pb && l({ en: `The worst month in ${a} was ${MONTHS_LABEL.en[pa[0]]} at ${pa[1]} µg/m³. In ${b} it was ${MONTHS_LABEL.en[pb[0]]} at ${pb[1]} µg/m³. Breaks in a line are months with too few complete days.`, ur: `${a} کا بدترین مہینہ ${MONTHS_LABEL.ur[pa[0]]} تھا، ${pa[1]} مائیکروگرام کے ساتھ۔ ${b} میں یہ ${MONTHS_LABEL.ur[pb[0]]} تھا، ${pb[1]} مائیکروگرام کے ساتھ۔ لکیر میں وقفے وہ مہینے ہیں جن میں مکمل دن کم تھے۔` })}
@@ -375,10 +381,11 @@ function Timeline() {
                   <div className="flex flex-wrap items-center gap-3">
                     <time className="mono" dateTime={e.date}>{fmtDate(e.date, lang)}</time>
                     <span className="type-tag"><Icon name={TYPE_ICON[e.type]} size={14} />{l(TYPE_LABEL[e.type])}</span>
-                    <span className="chip !py-0.5">{FLAG_LETTER(e.date.slice(0, 7))}</span>
+                    {FLAG_MONTHS.includes(e.date.slice(0, 7)) && <span className="chip !py-0.5">{FLAG_LETTER(e.date.slice(0, 7))}</span>}
                   </div>
                   <h3 className="display mt-3 text-[clamp(1.3rem,2.6vw,1.75rem)]">{l(e.title)}</h3>
                   <p className="mt-2 max-w-[62ch] text-[1rem]">{l(e.body)}</p>
+                  <EventWindow date={e.date} />
                   <div className="mt-4 flex flex-wrap items-center gap-3">
                     <SourceChip id={e.source} />
                     {v != null && <span className="mono !normal-case !tracking-normal text-[0.8rem]">{l({ en: `That month's mean: ${v} µg/m³`, ur: `اس مہینے کی اوسط: ${v} مائیکروگرام` })}</span>}
@@ -403,32 +410,58 @@ export default function Ledger() {
   ]
   return (
     <>
-      <PageHead eyebrow={{ en: 'No. 02 · The record', ur: 'نمبر 02 · ریکارڈ' }} title={{ en: 'Six years of air, beside the rules.', ur: 'چھ برس کی ہوا، قواعد کے ساتھ۔' }} desc={{ en: 'Real hourly measurements from the U.S. Consulate in Lahore, May 2019 to February 2025, next to the policies Punjab used. Every number links to where it came from.', ur: 'امریکی قونصل خانہ لاہور کی اصل گھنٹہ وار پیمائشیں، مئی 2019 سے فروری 2025 تک، پنجاب کی پالیسیوں کے ساتھ۔ ہر عدد اپنے ماخذ سے جڑا ہے۔' }} />
-      <section className="wrap py-8">
-        <div className="grid gap-3 md:grid-cols-3">{TIPS.map((tp, i) => <Reveal key={i} delay={i * 0.08}><p className="panel h-full p-5 text-[0.98rem]"><span className="mono me-2">0{i + 1}</span>{l(tp)}</p></Reveal>)}</div>
-      </section>
-      <section className="wrap py-[clamp(2rem,5vh,3.5rem)]"><Stats /></section>
-      <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]" id="chart">
-        <Reveal><SectionHead n={l({ en: '01 · Explore', ur: '01 · کھوجیں' })} title={{ en: 'Move through the months.', ur: 'مہینوں میں چلیں۔' }} body={{ en: 'Pick a year, then hover or use the arrow keys. Lettered flags are months with sourced policy events.', ur: 'کوئی سال چنیں، پھر ماؤس یا تیر والے بٹن استعمال کریں۔ حرف والے جھنڈے وہ مہینے ہیں جن میں ماخذ والے پالیسی واقعات ہوئے۔' }} /></Reveal>
+      <PageHead kind="record" title={{ en: 'Lahore’s air, beside the rules.', ur: 'لاہور کی ہوا، قواعد کے ساتھ۔' }} desc={{ en: 'Real hourly measurements from the U.S. Consulate in Lahore, May 2019 to February 2025, next to the policies Punjab used. Every number links to where it came from.', ur: 'امریکی قونصل خانہ لاہور کی اصل گھنٹہ وار پیمائشیں، مئی 2019 سے فروری 2025 تک، پنجاب کی پالیسیوں کے ساتھ۔ ہر عدد اپنے ماخذ سے جڑا ہے۔' }} tabs={<Contents items={[
+        { id: 'today', t: { en: 'One day', ur: 'ایک دن' } },
+        { id: 'chart', t: { en: 'Explore', ur: 'کھوجیں' } },
+        { id: 'guess', t: { en: 'Draw your guess', ur: 'اپنا اندازہ' } },
+        { id: 'season', t: { en: 'The season', ur: 'موسم' } },
+        { id: 'thisdate', t: { en: 'This date', ur: 'یہ تاریخ' } },
+        { id: 'days', t: { en: 'Every day', ur: 'ہر دن' } },
+        { id: 'compare', t: { en: 'Compare', ur: 'موازنہ' } },
+        { id: 'two', t: { en: 'Two monitors', ur: 'دو ریکارڈ' } },
+        { id: 'timeline', t: { en: 'Policies', ur: 'پالیسیاں' } },
+      ]} />} />
+      <Later>
+      <Sheet>
+        <div className="grid gap-3 md:grid-cols-3">{TIPS.map((tp, i) => <Reveal key={i} delay={i * 0.08}><p className="panel h-full p-5 text-[0.98rem]">{l(tp)}</p></Reveal>)}</div>
+      </Sheet>
+      <Sheet><Stats /></Sheet>
+      <LahoreDay />
+      <Sheet id="chart">
+        <Reveal><SectionHead title={{ en: 'Move through the months.', ur: 'مہینوں میں چلیں۔' }} body={{ en: 'Pick a year, then hover or use the arrow keys. Lettered flags are months with sourced policy events.', ur: 'کوئی سال چنیں، پھر ماؤس یا تیر والے بٹن استعمال کریں۔ حرف والے جھنڈے وہ مہینے ہیں جن میں ماخذ والے پالیسی واقعات ہوئے۔' }} /></Reveal>
         <Reveal><ExploreChart /></Reveal>
-      </section>
-      <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]" id="season">
-        <Reveal><SectionHead n={l({ en: '02 · The season', ur: '02 · موسم' })} title={{ en: 'A year, as a clock.', ur: 'ایک سال، گھڑی کی شکل میں۔' }} /></Reveal>
+      </Sheet>
+      <Sheet id="guess">
+        <Reveal><SectionHead title={{ en: 'Draw the year before you see it.', ur: 'دیکھنے سے پہلے سال کی لکیر خود بنائیں۔' }} body={{ en: 'How dirty is the air in each month, on average? Draw your guess from January to December, then reveal what the monitor recorded.', ur: 'ہر مہینے ہوا اوسطاً کتنی گندی ہوتی ہے؟ جنوری سے دسمبر تک اپنا اندازہ بنائیں، پھر دیکھیں مانیٹر نے کیا ریکارڈ کیا۔' }} /></Reveal>
+        <Reveal><DrawGuess /></Reveal>
+      </Sheet>
+      <Sheet id="season" inner="cv">
+        <Reveal><SectionHead title={{ en: 'A year, as a clock.', ur: 'ایک سال، گھڑی کی شکل میں۔' }} /></Reveal>
         <SeasonClock />
-      </section>
-      <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]" id="days">
-        <Reveal><SectionHead n={l({ en: '03 · Every day', ur: '03 · ہر دن' })} title={{ en: 'One dot for every day.', ur: 'ہر دن کے لیے ایک نقطہ۔' }} body={{ en: 'Rows are months and columns are days. The dirtier the air, the bigger and darker the dot.', ur: 'قطاریں مہینے ہیں اور کالم دن۔ ہوا جتنی گندی، نقطہ اتنا بڑا اور گہرا۔' }} /></Reveal>
+      </Sheet>
+      <Sheet id="thisdate" inner="cv">
+        <Reveal><SectionHead title={{ en: 'One date, every year.', ur: 'ایک تاریخ، ہر سال۔' }} body={{ en: 'It opens on today. Try a birthday, an exam or the first day of a school closure.', ur: 'یہ آج کی تاریخ پر کھلتا ہے۔ کوئی سالگرہ، امتحان یا اسکول بندش کا پہلا دن آزمائیں۔' }} /></Reveal>
+        <Reveal><ThisDate /></Reveal>
+      </Sheet>
+      <Sheet id="days" inner="cv">
+        <Reveal><SectionHead title={{ en: 'One dot for every day.', ur: 'ہر دن کے لیے ایک نقطہ۔' }} body={{ en: 'Rows are months and columns are days. The dirtier the air, the bigger and darker the dot.', ur: 'قطاریں مہینے ہیں اور کالم دن۔ ہوا جتنی گندی، نقطہ اتنا بڑا اور گہرا۔' }} /></Reveal>
         <Reveal><DotYear /></Reveal>
-      </section>
-      <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]">
-        <Reveal><SectionHead n={l({ en: '04 · Compare', ur: '04 · موازنہ' })} title={{ en: 'Put two years side by side.', ur: 'دو برسوں کو آمنے سامنے رکھیں۔' }} /></Reveal>
+      </Sheet>
+      <Sheet id="compare" inner="cv">
+        <Reveal><SectionHead title={{ en: 'Put two years side by side.', ur: 'دو برسوں کو آمنے سامنے رکھیں۔' }} /></Reveal>
         <Reveal><CompareYears /></Reveal>
-      </section>
-      <section className="wrap py-[clamp(2.5rem,6vh,4.5rem)]" id="timeline">
-        <Reveal><SectionHead n={l({ en: '05 · Policy timeline', ur: '05 · پالیسی ٹائم لائن' })} title={{ en: 'What was done, and when.', ur: 'کیا کیا گیا، اور کب۔' }} body={{ en: 'Each event links to the news report it came from. They cover the smog seasons of 2023 and 2024. The monthly mean beside each one is context, not proof that the policy worked, because weather moves smog too.', ur: 'ہر واقعہ اپنی خبری رپورٹ سے جڑا ہے۔ یہ 2023 اور 2024 کے سموگ کے موسموں کا احاطہ کرتے ہیں۔ ہر ایک کے ساتھ ماہانہ اوسط سیاق و سباق ہے، اس بات کا ثبوت نہیں کہ پالیسی کام آئی، کیونکہ موسم بھی سموگ کو بدلتا ہے۔' }} /></Reveal>
+      </Sheet>
+      <Sheet id="two" inner="cv">
+        <Reveal><SectionHead title={{ en: 'Why we never join the two records.', ur: 'ہم دونوں ریکارڈ کیوں نہیں جوڑتے۔' }} /></Reveal>
+        <Reveal><TwoRecords /></Reveal>
+      </Sheet>
+      <Sheet id="timeline" inner="cv">
+        <Reveal><SectionHead title={{ en: 'What was done, and when.', ur: 'کیا کیا گیا، اور کب۔' }} body={{ en: 'Each event links to the news report it came from. They run from 2023 to December 2026 and cover all of Punjab. The small charts show Lahore’s daily PM2.5 for a week on each side. They are context, not proof that a policy worked or failed, because weather moves smog too.', ur: 'ہر واقعہ اپنی خبری رپورٹ سے جڑا ہے۔ یہ 2023 سے دسمبر 2026 تک پورے پنجاب کے ہیں۔ چھوٹے چارٹ واقعے سے ایک ہفتہ پہلے اور بعد لاہور کا روزانہ PM2.5 دکھاتے ہیں۔ یہ سیاق و سباق ہیں، اس بات کا ثبوت نہیں کہ پالیسی کامیاب یا ناکام رہی، کیونکہ موسم بھی سموگ کو بدلتا ہے۔' }} /></Reveal>
         <Timeline />
         <div className="mt-8"><FetchedNote /></div>
-      </section>
+      </Sheet>
+      <NextPage to="/causes" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Where does the smoke come from?', ur: 'دھواں کہاں سے آتا ہے؟' }} />
+      </Later>
     </>
   )
 }
