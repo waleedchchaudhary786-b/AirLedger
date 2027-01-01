@@ -9,7 +9,7 @@ import { OPEN, BRAND } from '../brand'
 import { DISTRICTS, PMETA, PN, pIndex, pIso, saveDistrict, savedDistrict } from '../data/punjab'
 import { fmtDate } from '../data/sources'
 import { Icon, PageHead, SectionHead, SourceChip } from '../components/Bits'
-import { NextPage } from '../components/Extras'
+import { Contents, NextPage } from '../components/Extras'
 import { DistrictSelect } from '../components/DistrictBits'
 import { Strokes, StrokesKey } from '../components/Strokes'
 import { openSmoke } from '../components/SmokeScreen'
@@ -67,9 +67,9 @@ export default function MyAir() {
 
   return (
     <>
-      <PageHead kind="air" title={{ en: 'What did you breathe?', ur: 'آپ نے کیا سانس لیا؟' }} desc={{ en: 'Choose where you live and the dates you were there. Nothing you enter leaves this page.', ur: 'اپنا ضلع اور وہ تاریخیں چنیں جب آپ وہاں تھے۔ آپ جو چنتے ہیں وہ اس صفحے سے باہر نہیں جاتا۔' }} />
+      <PageHead kind="air" title={{ en: 'What did you breathe?', ur: 'آپ نے کیا سانس لیا؟' }} desc={{ en: 'Choose where you live and the dates you were there. Nothing you enter leaves this page.', ur: 'اپنا ضلع اور وہ تاریخیں چنیں جب آپ وہاں تھے۔ آپ جو چنتے ہیں وہ اس صفحے سے باہر نہیں جاتا۔' }} tabs={<Contents items={[{ id: 'pick', t: { en: 'Your place and dates', ur: 'آپ کی جگہ اور دن' } }, { id: 'total', t: { en: 'What you breathed', ur: 'آپ نے کیا سانس لیا' } }, { id: 'else', t: { en: 'Somewhere else', ur: 'کہیں اور' } }, { id: 'year', t: { en: 'The whole year', ur: 'پورا سال' } }]} />} />
       <Later>
-      <Sheet>
+      <Sheet id="pick">
         <div className="panel p-5 sm:p-8">
           <div className="grid items-end gap-4 md:grid-cols-[1.3fr_1fr_1fr]">
             <DistrictSelect id="ma-d" sel={sel} onSel={pick} label={{ en: 'District', ur: 'ضلع' }} />
@@ -80,7 +80,7 @@ export default function MyAir() {
         </div>
       </Sheet>
 
-      <Sheet aria-live="polite">
+      <Sheet id="total" aria-live="polite">
         <div className="ma">
           <div className="ma-main">
             <p>{l(R.days === 1 ? { en: `On ${range1} in ${D.en}, the air did about as much harm as`, ur: `${range1} کو ${D.ur} کی ہوا نے تقریباً اتنا نقصان کیا جتنا` } : { en: `On an average day in ${D.en}, ${range}, the air did about as much harm as`, ur: `${D.ur} میں، ${range} تک، ایک اوسط دن کی ہوا نے تقریباً اتنا نقصان کیا جتنا` })}</p>
@@ -103,7 +103,7 @@ export default function MyAir() {
         <div className="mt-3 flex flex-wrap gap-2"><SourceChip id="berkeley-cig" /><SourceChip id="paqi-data" /><SourceChip id="crea-punjab" /></div>
       </Sheet>
 
-      <Sheet>
+      <Sheet id="else">
         <Reveal><SectionHead title={{ en: 'Same days, somewhere else.', ur: 'وہی دن، کہیں اور۔' }} body={{ en: `${D.en} came ${R.rank} of 36 for these dates, where 1 is the cleanest.`, ur: `ان تاریخوں میں ${D.ur} کا نمبر 36 میں سے ${R.rank} رہا، جہاں 1 سب سے صاف ہے۔` }} /></Reveal>
         <div className="panel p-5 sm:p-8"><ul className="else">{three.map((x) => <li key={x.i} data-me={x.i === sel}><span className="font-semibold">{l(DISTRICTS[x.i])}{x.i === sel ? l({ en: ', you', ur: '، آپ' }) : x.i === R.clean.i ? l({ en: ', cleanest', ur: '، سب سے صاف' }) : l({ en: ', dirtiest', ur: '، سب سے آلودہ' })}</span><span className="else-b" aria-hidden="true"><motion.i animate={{ scaleX: x.v / R.dirty.v }} initial={false} transition={{ duration: 0.8, ease: SETTLE }} style={{ background: BANDS[bandOf(x.v).i].color }} /></span><span className="num" dir="ltr">{Math.round(x.v)}</span></li>)}</ul></div>
       </Sheet>

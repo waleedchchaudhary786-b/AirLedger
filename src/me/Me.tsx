@@ -1,3 +1,4 @@
+import { dock } from '../route'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -168,7 +169,8 @@ export default function Me() {
   const sayW = Math.min(W - 16, 400)
   const sayX = Math.max(8, Math.min(W - sayW - 8, x - 14))
   const birdX = Math.max(sayX + 16, Math.min(sayX + sayW - bird - 16, x))
-  const bottom = (keys.gap ? 6 : 10) + keys.gap
+  const ledgeH = keys.gap ? 0 : dock() // he stands on the phone's bottom bar
+  const bottom = (keys.gap ? 6 : 10) + keys.gap + ledgeH
   /** Send him to the best place there is now. Called when something about the page or the window has changed, never on every frame. */
   const settle = useRef((_now?: boolean) => {})
   settle.current = (now = false) => {
@@ -181,8 +183,8 @@ export default function Me() {
     const spot = moving() || !edge.current ? { x: x + bird / 2, sink: unit * 1.35 } : edge.current, up = !!document.querySelector('.to-top')
     // with nowhere on the page to stand: where he was last dropped, on the back-to-top button, or looking over the bottom edge
     const rest: Place = homeX
-      ? { key: 'home', page: false, face: rtl ? -1 : 1, at: () => ({ x: spot.x, y: innerHeight - 3 + spot.sink }) }
-      : { key: up ? 'button' : 'edge', page: false, front: true, face: rtl ? 1 : -1, at: () => ({ x: x + bird / 2, y: innerHeight - (up ? 66 : 4) + (W > 700 ? 0 : up ? unit * 1.2 : unit * 1.3) }) }
+      ? { key: 'home', page: false, face: rtl ? -1 : 1, at: () => ({ x: spot.x, y: innerHeight - ledgeH - 3 + spot.sink }) }
+      : { key: up ? 'button' : 'edge', page: false, front: true, face: rtl ? 1 : -1, at: () => ({ x: x + bird / 2, y: innerHeight - ledgeH - (up ? 66 : 4) + (W > 700 ? 0 : up ? unit * 1.2 : unit * 1.3) }) }
     // on a phone's home page the headline fills the width, so he sits on the reading card under the kites
     const card = W <= 700 && loc.pathname === '/' && !homeX && !stay && !still ? document.querySelector('.kh-tag') : null, c = card?.getBoundingClientRect()
     const onCard: Place | null = card && c && c.top > 150 && c.top < innerHeight - 14 ? { key: 'tag', page: true, face: rtl ? -1 : 1, el: card, at: () => { const r = card.getBoundingClientRect(); return r.width ? { x: W / 2 - 42, y: r.top + 4 } : null } } : null
@@ -589,7 +591,7 @@ export default function Me() {
             className="me-say"
             data-chat={!dressing}
             data-kb={keys.gap > 0}
-            style={{ outline: 0, left: sayX, width: sayW, bottom, maxHeight: keys.h ? Math.min(620, keys.h - bird - (keys.gap ? 78 : 50)) : undefined, transformOrigin: `${birdX - sayX + bird / 2}px 100%` }}
+            style={{ outline: 0, left: sayX, width: sayW, bottom, maxHeight: keys.h ? Math.min(620, keys.h - ledgeH - bird - (keys.gap ? 78 : 50)) : undefined, transformOrigin: `${birdX - sayX + bird / 2}px 100%` }}
           >
             {dressing ? (
               <div className="me-dress">

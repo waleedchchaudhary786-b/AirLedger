@@ -1,4 +1,4 @@
-import { NextPage } from '../components/Extras'
+import { Contents, NextPage } from '../components/Extras'
 import { Sheet } from '../components/Sheet'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
@@ -22,10 +22,10 @@ export default function About() {
   const { l } = useLang()
   return (
     <>
-      <PageHead kind="about" title={{ en: 'About this site.', ur: 'اس سائٹ کے بارے میں۔' }} desc={{ en: 'Who it is for, how the numbers are handled, and every source we read.', ur: 'یہ کس کے لیے ہے، اعداد سے کیسے نمٹا جاتا ہے، اور ہر ماخذ جو ہم نے پڑھا۔' }} />
+      <PageHead kind="about" title={{ en: 'About this site.', ur: 'اس سائٹ کے بارے میں۔' }} desc={{ en: 'Who it is for, how the numbers are handled, and every source we read.', ur: 'یہ کس کے لیے ہے، اعداد سے کیسے نمٹا جاتا ہے، اور ہر ماخذ جو ہم نے پڑھا۔' }} tabs={<Contents items={[{ id: 'who', t: { en: 'Who it is for', ur: 'یہ کس کے لیے ہے' } }, { id: 'next', t: { en: 'What is next', ur: 'آگے کیا ہے' } }, { id: 'sources', t: { en: 'Every source', ur: 'تمام ماخذ' } }]} />} />
       <Later>
-      <Sheet><div className="grid gap-4 md:grid-cols-2">{BLOCKS.map((b, i) => <Reveal key={i} delay={(i % 2) * 0.08}><div className="panel h-full p-6"><h2 className="display text-[1.5rem]">{l(b.h)}</h2><p className="mt-2 text-[1.02rem]">{l(b.p)}</p></div></Reveal>)}</div></Sheet>
-      <Sheet><Reveal><SectionHead title={{ en: 'What is done and what is next.', ur: 'کیا ہو چکا اور آگے کیا ہے۔' }} /></Reveal>
+      <Sheet id="who"><div className="grid gap-4 md:grid-cols-2">{BLOCKS.map((b, i) => <Reveal key={i} delay={(i % 2) * 0.08}><div className="panel h-full p-6"><h2 className="display text-[1.5rem]">{l(b.h)}</h2><p className="mt-2 text-[1.02rem]">{l(b.p)}</p></div></Reveal>)}</div></Sheet>
+      <Sheet id="next"><Reveal><SectionHead title={{ en: 'What is done and what is next.', ur: 'کیا ہو چکا اور آگے کیا ہے۔' }} /></Reveal>
         <ul className="m-0 grid list-none gap-2 p-0">{[[true, { en: 'Design and motion', ur: 'ڈیزائن اور حرکت' }], [true, { en: 'Story pages', ur: 'کہانی کے صفحات' }], [true, { en: 'Real air quality data, May 2019 to February 2025', ur: 'اصل فضائی ڈیٹا، مئی 2019 سے فروری 2025' }], [true, { en: 'All 36 districts of Punjab, January 2025 to December 2026', ur: 'پنجاب کے تمام 36 اضلاع، جنوری 2025 سے دسمبر 2026' }], [false, { en: 'The other provinces of Pakistan', ur: 'پاکستان کے دوسرے صوبے' }], [false, { en: 'Scheduled refresh from a live source', ur: 'زندہ ماخذ سے طے شدہ تازہ کاری' }], [false, { en: 'Cookie-free view counter and owner dashboard', ur: 'کوکی کے بغیر ملاحظہ شمار اور مالک کا ڈیش بورڈ' }]].map(([d, t], i) => <li key={i} className="flex items-center gap-3"><Icon name={d ? 'check' : 'cross'} size={18} /><span>{l(t as Bi)}</span><span className="sr-only">{d ? l({ en: 'done', ur: 'مکمل' }) : l({ en: 'not yet', ur: 'ابھی نہیں' })}</span></li>)}</ul></Sheet>
       <Sheet id="sources"><Reveal><SectionHead title={{ en: 'Everything we read.', ur: 'جو کچھ ہم نے پڑھا۔' }} /></Reveal>
         <Library /></Sheet>

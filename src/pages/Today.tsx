@@ -33,7 +33,7 @@ export default function Today() {
         <Sheet id="purifier"><Reveal><SectionHead title={{ en: 'How big a purifier does the room need?', ur: 'کمرے کے لیے کتنا بڑا پیوریفائر چاہیے؟' }} /></Reveal><Purifier /></Sheet>
         <Sheet id="report"><Reveal><SectionHead title={{ en: 'See smoke? The complaint is written.', ur: 'دھواں دیکھا؟ شکایت لکھی ہوئی ہے۔' }} body={{ en: 'Fill in the place. Nothing is sent from this page, you send it yourself.', ur: 'جگہ لکھیں۔ اس صفحے سے کچھ نہیں بھیجا جاتا، آپ خود بھیجتے ہیں۔' }} /></Reveal><Report /></Sheet>
         <Sheet id="card"><Reveal><SectionHead title={{ en: 'One card for the fridge.', ur: 'فریج کے لیے ایک کارڈ۔' }} /></Reveal><FridgeCard /></Sheet>
-        <NextPage to="/protect" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Protect yourself', ur: 'اپنا بچاؤ کریں' }} />
+        <NextPage to="/punjab" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Thirty-six districts, one sky.', ur: 'چھتیس اضلاع، ایک آسمان۔' }} />
       </Later>
     </div>
   )

@@ -1,5 +1,5 @@
-import { Component, Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
-import { HashRouter, MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
+import { Component, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from 'react'
+import { HashRouter, MemoryRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 
 // The hosted preview cannot use #/paths, so it keeps the route in memory.
 const Router = import.meta.env.VITE_MEMORY ? MemoryRouter : HashRouter
@@ -64,15 +64,36 @@ class Net extends Component<{ children: ReactNode; again: string; say: string },
   render() { return this.state.bad ? <section className="wrap" style={{ minHeight: '70svh', paddingTop: '11rem' }}><p className="display text-[clamp(1.8rem,5vw,3rem)]">{this.props.say}</p><button className="btn mt-6" onClick={() => location.reload()}>{this.props.again}</button></section> : this.props.children }
 }
 
+/** Going back puts the reader where they were. A page fills in over its first moments, so this keeps asking until it is long enough and has settled. */
+function useReturn(key: string, toTop: () => void) {
+  const spots = useRef(new Map<string, number>()), now = useRef(key), type = useNavigationType()
+  useEffect(() => {
+    history.scrollRestoration = 'manual'
+    const on = () => spots.current.set(now.current, scrollY)
+    addEventListener('scroll', on, { passive: true }); return () => removeEventListener('scroll', on)
+  }, [])
+  return () => {
+    const y = type === 'POP' ? spots.current.get(key) ?? 0 : 0
+    now.current = key; toTop()
+    if (y < 200) return
+    const t0 = performance.now(), off = () => { done = true }
+    let done = false
+    addEventListener('wheel', off, { once: true, passive: true }); addEventListener('touchstart', off, { once: true, passive: true })
+    const go = () => { if (done) return; if (performance.now() - t0 > 160 && Math.abs(scrollY - y) > 3) scrollTo({ top: y, behavior: 'instant' }); if (performance.now() - t0 < 2800) requestAnimationFrame(go) }
+    requestAnimationFrame(go)
+  }
+}
+
 function Pages() {
   const loc = useLocation()
   const { scrollTop, reduced } = useClarity()
+  const arrive = useReturn(loc.key, scrollTop)
   const { l } = useLang()
   return (
     <>
       <Wings k={loc.pathname} />
       <Flush k={loc.pathname} />
-      <AnimatePresence mode="wait" initial={false} onExitComplete={scrollTop}>
+      <AnimatePresence mode="wait" initial={false} onExitComplete={arrive}>
         <motion.main
           id="main"
           key={loc.pathname}

@@ -1,5 +1,6 @@
+import { before, jumpTo, useParts } from '../route'
 import { useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useInView } from 'framer-motion'
 import { BRAND } from '../brand'
 import { useClarity } from '../clarity'
@@ -18,13 +19,13 @@ const VAL = new Map(DAYS)
 /* ------------------------------ contents ------------------------------ */
 export function Contents({ items }: { items: { id: string; t: Bi }[] }) {
   const { l } = useLang()
-  const { scrollToY } = useClarity()
+  useParts(items)
   return (
     <nav className="tabs" aria-label={l({ en: 'On this page', ur: 'اس صفحے پر' })}>
       <ol className="contents-row">
         {items.map((it, i) => (
           <motion.li key={it.id} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + i * 0.06, duration: 0.6, ease: SETTLE }}>
-            <button onClick={() => { const el = document.getElementById(it.id); if (el) scrollToY(el.getBoundingClientRect().top + scrollY - 80) }}>
+            <button onClick={() => jumpTo(it.id)}>
               <span>{l(it.t)}</span>
             </button>
           </motion.li>
@@ -37,6 +38,7 @@ export function Contents({ items }: { items: { id: string; t: Bi }[] }) {
 /* ------------------------------ next page ------------------------------ */
 export function NextPage({ to, title, kicker }: { to: string; title: Bi; kicker: Bi }) {
   const { l } = useLang()
+  const { t } = useLang(), { pathname } = useLocation(), back = before(pathname)
   const ref = useRef<HTMLAnchorElement>(null), run = useInView(ref), w = worldOf(to)
   return (
     <section className="sheet onward" data-k="1" data-cut="1" style={{ ...papers(w), ['--sh' as string]: TONE[w][0] }}>
@@ -44,6 +46,7 @@ export function NextPage({ to, title, kicker }: { to: string; title: Bi; kicker:
         <span className="onward-say"><span className="mono">{l(kicker)}</span><span className="display">{l(title)}</span><span className="onward-go"><span className="arrow" aria-hidden="true">→</span></span></span>
         <span className="onward-art" aria-hidden="true" dir="ltr"><svg viewBox="80 0 440 260" preserveAspectRatio="xMidYMax slice" className="ks cut" data-run={run ? '1' : '0'} dangerouslySetInnerHTML={{ __html: cutScene(w) }} /></span>
       </Link>
+      <div className="wrap onward-b">{back && <Link to={back.to} className="onward-p"><span className="arrow" aria-hidden="true">←</span><span>{l({ en: 'Back to', ur: 'واپس' })} <strong>{t(back.k)}</strong></span></Link>}</div>
     </section>
   )
 }

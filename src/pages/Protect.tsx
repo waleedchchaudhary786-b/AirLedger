@@ -76,7 +76,7 @@ export default function Protect() {
         <Reveal><SectionHead title={{ en: 'Two numbers worth saving.', ur: 'دو نمبر جو محفوظ کر لیں۔' }} /></Reveal>
         <div className="grid gap-5 md:grid-cols-2">{CALLS.map((c, i) => <Reveal key={c.n} delay={i * 0.1}><div className="callcard" data-hot={c.hot}><div className="flex items-center justify-between"><p className="mono">{l(c.t)}</p><Icon name={c.icon} size={28} /></div><a href={`tel:${c.tel}`} className="num" dir="ltr">{c.n}</a><p>{l(c.d)}</p><div className="mt-4"><SourceChip id={c.src} /></div></div></Reveal>)}</div>
       </Sheet>
-      <NextPage to="/ulez" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'What would a ULEZ do here?', ur: 'یہاں ULEZ کیا کر سکتا ہے؟' }} />
+      <NextPage to="/fixes" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'It has been done.', ur: 'یہ ہو چکا ہے۔' }} />
       </Later>
     </>
   )

@@ -116,7 +116,7 @@ export default function Causes() {
         <Reveal><SectionHead title={{ en: 'One idea on the list is a clean air zone.', ur: 'فہرست میں ایک خیال صاف ہوا کا زون ہے۔' }} /></Reveal>
         <Reveal><Lead art="ulez" text={{ en: 'PAQI says its full set of measures could cut Lahore’s PM2.5 by up to half. It puts transport first: regular checks on diesel trucks and buses, better fuel, and low-emission zones in central Lahore. That last one is close to what London did.', ur: 'PAQI کے مطابق اس کے تمام اقدامات مل کر لاہور کا PM2.5 آدھا تک کم کر سکتے ہیں۔ وہ ٹرانسپورٹ کو پہلے رکھتا ہے: ڈیزل ٹرکوں اور بسوں کی باقاعدہ جانچ، بہتر ایندھن، اور مرکزی لاہور میں کم اخراج والے زون۔ یہ آخری خیال لندن کے اقدام کے قریب ہے۔' }}><div className="mt-5 flex flex-wrap items-center gap-3"><Link to="/ulez" className="btn"><Icon name="camera" size={18} /><span>{l({ en: 'See how a zone works', ur: 'دیکھیں زون کیسے چلتا ہے' })}</span></Link><SourceChip id="dawn-paqi-fixes" /></div></Lead></Reveal>
       </Sheet>
-      <NextPage to="/protect" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'Protect yourself', ur: 'اپنا بچاؤ کریں' }} />
+      <NextPage to="/body" kicker={{ en: 'Next page', ur: 'اگلا صفحہ' }} title={{ en: 'What it does to you.', ur: 'یہ آپ کے ساتھ کیا کرتی ہے۔' }} />
       </Later>
     </>
   )

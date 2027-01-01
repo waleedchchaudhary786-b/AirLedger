@@ -3,7 +3,7 @@ import { Sheet } from '../components/Sheet'
 import { CHECKED } from '../review'
 import { AnimatePresence, motion } from 'framer-motion'
 import { SKYLINE } from '../components/Skyline'
-import { NextPage } from '../components/Extras'
+import { Contents, NextPage } from '../components/Extras'
 import { useClarityRange } from '../clarity'
 import { useLang, type Bi } from '../i18n'
 import { Later, Reveal, SETTLE, useReduced } from '../motion'
@@ -240,18 +240,18 @@ export default function Ulez() {
   const { l } = useLang()
   return (
     <>
-      <PageHead kind="ulez" title={{ en: 'What would a ULEZ do here?', ur: 'یہاں ULEZ کیا کرے گا؟' }} desc={{ en: 'London charges older, more polluting vehicles to drive in. This page explains how, in plain words, and lets you design a version for Lahore.', ur: 'لندن پرانی اور زیادہ آلودگی پھیلانے والی گاڑیوں سے شہر میں چلنے کا چارج لیتا ہے۔ یہ صفحہ سادہ الفاظ میں بتاتا ہے کہ کیسے، اور آپ کو لاہور کے لیے اپنا ورژن بنانے دیتا ہے۔' }} />
+      <PageHead kind="ulez" title={{ en: 'What would a ULEZ do here?', ur: 'یہاں ULEZ کیا کرے گا؟' }} desc={{ en: 'London charges older, more polluting vehicles to drive in. This page explains how, in plain words, and lets you design a version for Lahore.', ur: 'لندن پرانی اور زیادہ آلودگی پھیلانے والی گاڑیوں سے شہر میں چلنے کا چارج لیتا ہے۔ یہ صفحہ سادہ الفاظ میں بتاتا ہے کہ کیسے، اور آپ کو لاہور کے لیے اپنا ورژن بنانے دیتا ہے۔' }} tabs={<Contents items={[{ id: 'how', t: { en: 'How it works', ur: 'یہ کیسے چلتا ہے' } }, { id: 'why', t: { en: 'Why charge', ur: 'چارج کیوں' } }, { id: 'rules', t: { en: 'London’s rules', ur: 'لندن کے قواعد' } }, { id: 'design', t: { en: 'Design yours', ur: 'اپنا بنائیں' } }, { id: 'quiz', t: { en: 'Quiz', ur: 'کوئز' } }]} />} />
       <Later>
-      <Sheet>
+      <Sheet id="how">
         <Reveal><SectionHead title={{ en: 'Drive in, get read, pay or pass.', ur: 'اندر آئیں، پلیٹ پڑھی جائے، ادا کریں یا گزر جائیں۔' }} body={{ en: 'ULEZ stands for Ultra Low Emission Zone. It is an area where vehicles must meet an emissions standard or pay a daily charge.', ur: 'ULEZ کا مطلب ہے الٹرا لو ایمیشن زون۔ یہ ایسا علاقہ ہے جہاں گاڑیوں کو اخراج کا معیار پورا کرنا ہوتا ہے یا روزانہ چارج دینا پڑتا ہے۔' }} /></Reveal>
         <Reveal><Scene /></Reveal>
       </Sheet>
-      <Sheet>
+      <Sheet id="why">
         <Reveal><SectionHead title={{ en: 'Because smog is a cost nobody pays.', ur: 'کیونکہ سموگ ایسا خرچ ہے جو کوئی ادا نہیں کرتا۔' }} /></Reveal>
         <Reveal><Lead art="causes" text={{ en: 'When a driver burns fuel, the driver gets the trip but the neighbours breathe the smoke. Economists call this an externality (a cost that lands on other people). A daily charge is a price signal that makes the driver count that cost too.', ur: 'جب ڈرائیور ایندھن جلاتا ہے تو سفر ڈرائیور کا ہوتا ہے مگر دھواں پڑوسی سانس میں لیتے ہیں۔ ماہرینِ معاشیات اسے بیرونی اثر کہتے ہیں (ایسا خرچ جو دوسروں پر پڑے)۔ روزانہ چارج قیمت کا اشارہ ہے جو ڈرائیور سے اس خرچ کا حساب بھی لگواتا ہے۔' }}>
           <p className="mt-4 flex flex-wrap gap-3">{[{ w: { en: 'externality', ur: 'بیرونی اثر' }, d: { en: 'A cost or benefit that lands on people who did not choose it.', ur: 'ایسا خرچ یا فائدہ جو ان لوگوں پر پڑے جنہوں نے اسے چنا نہیں۔' } }, { w: { en: 'price signal', ur: 'قیمت کا اشارہ' }, d: { en: 'A price that nudges people toward a different choice.', ur: 'ایسی قیمت جو لوگوں کو مختلف انتخاب کی طرف دھکیلے۔' } }, { w: { en: 'regressive', ur: 'رجعتی' }, d: { en: 'Takes a bigger share from people with less money.', ur: 'کم پیسوں والوں سے بڑا حصہ لیتا ہے۔' } }, { w: { en: 'enforcement', ur: 'نفاذ' }, d: { en: 'How a rule is checked and backed up with penalties.', ur: 'قاعدے کی جانچ اور جرمانوں سے اس پر عمل کرانے کا طریقہ۔' } }, { w: { en: 'compliant', ur: 'معیار پر پورا' }, d: { en: 'Meets the standard, so no charge.', ur: 'معیار پر پورا، اس لیے کوئی چارج نہیں۔' } }].map((x, i) => <Term key={i} word={x.w} def={x.d} />)}</p><div className="mt-4 flex flex-wrap gap-2"><SourceChip id="imf-externalities" /><SourceChip id="taxfoundation-regressive" /><SourceChip id="tfl-signs" /></div></Lead></Reveal>
       </Sheet>
-      <Sheet>
+      <Sheet id="rules">
         <Reveal><SectionHead title={{ en: 'The real rules, with sources.', ur: 'اصل قواعد، ماخذ کے ساتھ۔' }} /></Reveal>
         <ol className="m-0 grid list-none gap-4 p-0 md:grid-cols-2 md:[&>:last-child:nth-child(odd)]:col-span-2">{LONDON.map((r, i) => <Reveal key={i} delay={(i % 2) * 0.08}><li className="panel h-full p-5"><p className="mono">{l(r.when)}</p><p className="mt-2 text-[1.04rem]">{l(r.t)}</p><div className="mt-3"><SourceChip id={r.src} /></div></li></Reveal>)}</ol>
       </Sheet>
@@ -267,7 +267,7 @@ export default function Ulez() {
         <Reveal><SectionHead title={{ en: 'What the author found.', ur: 'مصنف نے کیا پایا۔' }} /></Reveal>
         <Reveal><div className="panel p-6"><Draft /><p className="mt-4 max-w-[62ch] text-[1.04rem]">{l({ en: 'The three to five findings from the Economics Extended Essay will go here in the author’s own words. Until then, this block is a placeholder.', ur: 'اقتصادیات کے توسیعی مضمون کے تین سے پانچ نتائج مصنف کے اپنے الفاظ میں یہاں آئیں گے۔ تب تک یہ حصہ محض جگہ روکنے کے لیے ہے۔' })}</p></div></Reveal>
       </Sheet>}
-      <Sheet>
+      <Sheet id="quiz">
         <Reveal><SectionHead title={{ en: 'Four quick questions.', ur: 'چار مختصر سوالات۔' }} /></Reveal>
         <Quiz />
       </Sheet>
